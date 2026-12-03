@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex,nofollow">
-<title>DOCFLOW ???곷떞?먯꽌 怨꾩빟源뚯?</title>
+<title>DOCFLOW — 상담에서 계약까지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -496,72 +496,75 @@ table.grid.party td:first-child{background:#f3f0e8;color:var(--doc-mid);width:78
 
 <div class="top">
   <div class="mark"><span class="dot"></span>DOCFLOW</div>
-  <div class="proj" id="topProj">??/div>
-  <div class="docno" id="topNo">??/div>
-  <button class="btn" id="btnPrint">?몄뇙 / PDF</button>
-  <button class="btn" id="btnSign">?꾩옄?쒕챸 ?붿껌</button>
+  <div class="proj" id="topProj">—</div>
+  <div class="docno" id="topNo">—</div>
+  <button class="btn" id="btnPrint">인쇄 / PDF</button>
+  <button class="btn" id="btnSign">전자서명 요청</button>
 </div>
 
 <div class="wrap">
   <!-- ================= LEFT : INPUT ================= -->
   <aside class="left">
     <div class="sec">
-      <div class="sec-h"><span>01 쨌 ?곷떞 湲곕줉</span><b id="parsedInfo">0嫄?援ъ“??/b></div>
+      <div class="sec-h"><span>01 · 상담 기록</span><b id="parsedInfo">0건 구조화</b></div>
       <div class="field">
-        <label>怨좉컼??/label>
-        <input id="fClient" value="二쇱떇?뚯궗 ?쒓껐臾쇱궛">
+        <label>고객사</label>
+        <input id="fClient" value="주식회사 한결물산">
       </div>
       <div class="field">
-        <label>?꾨줈?앺듃紐?/label>
-        <input id="fProject" value="B2B 二쇰Ц쨌?뺤궛 ?쒖뒪??援ъ텞">
+        <label>프로젝트명</label>
+        <input id="fProject" value="B2B 주문·정산 시스템 구축">
       </div>
       <div class="two">
-        <div class="field"><label>?섍툒???? ?곹샇</label><input id="fSupplier" value="二쇱떇?뚯궗 ?꾪걧?뚮줈??></div>
-        <div class="field"><label>??쒖옄</label><input id="fCeo" value="諛뺤꽦留?></div>
+        <div class="field"><label>수급자(을) 상호</label><input id="fSupplier" value="주식회사 도큐플로우"></div>
+        <div class="field"><label>대표자</label><input id="fCeo" value="박성만"></div>
       </div>
       <div class="field">
-        <label>?곷떞 硫붾え ??以꾨컮轅??먮뒗 쨌 濡??붽뎄?ы빆 援щ텇</label>
-        <textarea id="fMemo" spellcheck="false">- 嫄곕옒泥섎퀎 寃ъ쟻?쒕? ?묒?濡?留뚮뱾??蹂대땲 湲덉븸 ?ㅻ쪟? 踰꾩쟾 ?쇱꽑????쓬
-- ?곸뾽??怨좉컼 ?곷떞 ??寃ъ쟻?쒕? 3???덉뿉 紐?蹂대궡??寃쎌슦媛 ?덈컲
-- 寃ъ쟻?쒓? ?뺤젙?섎㈃ 怨꾩빟?쒓퉴吏 ?먮룞?쇰줈 ?댁뼱議뚯쑝硫???- 怨꾩빟? ??쒖씠??寃곗옱 ???쒕챸, ?먭꺽 ?쒕챸 ?꾩슂
-- 湲곗〈 ERP(?붿〈)? 嫄곕옒泥샕룻뭹紐??곗씠???곕룞 ?꾩슂
-- 愿由ъ옄 ?섏씠吏?먯꽌 ?대떦?먮퀎 沅뚰븳 愿由?- 紐⑤컮?쇱뿉???쒕챸 媛?ν빐????- ??300嫄??뺣룄 怨꾩빟 泥섎━ ?덉긽</textarea>
+        <label>상담 메모 — 줄바꿈 또는 · 로 요구사항 구분</label>
+        <textarea id="fMemo" spellcheck="false">- 거래처별 견적서를 엑셀로 만들다 보니 금액 오류와 버전 혼선이 잦음
+- 영업이 고객 상담 후 견적서를 3일 안에 못 보내는 경우가 절반
+- 견적서가 확정되면 계약서까지 자동으로 이어졌으면 함
+- 계약은 대표이사 결재 후 서명, 원격 서명 필요
+- 기존 ERP(더존)와 거래처·품목 데이터 연동 필요
+- 관리자 페이지에서 담당자별 권한 관리
+- 모바일에서 서명 가능해야 함
+- 월 300건 정도 계약 처리 예상</textarea>
       </div>
-      <button class="btn-wide" id="btnParse">硫붾え?먯꽌 湲곕뒫 紐⑸줉 ?먮룞 異붿텧</button>
+      <button class="btn-wide" id="btnParse">메모에서 기능 목록 자동 추출</button>
     </div>
 
     <div class="sec">
-      <div class="sec-h"><span>02 쨌 湲곕뒫 紐⑸줉</span><b id="featCount">0媛?/b></div>
+      <div class="sec-h"><span>02 · 기능 목록</span><b id="featCount">0개</b></div>
       <div id="featList"></div>
-      <button class="btn-wide" id="btnAdd">+ 湲곕뒫 異붽?</button>
+      <button class="btn-wide" id="btnAdd">+ 기능 추가</button>
     </div>
 
     <div class="sec">
-      <div class="sec-h"><span>03 쨌 ?곗젙 湲곗?</span></div>
+      <div class="sec-h"><span>03 · 산정 기준</span></div>
       <div class="two">
-        <div class="field"><label>???④? (??</label><input id="fRate" type="number" value="620000" step="10000"></div>
-        <div class="field"><label>?ъ엯 ?몄썝</label><input id="fTeam" type="number" value="3" min="1" max="12"></div>
+        <div class="field"><label>일 단가 (원)</label><input id="fRate" type="number" value="620000" step="10000"></div>
+        <div class="field"><label>투입 인원</label><input id="fTeam" type="number" value="3" min="1" max="12"></div>
       </div>
       <div class="three">
-        <div class="field"><label>?쒓꼍鍮?%</label><input id="fOver" type="number" value="12" step="1"></div>
-        <div class="field"><label>湲곗닠猷?%</label><input id="fMargin" type="number" value="15" step="1"></div>
-        <div class="field"><label>?좎씤 %</label><input id="fDisc" type="number" value="0" step="1"></div>
+        <div class="field"><label>제경비 %</label><input id="fOver" type="number" value="12" step="1"></div>
+        <div class="field"><label>기술료 %</label><input id="fMargin" type="number" value="15" step="1"></div>
+        <div class="field"><label>할인 %</label><input id="fDisc" type="number" value="0" step="1"></div>
       </div>
-      <div class="field"><label>李⑹닔??/label><input id="fStart" type="date" value="2026-12-08"></div>
+      <div class="field"><label>착수일</label><input id="fStart" type="date" value="2026-12-08"></div>
     </div>
 
     <div class="sec">
-      <div class="sec-h"><span>04 쨌 ?먮룞 ?곗텧</span></div>
-      <div class="tot"><span>珥?怨듭닔</span><b id="tMD">??/b></div>
-      <div class="tot"><span>?멸굔鍮?/span><b id="tLabor">??/b></div>
-      <div class="tot"><span>?쒓꼍鍮?+ 湲곗닠猷?/span><b id="tOver">??/b></div>
-      <div class="tot"><span>怨듦툒媛??/span><b id="tSupply">??/b></div>
-      <div class="tot"><span>遺媛??/span><b id="tVat">??/b></div>
-      <div class="tot grand"><span>怨꾩빟 珥앹븸</span><b id="tTotal">??/b></div>
-      <div class="tot"><span>?덉긽 湲곌컙</span><b id="tDur">??/b></div>
+      <div class="sec-h"><span>04 · 자동 산출</span></div>
+      <div class="tot"><span>총 공수</span><b id="tMD">—</b></div>
+      <div class="tot"><span>인건비</span><b id="tLabor">—</b></div>
+      <div class="tot"><span>제경비 + 기술료</span><b id="tOver">—</b></div>
+      <div class="tot"><span>공급가액</span><b id="tSupply">—</b></div>
+      <div class="tot"><span>부가세</span><b id="tVat">—</b></div>
+      <div class="tot grand"><span>계약 총액</span><b id="tTotal">—</b></div>
+      <div class="tot"><span>예상 기간</span><b id="tDur">—</b></div>
     </div>
     <div class="sec">
-      <div class="sec-h"><span>05 쨌 怨꾩빟???먮룞 ?먭?</span><b id="gapCount">0嫄?/b></div>
+      <div class="sec-h"><span>05 · 계약서 자동 점검</span><b id="gapCount">0건</b></div>
       <div id="gapList"></div>
     </div>
   </aside>
@@ -580,9 +583,9 @@ table.grid.party td:first-child{background:#f3f0e8;color:var(--doc-mid);width:78
 <div class="flow" id="flow" aria-hidden="true">
   <div class="flow-card">
     <header class="flow-h">
-      <div class="fl-mark">?꾩옄?쒕챸</div>
+      <div class="fl-mark">전자서명</div>
       <div class="fl-steps" id="flSteps"></div>
-      <button class="fl-close" id="flClose" aria-label="?リ린">횞</button>
+      <button class="fl-close" id="flClose" aria-label="닫기">×</button>
     </header>
     <div class="flow-body" id="flowBody"></div>
     <footer class="flow-f" id="flowFoot"></footer>
@@ -591,16 +594,16 @@ table.grid.party td:first-child{background:#f3f0e8;color:var(--doc-mid);width:78
 
 <script>
 /* ============================================================
-   STATE ???⑥씪 吏꾩떎 ?뚯뒪. 紐⑤뱺 臾몄꽌???ш린?쒕쭔 ?뚯깮?쒕떎.
+   STATE — 단일 진실 소스. 모든 문서는 여기서만 파생된다.
    ============================================================ */
-const CATS = ["湲고쉷쨌?ㅺ퀎","?꾨줎?몄뿏??,"諛깆뿏??,"?곕룞쨌?명봽??,"QA쨌諛고룷"];
-const CATCLASS = {"湲고쉷쨌?ㅺ퀎":"c1","?꾨줎?몄뿏??:"c2","諛깆뿏??:"c3","?곕룞쨌?명봽??:"c4","QA쨌諛고룷":"c1"};
+const CATS = ["기획·설계","프론트엔드","백엔드","연동·인프라","QA·배포"];
+const CATCLASS = {"기획·설계":"c1","프론트엔드":"c2","백엔드":"c3","연동·인프라":"c4","QA·배포":"c1"};
 
 const state = {
-  client: "二쇱떇?뚯궗 ?쒓껐臾쇱궛",
-  supplier: "二쇱떇?뚯궗 ?꾪걧?뚮줈??,
-  ceo: "諛뺤꽦留?,
-  project: "B2B 二쇰Ц쨌?뺤궛 ?쒖뒪??援ъ텞",
+  client: "주식회사 한결물산",
+  supplier: "주식회사 도큐플로우",
+  ceo: "박성만",
+  project: "B2B 주문·정산 시스템 구축",
   memo: "",
   start: "2026-12-08",
   rate: 620000,
@@ -613,7 +616,7 @@ const state = {
   docVersion: 1,
   audit: [],
   party: {
-    status: "PENDING",            // PENDING ??FILLED ??SIGNED
+    status: "PENDING",            // PENDING → FILLED → SIGNED
     name: "", regNo: "", address: "", addressDetail: "", ceoName: "",
     contactName: "", contactPhone: "",
     fields: [],                   // {k, label, value, source}
@@ -629,18 +632,18 @@ let memoRaw = "";
 /* ---------- util ---------- */
 const won = n => n.toLocaleString("ko-KR");
 const wonW = n => {
-  if (n >= 100000000) return (n/100000000).toFixed(2).replace(/\.?0+$/,"") + "?듭썝";
-  if (n >= 10000) return Math.round(n/10000).toLocaleString("ko-KR") + "留뚯썝";
-  return won(n)+"??;
+  if (n >= 100000000) return (n/100000000).toFixed(2).replace(/\.?0+$/,"") + "억원";
+  if (n >= 10000) return Math.round(n/10000).toLocaleString("ko-KR") + "만원";
+  return won(n)+"원";
 };
 const pad2 = n => String(n).padStart(2,"0");
 function dstr(d){ return `${d.getFullYear()}.${pad2(d.getMonth()+1)}.${pad2(d.getDate())}`; }
-function kdate(d){ return `${d.getFullYear()}??${d.getMonth()+1}??${d.getDate()}??; }
+function kdate(d){ return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; }
 function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
 function slug(s){ return (s||"").trim().slice(0,6).replace(/\s+/g,""); }
-function shortName(s){ return (s||"").replace(/二쇱떇?뚯궗|\(二?)/g,"").trim(); }
+function shortName(s){ return (s||"").replace(/주식회사|\(주\)/g,"").trim(); }
 
-/* ?곕え???쒖떆 ?댁떆 ???ㅼ젣 臾닿껐??利앸챸 ?꾨떂 */
+/* 데모용 표시 해시 — 실제 무결성 증명 아님 */
 function demoHash(str){
   let h1=0x811c9dc5, h2=0x1000193;
   for(let i=0;i<str.length;i++){
@@ -661,7 +664,8 @@ function calc(){
   const vat = Math.round(supply*0.1);
   const total = supply + vat;
   const team = Math.max(1,state.team);
-  const devDays = md / team;                 // ?몄썝 諛섏쁺 ??媛쒕컻??  const schedDays = devDays * 1.22 + 3;      // ?ㅺ퀎쨌QA쨌諛고룷 踰꾪띁 ?ы븿
+  const devDays = md / team;                 // 인원 반영 실 개발일
+  const schedDays = devDays * 1.22 + 3;      // 설계·QA·배포 버퍼 포함
   const weeks = Math.max(2, Math.ceil(schedDays/5));
   const end = addDays(new Date(state.start), weeks*7 - 2);
   return {md, labor, over, margin, disc, supply, vat, total, team, devDays, schedDays, weeks, end};
@@ -689,28 +693,28 @@ function schedule(){
       cursor += d;
     });
   });
-  const total = c.weeks * 5;                      // ??二??⑥쐞 洹몃━?쒖뿉 留욎땄
+  const total = c.weeks * 5;                      // 한 주 단위 그리드에 맞춤
   return {rows, plan, qa, deploy, total, totalDays, weeks:c.weeks};
 }
 
-/* ---------- parsing memo ??features ---------- */
+/* ---------- parsing memo → features ---------- */
 const RULES = [
-  {re:/(寃ъ쟻|?쒖븞??臾몄꽌)/,       title:"寃ъ쟻???먮룞 ?앹꽦 諛?踰꾩쟾愿由?, cat:"湲고쉷쨌?ㅺ퀎",    md:13,  desc:"?띿뒪???쒗뵆由?湲곕컲 寃ъ쟻???앹꽦, 媛쒖젙 ?대젰, PDF 諛쒗뻾"},
-  {re:/(怨꾩빟)/,                   title:"怨꾩빟???쒗뵆由?諛??먮룞 ?앹꽦",   cat:"湲고쉷쨌?ㅺ퀎",    md:15,  desc:"怨꾩빟 ?쒗뵆由? 議고빆 釉붾줉 議고빀, 寃ъ쟻?믨퀎???곗씠???밴퀎"},
-  {re:/(?쒕챸|?꾩옄?쒕챸)/,          title:"?꾩옄?쒕챸 ?섏쭛 諛?臾몄꽌 ?좉툑",   cat:"?꾨줎?몄뿏??,  md:20, desc:"罹붾쾭???쒕챸 ?⑤뱶, 紐⑤컮???곗튂, ?쒕챸 ??臾몄꽌 ?좉툑쨌?댁떆"},
-  {re:/(沅뚰븳|??븷|?대떦??/,       title:"??븷 湲곕컲 沅뚰븳 愿由?,          cat:"諛깆뿏??,      md:13,  desc:"議곗쭅쨌??븷 湲곕컲 ?묎렐?쒖뼱(RBAC), 沅뚰븳 蹂寃?媛먯궗濡쒓렇"},
-  {re:/(?곕룞|ERP|?붿〈|API)/,      title:"ERP ?곗씠???곕룞",              cat:"?곕룞쨌?명봽??, md:22, desc:"?몃? ?쒖뒪??API ?곕룞, ?숆린??諛곗튂, ?ㅽ뙣 ?ъ쿂由?},
-  {re:/(紐⑤컮??諛섏쓳??/,          title:"紐⑤컮??????붾㈃",             cat:"?꾨줎?몄뿏??,  md:15,  desc:"紐⑤컮???곗꽑 ?덉씠?꾩썐, ?대엺쨌?쒕챸 ?붾㈃ ???},
-  {re:/(愿由ъ옄|?대뱶誘???쒕낫??/, title:"?댁쁺 愿由ъ옄 肄섏넄",             cat:"諛깆뿏??,      md:16,  desc:"?댁쁺 肄섏넄, 紐⑸줉쨌寃?됀룻븘?? 臾몄꽌 ?곹깭 愿由?},
-  {re:/(?뺤궛|?멸툑怨꾩궛??寃곗젣)/,   title:"?뺤궛 諛??멸툑怨꾩궛???곕룞",      cat:"諛깆뿏??,      md:19, desc:"?뺤궛 濡쒖쭅, ?꾩옄?멸툑怨꾩궛???곕룞, 泥?뎄 ?곹깭 愿由?},
-  {re:/(?뚮┝|硫붿씪|臾몄옄|移댄넚)/,    title:"諛쒖넚 ?뚮┝ ?곕룞",               cat:"?곕룞쨌?명봽??, md:9,  desc:"?뚮┝?≤룸찓??梨꾨꼸 ?곕룞, 諛쒖넚 ?대젰, ?щ컻??},
-  {re:/(?듦퀎|由ы룷??蹂닿퀬??/,     title:"?듦퀎 諛?由ы룷??,               cat:"諛깆뿏??,      md:10,  desc:"吏묎퀎 荑쇰━, 湲곌컙 ?꾪꽣, ?묒? ?대낫?닿린"},
-  {re:/(濡쒓렇???몄쬆|SSO)/,        title:"?ъ슜???몄쬆 諛??몄뀡",          cat:"諛깆뿏??,      md:10,  desc:"?몄쬆 ?몄뀡, 鍮꾨?踰덊샇 ?뺤콉, 2?④퀎 ?몄쬆"},
-  {re:/(?뚯씪|泥⑤?|?낅줈??/,       title:"泥⑤??뚯씪 ??μ냼",              cat:"諛깆뿏??,      md:8,  desc:"媛앹껜 ??μ냼 ?곕룞, ?⑸웾 ?쒗븳, ?ㅼ슫濡쒕뱶 沅뚰븳"}
+  {re:/(견적|제안서|문서)/,       title:"견적서 자동 생성 및 버전관리", cat:"기획·설계",    md:13,  desc:"텍스트 템플릿 기반 견적서 생성, 개정 이력, PDF 발행"},
+  {re:/(계약)/,                   title:"계약서 템플릿 및 자동 생성",   cat:"기획·설계",    md:15,  desc:"계약 템플릿, 조항 블록 조합, 견적→계약 데이터 승계"},
+  {re:/(서명|전자서명)/,          title:"전자서명 수집 및 문서 잠금",   cat:"프론트엔드",  md:20, desc:"캔버스 서명 패드, 모바일 터치, 서명 후 문서 잠금·해시"},
+  {re:/(권한|역할|담당자)/,       title:"역할 기반 권한 관리",          cat:"백엔드",      md:13,  desc:"조직·역할 기반 접근제어(RBAC), 권한 변경 감사로그"},
+  {re:/(연동|ERP|더존|API)/,      title:"ERP 데이터 연동",              cat:"연동·인프라", md:22, desc:"외부 시스템 API 연동, 동기화 배치, 실패 재처리"},
+  {re:/(모바일|반응형)/,          title:"모바일 대응 화면",             cat:"프론트엔드",  md:15,  desc:"모바일 우선 레이아웃, 열람·서명 화면 대응"},
+  {re:/(관리자|어드민|대시보드)/, title:"운영 관리자 콘솔",             cat:"백엔드",      md:16,  desc:"운영 콘솔, 목록·검색·필터, 문서 상태 관리"},
+  {re:/(정산|세금계산서|결제)/,   title:"정산 및 세금계산서 연동",      cat:"백엔드",      md:19, desc:"정산 로직, 전자세금계산서 연동, 청구 상태 관리"},
+  {re:/(알림|메일|문자|카톡)/,    title:"발송 알림 연동",               cat:"연동·인프라", md:9,  desc:"알림톡·메일 채널 연동, 발송 이력, 재발송"},
+  {re:/(통계|리포트|보고서)/,     title:"통계 및 리포트",               cat:"백엔드",      md:10,  desc:"집계 쿼리, 기간 필터, 엑셀 내보내기"},
+  {re:/(로그인|인증|SSO)/,        title:"사용자 인증 및 세션",          cat:"백엔드",      md:10,  desc:"인증 세션, 비밀번호 정책, 2단계 인증"},
+  {re:/(파일|첨부|업로드)/,       title:"첨부파일 저장소",              cat:"백엔드",      md:8,  desc:"객체 저장소 연동, 용량 제한, 다운로드 권한"}
 ];
 
 function parseMemo(text){
-  const lines = text.split("\n").map(s=>s.replace(/^[-쨌??\s]+/,"").trim()).filter(s=>s.length>3);
+  const lines = text.split("\n").map(s=>s.replace(/^[-·•*\s]+/,"").trim()).filter(s=>s.length>3);
   const found = [];
   const used = new Set();
   lines.forEach(line=>{
@@ -724,8 +728,8 @@ function parseMemo(text){
     }
   });
   const base = [
-    {name:"?붽뎄?ы빆 ?뺤쓽 諛??붾㈃ ?ㅺ퀎", cat:"湲고쉷쨌?ㅺ퀎", md:14, desc:"?붽뎄?ы빆 ?뺣━, ?붾㈃ ?뺤쓽?? ??댁뼱?꾨젅??},
-    {name:"QA 諛??ㅽ뵂 以鍮?, cat:"QA쨌諛고룷", md:13, desc:"?듯빀 ?뚯뒪?? 寃고븿 ?섏젙, ?댁쁺 ?닿?"}
+    {name:"요구사항 정의 및 화면 설계", cat:"기획·설계", md:14, desc:"요구사항 정리, 화면 정의서, 와이어프레임"},
+    {name:"QA 및 오픈 준비", cat:"QA·배포", md:13, desc:"통합 테스트, 결함 수정, 운영 이관"}
   ];
   const merged = [...found, ...base];
   merged.forEach((f,i)=> f.id = "F-"+(i+1<10?"00":"0")+(i+1));
@@ -734,11 +738,11 @@ function parseMemo(text){
 
 /* ---------- render: chain ---------- */
 const STAGES = [
-  {t:"?곷떞 湲곕줉", k:"brief"},
-  {t:"湲곗닠 寃ъ쟻??, k:"estimate"},
-  {t:"湲곕뒫紐낆꽭??, k:"spec"},
-  {t:"?꾨줈?앺듃 ?쇱젙", k:"schedule"},
-  {t:"怨꾩빟??, k:"contract"}
+  {t:"상담 기록", k:"brief"},
+  {t:"기술 견적서", k:"estimate"},
+  {t:"기능명세서", k:"spec"},
+  {t:"프로젝트 일정", k:"schedule"},
+  {t:"계약서", k:"contract"}
 ];
 
 function renderChain(){
@@ -766,16 +770,16 @@ function renderChecks(){
   const el = document.getElementById("checks");
   const sum = state.features.reduce((s,f)=>s+(Number(f.md)||0),0);
   const items = [
-    {ok: c.md>0, k:"怨듭닔 ?⑷퀎", v: c.md+" M/D"},
-    {ok: c.md===sum, k:"寃ъ쟻 ??紐낆꽭 ?쇱튂", v: c.md===sum?"?쇱튂":"遺덉씪移?},
-    {ok: c.supply>0, k:"寃ъ쟻 ??怨꾩빟 湲덉븸", v: wonW(c.total)},
-    {ok: state.features.length>0, k:"湲곕뒫 ??ぉ", v: state.features.length+"媛?},
-    {ok: state.party.status!=="PENDING", k:"媛??뺣낫",
-     v: state.party.status==="PENDING"?"誘멸린??:(state.party.status==="SIGNED"?"?쒕챸?꾨즺":"?낅젰?꾨즺")},
-    {ok: true, k:"臾몄꽌踰덊샇", v: DOC_NO}
+    {ok: c.md>0, k:"공수 합계", v: c.md+" M/D"},
+    {ok: c.md===sum, k:"견적 ↔ 명세 일치", v: c.md===sum?"일치":"불일치"},
+    {ok: c.supply>0, k:"견적 ↔ 계약 금액", v: wonW(c.total)},
+    {ok: state.features.length>0, k:"기능 항목", v: state.features.length+"개"},
+    {ok: state.party.status!=="PENDING", k:"갑 정보",
+     v: state.party.status==="PENDING"?"미기입":(state.party.status==="SIGNED"?"서명완료":"입력완료")},
+    {ok: true, k:"문서번호", v: DOC_NO}
   ];
   el.innerHTML = items.map(i=>
-    `<div class="c ${i.ok?"":"warn"}"><i>${i.ok?"??:"!"}</i><span class="k">${i.k}</span><span>${i.v}</span></div>`
+    `<div class="c ${i.ok?"":"warn"}"><i>${i.ok?"✓":"!"}</i><span class="k">${i.k}</span><span>${i.v}</span></div>`
   ).join("");
 }
 
@@ -797,46 +801,47 @@ function hashLine(seed, extra){
   const c = calc();
   const h = demoHash(seed + DOC_NO + c.total + state.features.length + (extra||"") + "v" + state.docVersion);
   return `<div class="hashline">
-    DOCUMENT ID &nbsp;${DOC_NO}-${seed.toUpperCase()} &nbsp;쨌&nbsp; v${state.docVersion}<br>
-    CONTENT HASH &nbsp;${h}&nbsp; 쨌 &nbsp;ISSUED ${tstamp(state.party.signedAt || new Date())}<br>
-    <span style="opacity:.7">蹂?臾몄꽌???곷떞 湲곕줉??湲곕컲?쇰줈 ?먮룞 ?앹꽦?섏뿀?쇰ŉ, ?댄썑 ?④퀎 臾몄꽌? ?숈씪???곗씠???먮낯??怨듭쑀?⑸땲??</span>
+    DOCUMENT ID &nbsp;${DOC_NO}-${seed.toUpperCase()} &nbsp;·&nbsp; v${state.docVersion}<br>
+    CONTENT HASH &nbsp;${h}&nbsp; · &nbsp;ISSUED ${tstamp(state.party.signedAt || new Date())}<br>
+    <span style="opacity:.7">본 문서는 상담 기록을 기반으로 자동 생성되었으며, 이후 단계 문서와 동일한 데이터 원본을 공유합니다.</span>
   </div>`;
 }
 
 /* ============================================================
-   DOC 1 ???곷떞 湲곕줉
+   DOC 1 — 상담 기록
    ============================================================ */
 function docBrief(){
-  const lines = (state.memo||"").split("\n").map(s=>s.replace(/^[-쨌??\s]+/,"").trim()).filter(Boolean);
+  const lines = (state.memo||"").split("\n").map(s=>s.replace(/^[-·•*\s]+/,"").trim()).filter(Boolean);
   const c = calc();
   return `
-  ${dhead("????湲?濡???,"CONSULTATION BRIEF")}
+  ${dhead("상 담 기 록 서","CONSULTATION BRIEF")}
   ${metaBlock([
-    ["怨좉컼??, state.client, "?곷떞??, dstr(new Date())],
-    ["?꾨줈?앺듃", state.project, "?대떦", "源?꾪쁽 쨌 湲곗닠?곸뾽"],
-    ["?덉긽 洹쒕え", wonW(c.total), "?щ쭩 李⑹닔", dstr(new Date(state.start))]
+    ["고객사", state.client, "상담일", dstr(new Date())],
+    ["프로젝트", state.project, "담당", "김도현 · 기술영업"],
+    ["예상 규모", wonW(c.total), "희망 착수", dstr(new Date(state.start))]
   ])}
 
-  <h3 class="art">1. ?곷떞 媛쒖슂</h3>
-  <p class="body">${state.client}?(?? ?꾩옱 寃ъ쟻쨌怨꾩빟 ?낅Т瑜?臾몄꽌 ?묒꽦 ?꾧뎄? 媛쒕퀎 ?뚯씪濡?泥섎━?섍퀬 ?덉쑝硫?
-  ?묒꽦?먮퀎 ?묒떇 李⑥씠? 踰꾩쟾 ?쇱꽑?쇰줈 ?명븳 ?ъ옉?낆씠 諛섎났?섍퀬 ?덈떎. 蹂??곷떞? 寃ъ쟻 ?곗텧遺??怨꾩빟 泥닿껐源뚯???  ?먮쫫???섎굹???쒖뒪?쒖쑝濡??듯빀?섎뒗 寃껋쓣 紐⑹쟻?쇰줈 ?쒕떎.</p>
+  <h3 class="art">1. 상담 개요</h3>
+  <p class="body">${state.client}은(는) 현재 견적·계약 업무를 문서 작성 도구와 개별 파일로 처리하고 있으며,
+  작성자별 양식 차이와 버전 혼선으로 인한 재작업이 반복되고 있다. 본 상담은 견적 산출부터 계약 체결까지의
+  흐름을 하나의 시스템으로 통합하는 것을 목적으로 한다.</p>
 
-  <h3 class="art">2. 怨좉컼 ?붽뎄?ы빆 (?곷떞 ?먮Ц)</h3>
+  <h3 class="art">2. 고객 요구사항 (상담 원문)</h3>
   <table class="grid">
-    <thead><tr><th style="width:38px">No</th><th>?붽뎄?ы빆</th><th style="width:82px">援щ텇</th></tr></thead>
+    <thead><tr><th style="width:38px">No</th><th>요구사항</th><th style="width:82px">구분</th></tr></thead>
     <tbody>
     ${lines.map((l,i)=>{
       const r = RULES.find(x=>x.re.test(l));
-      return `<tr><td class="num">${pad2(i+1)}</td><td>${l}</td><td class="num">${r?r.cat:"?쇰컲"}</td></tr>`;
-    }).join("") || `<tr><td colspan="3" style="text-align:center;color:#8d897d">醫뚯륫 ?곷떞 硫붾え瑜??낅젰?섏꽭??/td></tr>`}
+      return `<tr><td class="num">${pad2(i+1)}</td><td>${l}</td><td class="num">${r?r.cat:"일반"}</td></tr>`;
+    }).join("") || `<tr><td colspan="3" style="text-align:center;color:#8d897d">좌측 상담 메모를 입력하세요</td></tr>`}
     </tbody>
   </table>
 
-  <h3 class="art">3. 援ъ“??寃곌낵</h3>
-  <p class="body">?곷떞 ?먮Ц?먯꽌 ?낅Т ?꾨찓???ㅼ썙?쒕? 異붿텧?섏뿬 ${state.features.length}媛쒖쓽 湲곕뒫 ??ぉ?쇰줈 援ъ“?뷀븯???
-  ????ぉ? ?댄썑 湲곗닠 寃ъ쟻?쒖쓽 怨듭닔 ?곗젙, 湲곕뒫紐낆꽭?쒖쓽 ?붽굔 ?뺤쓽, ?쇱젙 怨꾪쉷??湲곗????쒕떎.</p>
+  <h3 class="art">3. 구조화 결과</h3>
+  <p class="body">상담 원문에서 업무 도메인 키워드를 추출하여 ${state.features.length}개의 기능 항목으로 구조화하였다.
+  이 항목은 이후 기술 견적서의 공수 산정, 기능명세서의 요건 정의, 일정 계획의 기준이 된다.</p>
   <table class="grid">
-    <thead><tr><th style="width:60px">湲곕뒫 ID</th><th>??ぉ</th><th style="width:76px">援щ텇</th><th style="width:56px">怨듭닔</th></tr></thead>
+    <thead><tr><th style="width:60px">기능 ID</th><th>항목</th><th style="width:76px">구분</th><th style="width:56px">공수</th></tr></thead>
     <tbody>
     ${state.features.map(f=>`<tr>
       <td class="id">${f.id}</td><td>${f.name}</td><td class="num">${f.cat}</td>
@@ -844,93 +849,94 @@ function docBrief(){
     </tbody>
   </table>
 
-  <h3 class="art">4. ?뺤씤???꾩슂???ы빆</h3>
+  <h3 class="art">4. 확인이 필요한 사항</h3>
   <ol class="clause">
-    <li>湲곗〈 ERP(?붿〈) 痢?API ?쒓났 ?щ?? 怨꾩젙 沅뚰븳 ??誘몄젣怨????붾㈃ ?щ·留??먮뒗 CSV 諛섏엯 諛⑹떇?쇰줈 ?泥??꾩슂</li>
-    <li>怨꾩빟 ?쒕챸??踰뺤쟻 ?⑤젰 ?섏? ???⑥닚 ?쒕챸 罹≪쿂濡?異⑸텇?쒖?, 蹂몄씤?뺤씤(?대????몄쬆)??寃고빀?좎?</li>
-    <li>蹂닿? ?섎Т 湲곌컙 諛?媛쒖씤?뺣낫 泥섎━ ?꾪긽 怨좎? ?꾩슂 ?щ?</li>
-    <li>??300嫄?泥섎━ 湲곗? ?쇳겕 ?쒖젏???숈떆 ?ъ슜????/li>
+    <li>기존 ERP(더존) 측 API 제공 여부와 계정 권한 — 미제공 시 화면 크롤링 또는 CSV 반입 방식으로 대체 필요</li>
+    <li>계약 서명의 법적 효력 수준 — 단순 서명 캡처로 충분한지, 본인확인(휴대폰 인증)을 결합할지</li>
+    <li>보관 의무 기간 및 개인정보 처리 위탁 고지 필요 여부</li>
+    <li>월 300건 처리 기준 피크 시점의 동시 사용자 수</li>
   </ol>
 
-  <h3 class="art">5. ?ㅼ쓬 ?④퀎</h3>
-  <p class="body">蹂??곷떞 湲곕줉??湲곗??쇰줈 湲곗닠 寃ъ쟻?쒕? ?묒꽦?섎ŉ, 寃ъ쟻 ?뺤젙 ???숈씪 ?곗씠?곕줈 湲곕뒫紐낆꽭?쑣룹씪?빧룰퀎?쎌꽌媛 ?쒖감 ?앹꽦?쒕떎.</p>
+  <h3 class="art">5. 다음 단계</h3>
+  <p class="body">본 상담 기록을 기준으로 기술 견적서를 작성하며, 견적 확정 시 동일 데이터로 기능명세서·일정·계약서가 순차 생성된다.</p>
 
   ${hashLine("brief")}
-  <div class="foot"><span>DOCFLOW 쨌 ?곷떞湲곕줉</span><span>1 / 5</span></div>`;
+  <div class="foot"><span>DOCFLOW · 상담기록</span><span>1 / 5</span></div>`;
 }
 
 /* ============================================================
-   DOC 2 ??湲곗닠 寃ъ쟻??   ============================================================ */
+   DOC 2 — 기술 견적서
+   ============================================================ */
 function docEstimate(){
   const c = calc();
   const valid = addDays(new Date(), 30);
   return `
-  ${dhead("湲???寃?????,"TECHNICAL PROPOSAL & ESTIMATE")}
+  ${dhead("기 술 견 적 서","TECHNICAL PROPOSAL & ESTIMATE")}
   ${metaBlock([
-    ["?섏떊", state.client+" 洹以?, "臾몄꽌踰덊샇", DOC_NO+"-EST"],
-    ["諛쒖떊", state.supplier, "?묒꽦??, dstr(new Date())],
-    ["?꾨줈?앺듃", state.project, "?좏슚湲곌컙", dstr(valid)+"源뚯?"]
+    ["수신", state.client+" 귀중", "문서번호", DOC_NO+"-EST"],
+    ["발신", state.supplier, "작성일", dstr(new Date())],
+    ["프로젝트", state.project, "유효기간", dstr(valid)+"까지"]
   ])}
 
-  <h3 class="art">1. ?꾨줈?앺듃 媛쒖슂</h3>
-  <p class="body">洹?ъ쓽 寃ъ쟻 ?곗텧쨌怨꾩빟 泥닿껐 ?낅Т瑜??⑥씪 ?먮쫫?쇰줈 ?듯빀?섎뒗 ??湲곕컲 ?쒖뒪?쒖쓣 ?쒖븞?쒕떎.
-  ?곷떞 湲곕줉?먯꽌 ?꾩텧??${state.features.length}媛?湲곕뒫??${CATS.length}媛??곸뿭?쇰줈 遺꾨쪟?섍퀬,
-  珥?<b>${c.md} M/D</b>??怨듭닔瑜??곗젙?섏???</p>
+  <h3 class="art">1. 프로젝트 개요</h3>
+  <p class="body">귀사의 견적 산출·계약 체결 업무를 단일 흐름으로 통합하는 웹 기반 시스템을 제안한다.
+  상담 기록에서 도출된 ${state.features.length}개 기능을 ${CATS.length}개 영역으로 분류하고,
+  총 <b>${c.md} M/D</b>의 공수를 산정하였다.</p>
 
-  <h3 class="art">2. 湲곗닠 踰붿쐞 諛?怨듭닔</h3>
+  <h3 class="art">2. 기술 범위 및 공수</h3>
   <table class="grid">
     <thead><tr>
-      <th style="width:52px">ID</th><th>湲곕뒫</th><th style="width:74px">?곸뿭</th><th style="width:44px">怨듭닔</th>
+      <th style="width:52px">ID</th><th>기능</th><th style="width:74px">영역</th><th style="width:44px">공수</th>
     </tr></thead>
     <tbody>
     ${state.features.map(f=>`<tr>
       <td class="id">${f.id}</td><td>${f.name}<br><span class="edu">${f.desc||""}</span></td>
       <td class="num">${f.cat}</td><td class="num">${f.md}</td></tr>`).join("")}
-    <tr class="total"><td colspan="3">?⑷퀎</td><td class="num">${c.md}</td></tr>
+    <tr class="total"><td colspan="3">합계</td><td class="num">${c.md}</td></tr>
     </tbody>
   </table>
 
-  <h3 class="art">3. 怨듭닔 ?곗젙 洹쇨굅</h3>
-  <p class="body">怨듭닔??湲곕뒫 ?⑥쐞 異붿젙(?섑뼢??怨??붾㈃쨌API ?⑥쐞 異붿젙(?곹뼢????援먯감 寃利앺븯???곗젙?섏???
-  ?ㅺ퀎쨌援ы쁽쨌?뚯뒪?몃? ?ы븿??媛믪씠硫? 諛쒖＜泥??묒“ 吏?곗쑝濡??명븳 ?湲곕뒗 ?ы븿?섏? ?딅뒗??
-  ?ъ엯 ?몄썝 ${state.team}紐?湲곗? ???묒뾽??${Math.ceil(c.days)}?쇱씠 ?뚯슂?쒕떎.</p>
+  <h3 class="art">3. 공수 산정 근거</h3>
+  <p class="body">공수는 기능 단위 추정(하향식)과 화면·API 단위 추정(상향식)을 교차 검증하여 산정하였다.
+  설계·구현·테스트를 포함한 값이며, 발주처 협조 지연으로 인한 대기는 포함하지 않는다.
+  투입 인원 ${state.team}명 기준 실 작업일 ${Math.ceil(c.days)}일이 소요된다.</p>
 
-  <h3 class="art">4. 寃ъ쟻 湲덉븸</h3>
+  <h3 class="art">4. 견적 금액</h3>
   <table class="grid">
-    <thead><tr><th>援щ텇</th><th style="width:96px">?곗떇</th><th style="width:120px">湲덉븸 (??</th></tr></thead>
+    <thead><tr><th>구분</th><th style="width:96px">산식</th><th style="width:120px">금액 (원)</th></tr></thead>
     <tbody>
-      <tr><td>?멸굔鍮?/td><td class="num">${c.md} M/D 횞 ${won(state.rate)}</td><td class="num">${won(c.labor)}</td></tr>
-      <tr><td>?쒓꼍鍮?/td><td class="num">?멸굔鍮?횞 ${state.over}%</td><td class="num">${won(Math.round(c.over))}</td></tr>
-      <tr><td>湲곗닠猷?/td><td class="num">?멸굔鍮?횞 ${state.margin}%</td><td class="num">${won(Math.round(c.margin))}</td></tr>
-      ${c.disc>0?`<tr><td>?좎씤</td><td class="num">??${state.disc}%</td><td class="num">??${won(Math.round(c.disc))}</td></tr>`:""}
-      <tr class="total"><td colspan="2">怨듦툒媛??/td><td class="num">${won(c.supply)}</td></tr>
-      <tr><td colspan="2">遺媛媛移섏꽭 (10%)</td><td class="num">${won(c.vat)}</td></tr>
-      <tr class="grand"><td colspan="2">珥?寃ъ쟻 湲덉븸</td><td class="num">??${won(c.total)}</td></tr>
+      <tr><td>인건비</td><td class="num">${c.md} M/D × ${won(state.rate)}</td><td class="num">${won(c.labor)}</td></tr>
+      <tr><td>제경비</td><td class="num">인건비 × ${state.over}%</td><td class="num">${won(Math.round(c.over))}</td></tr>
+      <tr><td>기술료</td><td class="num">인건비 × ${state.margin}%</td><td class="num">${won(Math.round(c.margin))}</td></tr>
+      ${c.disc>0?`<tr><td>할인</td><td class="num">△ ${state.disc}%</td><td class="num">△ ${won(Math.round(c.disc))}</td></tr>`:""}
+      <tr class="total"><td colspan="2">공급가액</td><td class="num">${won(c.supply)}</td></tr>
+      <tr><td colspan="2">부가가치세 (10%)</td><td class="num">${won(c.vat)}</td></tr>
+      <tr class="grand"><td colspan="2">총 견적 금액</td><td class="num">₩ ${won(c.total)}</td></tr>
     </tbody>
   </table>
-  <p class="body" style="text-align:right;font-size:12px;font-weight:700">湲덉븸: ?쇨툑 ${won(c.total)}?먯젙 (??${won(c.total)})</p>
+  <p class="body" style="text-align:right;font-size:12px;font-weight:700">금액: 일금 ${won(c.total)}원정 (₩ ${won(c.total)})</p>
 
-  <h3 class="art">5. ?꾩젣 議곌굔</h3>
+  <h3 class="art">5. 전제 조건</h3>
   <ol class="clause">
-    <li>蹂?寃ъ쟻? ?곷떞 湲곕줉??紐낆떆??踰붿쐞瑜?湲곗??쇰줈 ?섎ŉ, 踰붿쐞 異붽? ??蹂꾨룄 寃ъ쟻?쒕떎.</li>
-    <li>?몃? ?쒖뒪???곕룞? ?곷? ?쒖뒪?쒖쓽 API 臾몄꽌 ?쒓났???꾩젣濡??쒕떎.</li>
-    <li>蹂몄씤?뺤씤쨌??꾩뒪?ы봽 ???몃? ?몄쬆 ?쒕퉬???댁슜猷뚮뒗 ?ㅻ퉬 ?뺤궛?쒕떎.</li>
-    <li>?쒕쾭쨌?꾨찓?????명봽??鍮꾩슜? ?붾퀎 蹂꾨룄 泥?뎄?쒕떎.</li>
-    <li>寃ъ쟻 ?좏슚湲곌컙? 諛쒗뻾?쇰줈遺??30?쇱씠??</li>
+    <li>본 견적은 상담 기록에 명시된 범위를 기준으로 하며, 범위 추가 시 별도 견적한다.</li>
+    <li>외부 시스템 연동은 상대 시스템의 API 문서 제공을 전제로 한다.</li>
+    <li>본인확인·타임스탬프 등 외부 인증 서비스 이용료는 실비 정산한다.</li>
+    <li>서버·도메인 등 인프라 비용은 월별 별도 청구한다.</li>
+    <li>견적 유효기간은 발행일로부터 30일이다.</li>
   </ol>
-  <h4 class="sub">?쒖쇅 踰붿쐞</h4>
-  <p class="body">湲곗〈 ERP ?먯껜??湲곕뒫 媛쒖꽑, ?섎뱶?⑥뼱 援щℓ, ?댁쁺 ?몃젰 援먯쑁(蹂꾨룄 ?묒쓽), ?깆뒪?좎뼱 諛고룷.</p>
+  <h4 class="sub">제외 범위</h4>
+  <p class="body">기존 ERP 자체의 기능 개선, 하드웨어 구매, 운영 인력 교육(별도 협의), 앱스토어 배포.</p>
 
   <div class="signrow">
     <div class="signbox">
-      <div class="role">?쒖븞??/div>
+      <div class="role">제안사</div>
       <div class="nm">${state.supplier}</div>
-      <div class="dt">??쒖씠??${" "}</div>
+      <div class="dt">대표이사 ${" "}</div>
       <div class="line"></div>
-      <div class="sig">(??</div>
+      <div class="sig">(인)</div>
     </div>
     <div class="signbox">
-      <div class="role">?섏떊</div>
+      <div class="role">수신</div>
       <div class="nm">${state.client}</div>
       <div class="dt">${dstr(new Date())}</div>
       <div class="line"></div>
@@ -938,31 +944,32 @@ function docEstimate(){
   </div>
 
   ${hashLine("estimate")}
-  <div class="foot"><span>DOCFLOW 쨌 湲곗닠寃ъ쟻??/span><span>2 / 5</span></div>`;
+  <div class="foot"><span>DOCFLOW · 기술견적서</span><span>2 / 5</span></div>`;
 }
 
 /* ============================================================
-   DOC 3 ??湲곕뒫紐낆꽭??   ============================================================ */
+   DOC 3 — 기능명세서
+   ============================================================ */
 function docSpec(){
   const c = calc();
-  const pr = ["??,"以?,"??];
+  const pr = ["상","중","하"];
   return `
-  ${dhead("湲???紐?????,"FUNCTIONAL SPECIFICATION")}
+  ${dhead("기 능 명 세 서","FUNCTIONAL SPECIFICATION")}
   ${metaBlock([
-    ["?꾨줈?앺듃", state.project, "臾몄꽌踰덊샇", DOC_NO+"-SPEC"],
-    ["怨좉컼??, state.client, "?묒꽦??, dstr(new Date())],
-    ["湲곗? 寃ъ쟻", DOC_NO+"-EST", "珥?怨듭닔", c.md+" M/D"]
+    ["프로젝트", state.project, "문서번호", DOC_NO+"-SPEC"],
+    ["고객사", state.client, "작성일", dstr(new Date())],
+    ["기준 견적", DOC_NO+"-EST", "총 공수", c.md+" M/D"]
   ])}
 
-  <h3 class="art">1. 臾몄꽌 紐⑹쟻</h3>
-  <p class="body">蹂?紐낆꽭?쒕뒗 湲곗닠 寃ъ쟻??${DOC_NO}-EST)??湲곕뒫 ??ぉ??援ы쁽 媛?ν븳 ?⑥쐞濡?遺꾪빐??寃껋씠??
-  媛???ぉ??ID쨌怨듭닔쨌?곸뿭? 寃ъ쟻?쒖? ?숈씪??媛믪쓣 ?좎??섎ŉ, 蹂寃?諛쒖깮 ???묒そ 臾몄꽌瑜??④퍡 媛쒖젙?쒕떎.</p>
+  <h3 class="art">1. 문서 목적</h3>
+  <p class="body">본 명세서는 기술 견적서(${DOC_NO}-EST)의 기능 항목을 구현 가능한 단위로 분해한 것이다.
+  각 항목의 ID·공수·영역은 견적서와 동일한 값을 유지하며, 변경 발생 시 양쪽 문서를 함께 개정한다.</p>
 
-  <h3 class="art">2. 湲곕뒫 紐⑸줉</h3>
+  <h3 class="art">2. 기능 목록</h3>
   <table class="grid">
     <thead><tr>
-      <th style="width:52px">ID</th><th>湲곕뒫紐?/th><th style="width:66px">?곸뿭</th>
-      <th style="width:40px">?곗꽑</th><th style="width:40px">怨듭닔</th>
+      <th style="width:52px">ID</th><th>기능명</th><th style="width:66px">영역</th>
+      <th style="width:40px">우선</th><th style="width:40px">공수</th>
     </tr></thead>
     <tbody>
     ${state.features.map((f,i)=>`<tr>
@@ -970,37 +977,37 @@ function docSpec(){
       <td class="num">${f.cat}</td>
       <td class="num"><span class="pill ${i<3?"hi":""}">${pr[i%3]}</span></td>
       <td class="num">${f.md}</td></tr>`).join("")}
-    <tr class="total"><td colspan="4">?⑷퀎</td><td class="num">${c.md}</td></tr>
+    <tr class="total"><td colspan="4">합계</td><td class="num">${c.md}</td></tr>
     </tbody>
   </table>
 
-  <h3 class="art">3. ?곸꽭 ?붽굔</h3>
+  <h3 class="art">3. 상세 요건</h3>
   ${state.features.map((f,i)=>`
-    <h4 class="sub">${f.id} &nbsp;${f.name} <span class="edu">??${f.cat} / ${f.md} M/D</span></h4>
+    <h4 class="sub">${f.id} &nbsp;${f.name} <span class="edu">— ${f.cat} / ${f.md} M/D</span></h4>
     <table class="grid">
-      <tr><th style="width:66px">湲곕뒫 媛쒖슂</th><td colspan="3">${f.desc||"??}</td></tr>
-      <tr><th>?낅젰</th><td>?ъ슜???낅젰媛? ?몃? ?곕룞 ?곗씠??/td>
-          <th style="width:66px">異쒕젰</th><td>?붾㈃ ?쒖떆, ?앹꽦 臾몄꽌, ?뚮┝</td></tr>
-      <tr><th>?덉쇅 泥섎━</th><td colspan="3">?꾩닔媛??꾨씫, 沅뚰븳 ?놁쓬, ?몃? ?곕룞 ?ㅽ뙣 ???ъ떆??諛??ъ슜???덈궡</td></tr>
-      <tr><th>寃??湲곗?</th><td colspan="3">?뺤긽 ?먮쫫 1??+ ?덉쇅 ?먮쫫 2???댁긽 ?듦낵, 媛먯궗濡쒓렇 湲곕줉 ?뺤씤</td></tr>
+      <tr><th style="width:66px">기능 개요</th><td colspan="3">${f.desc||"—"}</td></tr>
+      <tr><th>입력</th><td>사용자 입력값, 외부 연동 데이터</td>
+          <th style="width:66px">출력</th><td>화면 표시, 생성 문서, 알림</td></tr>
+      <tr><th>예외 처리</th><td colspan="3">필수값 누락, 권한 없음, 외부 연동 실패 시 재시도 및 사용자 안내</td></tr>
+      <tr><th>검수 기준</th><td colspan="3">정상 흐름 1회 + 예외 흐름 2회 이상 통과, 감사로그 기록 확인</td></tr>
     </table>
   `).join("")}
 
-  <h3 class="art">4. 怨듯넻 ?붽굔</h3>
+  <h3 class="art">4. 공통 요건</h3>
   <ol class="clause">
-    <li>紐⑤뱺 ?붾㈃? 1280px ?댁긽 ?곗뒪?ы넲怨?360px ?댁긽 紐⑤컮?쇱뿉???ъ슜 媛?ν빐???쒕떎.</li>
-    <li>紐⑤뱺 ?앹꽦쨌?섏젙쨌??젣 ?됱쐞???섑뻾?먃룹떆媛겶텶P? ?④퍡 媛먯궗濡쒓렇??湲곕줉?쒕떎.</li>
-    <li>沅뚰븳? 議곗쭅 ????븷 ??媛쒕퀎 ?ъ슜???쒖쑝濡?遺?ы븯硫? 理쒖냼 沅뚰븳 ?먯튃???곸슜?쒕떎.</li>
-    <li>諛쒗뻾 ?꾨즺??臾몄꽌???섏젙?????놁쑝硫? 媛쒖젙 ????踰꾩쟾?쇰줈留??앹꽦?쒕떎.</li>
-    <li>媛쒖씤?뺣낫 ??ぉ? ??????뷀샇?뷀븯怨? 議고쉶 ?대젰??蹂꾨룄 蹂닿??쒕떎.</li>
+    <li>모든 화면은 1280px 이상 데스크톱과 360px 이상 모바일에서 사용 가능해야 한다.</li>
+    <li>모든 생성·수정·삭제 행위는 수행자·시각·IP와 함께 감사로그에 기록한다.</li>
+    <li>권한은 조직 → 역할 → 개별 사용자 순으로 부여하며, 최소 권한 원칙을 적용한다.</li>
+    <li>발행 완료된 문서는 수정할 수 없으며, 개정 시 새 버전으로만 생성한다.</li>
+    <li>개인정보 항목은 저장 시 암호화하고, 조회 이력을 별도 보관한다.</li>
   </ol>
 
   ${hashLine("spec")}
-  <div class="foot"><span>DOCFLOW 쨌 湲곕뒫紐낆꽭??/span><span>3 / 5</span></div>`;
+  <div class="foot"><span>DOCFLOW · 기능명세서</span><span>3 / 5</span></div>`;
 }
 
 /* ============================================================
-   DOC 4 ???꾨줈?앺듃 ?쇱젙
+   DOC 4 — 프로젝트 일정
    ============================================================ */
 function docSchedule(){
   const c = calc();
@@ -1008,8 +1015,9 @@ function docSchedule(){
   const totalW = c.weeks;
   const totalD = totalW * 5;
   const pct = d => (d / totalD * 100);
-  const cal = d => Math.round(d * 7 / 5);          // ?묒뾽?????щ젰??
-  // ?ㅺ퀎 ?깃꺽 湲곕뒫???욎쑝濡?紐⑥븘 ?쒖감 諛곗튂
+  const cal = d => Math.round(d * 7 / 5);          // 작업일 → 달력일
+
+  // 설계 성격 기능을 앞으로 모아 순차 배치
   const team = c.team;
   const ordered = [
     ...state.features.filter(f=>f.cat===CATS[0]),
@@ -1023,38 +1031,39 @@ function docSchedule(){
     return r;
   });
   const devEnd = cursor;
-  const k = totalD / Math.max(devEnd, 0.001);       // 踰꾪띁 ?ы븿??李⑦듃 ??뿉 ?뺢퇋??  rows.forEach(r=>{ r.start *= k; r.dur *= k; });
+  const k = totalD / Math.max(devEnd, 0.001);       // 버퍼 포함해 차트 폭에 정규화
+  rows.forEach(r=>{ r.start *= k; r.dur *= k; });
   const planEnd = rows.filter(r=>r.cat===CATS[0]).reduce((m,r)=>r.start+r.dur,0);
   const qaStart = totalD * 0.88;
 
   const phases = [
-    {n:"?ㅺ퀎", s:0, e:planEnd, cls:"ph1"},
-    {n:"媛쒕컻", s:planEnd, e:Math.max(qaStart, planEnd+0.1), cls:"ph2"},
-    {n:"QA쨌?닿?", s:qaStart, e:totalD, cls:"ph3"}
+    {n:"설계", s:0, e:planEnd, cls:"ph1"},
+    {n:"개발", s:planEnd, e:Math.max(qaStart, planEnd+0.1), cls:"ph2"},
+    {n:"QA·이관", s:qaStart, e:totalD, cls:"ph3"}
   ];
 
   const milestone = [
-    {n:"李⑹닔 쨌 ?μ삤??, d:start, note:"?곷떞湲곕줉쨌紐낆꽭???뺤젙"},
-    {n:"?ㅺ퀎 ?뺤젙", d:addDays(start, cal(planEnd)+2), note:"?붾㈃?뺤쓽?? DB ?ㅺ퀎??},
-    {n:"1李??ㅽ뵂 (?듭떖 湲곕뒫)", d:addDays(start, cal(totalD*0.55)), note:"寃ъ쟻쨌怨꾩빟 ?앹꽦"},
-    {n:"?듯빀 ?뚯뒪??, d:addDays(start, cal(qaStart)), note:"?몃? ?곕룞 ?ы븿"},
-    {n:"理쒖쥌 寃?샕룹삤??, d:c.end, note:"?댁쁺 ?닿?"}
+    {n:"착수 · 킥오프", d:start, note:"상담기록·명세서 확정"},
+    {n:"설계 확정", d:addDays(start, cal(planEnd)+2), note:"화면정의서, DB 설계서"},
+    {n:"1차 오픈 (핵심 기능)", d:addDays(start, cal(totalD*0.55)), note:"견적·계약 생성"},
+    {n:"통합 테스트", d:addDays(start, cal(qaStart)), note:"외부 연동 포함"},
+    {n:"최종 검수·오픈", d:c.end, note:"운영 이관"}
   ];
 
   const legend = CATS.map((cat,i)=>
     `<span class="lg"><i class="sw ${CATCLASS[cat]}"></i>${cat}</span>`).join("");
 
   return `
-  ${dhead("??濡???????????,"PROJECT SCHEDULE")}
+  ${dhead("프 로 젝 트 일 정 표","PROJECT SCHEDULE")}
   ${metaBlock([
-    ["?꾨줈?앺듃", state.project, "臾몄꽌踰덊샇", DOC_NO+"-SCH"],
-    ["李⑹닔??, dstr(start), "?꾨즺 ?덉젙", dstr(c.end)],
-    ["珥?湲곌컙", totalW+"二?, "?ъ엯 ?몄썝", team+"紐?]
+    ["프로젝트", state.project, "문서번호", DOC_NO+"-SCH"],
+    ["착수일", dstr(start), "완료 예정", dstr(c.end)],
+    ["총 기간", totalW+"주", "투입 인원", team+"명"]
   ])}
 
-  <h3 class="art">1. ?꾩껜 ?쇱젙</h3>
+  <h3 class="art">1. 전체 일정</h3>
   <div class="gantt" style="--cols:${totalW}">
-    <div class="ghead"><div>湲곕뒫</div>
+    <div class="ghead"><div>기능</div>
       <div class="gscale">${Array.from({length:totalW},(_,i)=>
         `<span style="left:${(i+0.5)/totalW*100}%">W${i+1}</span>`).join("")}</div>
     </div>
@@ -1069,9 +1078,9 @@ function docSchedule(){
   </div>
   <div class="legend">${legend}</div>
 
-  <h3 class="art">2. 留덉씪?ㅽ넠</h3>
+  <h3 class="art">2. 마일스톤</h3>
   <table class="grid">
-    <thead><tr><th style="width:34px">No</th><th>援щ텇</th><th style="width:88px">?덉젙??/th><th style="width:150px">?곗텧臾?/th></tr></thead>
+    <thead><tr><th style="width:34px">No</th><th>구분</th><th style="width:88px">예정일</th><th style="width:150px">산출물</th></tr></thead>
     <tbody>
     ${milestone.map((m,i)=>`<tr>
       <td class="num">${pad2(i+1)}</td><td>${m.n}</td>
@@ -1079,36 +1088,37 @@ function docSchedule(){
     </tbody>
   </table>
 
-  <h3 class="art">3. ?④퀎蹂?怨듭닔 諛곕텇</h3>
+  <h3 class="art">3. 단계별 공수 배분</h3>
   <table class="grid">
-    <thead><tr><th>?④퀎</th><th style="width:80px">怨듭닔</th><th style="width:70px">?몄썝</th><th style="width:74px">湲곌컙</th></tr></thead>
+    <thead><tr><th>단계</th><th style="width:80px">공수</th><th style="width:70px">인원</th><th style="width:74px">기간</th></tr></thead>
     <tbody>
-      <tr><td>?ㅺ퀎</td><td class="num">${(planEnd*team).toFixed(1)}</td><td class="num">${team}</td><td class="num">${Math.ceil(planEnd/5)}二?/td></tr>
-      <tr><td>媛쒕컻</td><td class="num">${((qaStart-planEnd)*team).toFixed(1)}</td><td class="num">${team}</td><td class="num">${Math.ceil((qaStart-planEnd)/5)}二?/td></tr>
-      <tr><td>QA쨌?닿?</td><td class="num">${((totalD-qaStart)*team).toFixed(1)}</td><td class="num">${Math.max(1,team-1)}</td><td class="num">${Math.ceil((totalD-qaStart)/5)}二?/td></tr>
-      <tr class="total"><td>?⑷퀎</td><td class="num">${c.md}</td><td class="num">??/td><td class="num">${totalW}二?/td></tr>
+      <tr><td>설계</td><td class="num">${(planEnd*team).toFixed(1)}</td><td class="num">${team}</td><td class="num">${Math.ceil(planEnd/5)}주</td></tr>
+      <tr><td>개발</td><td class="num">${((qaStart-planEnd)*team).toFixed(1)}</td><td class="num">${team}</td><td class="num">${Math.ceil((qaStart-planEnd)/5)}주</td></tr>
+      <tr><td>QA·이관</td><td class="num">${((totalD-qaStart)*team).toFixed(1)}</td><td class="num">${Math.max(1,team-1)}</td><td class="num">${Math.ceil((totalD-qaStart)/5)}주</td></tr>
+      <tr class="total"><td>합계</td><td class="num">${c.md}</td><td class="num">—</td><td class="num">${totalW}주</td></tr>
     </tbody>
   </table>
 
   <div class="note">
-    ???쇱젙? 珥?${c.md} M/D瑜?${team}紐낆씠 蹂묐젹 ?섑뻾?섎뒗 寃껋쓣 ?꾩젣濡??곗텧?섏뿀??
-    怨좉컼 痢?寃?샕룻뵾?쒕갚 湲곌컙? 媛??④퀎??2?곸뾽?쇱뵫 ?ы븿?섏뼱 ?덉쑝硫? ?대? 珥덇낵??寃쎌슦 ?쇱젙???쒖뿰?쒕떎.
+    위 일정은 총 ${c.md} M/D를 ${team}명이 병렬 수행하는 것을 전제로 산출되었다.
+    고객 측 검수·피드백 기간은 각 단계에 2영업일씩 포함되어 있으며, 이를 초과할 경우 일정이 순연된다.
   </div>
 
   ${hashLine("schedule")}
-  <div class="foot"><span>DOCFLOW 쨌 ?꾨줈?앺듃 ?쇱젙??/span><span>4 / 5</span></div>`;
+  <div class="foot"><span>DOCFLOW · 프로젝트 일정표</span><span>4 / 5</span></div>`;
 }
 
 /* ============================================================
-   DOC 5 ??怨꾩빟??   ============================================================ */
+   DOC 5 — 계약서
+   ============================================================ */
 function docContract(){
   const c = calc();
   const start = new Date(state.start);
-  const supply = c.supply;                      // ?묒떇: 遺媛??蹂꾨룄
+  const supply = c.supply;                      // 양식: 부가세 별도
   const down = Math.round(supply*0.3/10)*10;
   const bal = supply - down;
   const S = state.supplier;
-  const ADDR = "?쒖슱?밸퀎??湲덉쿇援??먯궛濡?0湲??꾨?吏?앹궛?낆꽱??A??1210/1702??;
+  const ADDR = "서울특별시 금천구 두산로70길 현대지식산업센터 A동 1210/1702호";
   const P = state.party;
   const filled = P.status !== "PENDING";
   const gapName = filled ? P.name : state.client;
@@ -1118,105 +1128,108 @@ function docContract(){
   const cell = (v,w) => v ? v : `<span class="blank" style="width:${w}px"></span>`;
 
   return `
-  ${dhead("??????????媛?諛?怨?????,"SOFTWARE DEVELOPMENT AGREEMENT")}
+  ${dhead("소 프 트 웨 어 개 발 계 약 서","SOFTWARE DEVELOPMENT AGREEMENT")}
   ${filled
-    ? `<div class="vnote ok"><b>泥닿껐蹂?v${state.docVersion}</b> 쨌 媛??뺣낫 ?낅젰 ?꾨즺 ${dstr(P.filledAt||new Date())} 쨌 ?낅젰媛믪? 媛묒씠 吏곸젒 ?뺤씤??媛믪엯?덈떎</div>`
-    : `<div class="vnote"><b>諛쒗뻾蹂?v1</b> 쨌 媛??뺣낫 誘멸린?????쒕챸 ?붿껌 ??媛묒씠 吏곸젒 ?낅젰????v2濡??ъ깮?깅맗?덈떎</div>`}
+    ? `<div class="vnote ok"><b>체결본 v${state.docVersion}</b> · 갑 정보 입력 완료 ${dstr(P.filledAt||new Date())} · 입력값은 갑이 직접 확인한 값입니다</div>`
+    : `<div class="vnote"><b>발행본 v1</b> · 갑 정보 미기입 — 서명 요청 시 갑이 직접 입력한 뒤 v2로 재생성됩니다</div>`}
 
   <p class="body" style="margin-top:22px">
-  ${state.client}???섍컩?숈씠???섍퀬 ${S}瑜??섏쓣?숈씠???섏뿬 媛뫢룹쓣 ?뱀궗?먭컙???ㅼ쓬怨?媛숈?
-  ?뚰봽?몄썾??媛쒕컻 怨꾩빟??泥닿껐?쒕떎.</p>
+  ${state.client}을 ‘갑’이라 하고 ${S}를 ‘을’이라 하여 갑·을 당사자간에 다음과 같은
+  소프트웨어 개발 계약을 체결한다.</p>
 
-  <h3 class="art">??1 議?/h3>
-  <p class="body">?꾩? 媛묒뿉 ??섏뿬 ?ㅼ쓬 ?뚰봽?몄썾?대? ?꾨옒 議고빆???쎌젙?쇰줈 媛쒕컻?⑺뭹?쒕떎.</p>
+  <h3 class="art">제 1 조</h3>
+  <p class="body">을은 갑에 대하여 다음 소프트웨어를 아래 조항의 약정으로 개발납품한다.</p>
   <table class="grid">
-    <thead><tr><th style="width:74px">援щ텇</th><th>?댁슜</th></tr></thead>
+    <thead><tr><th style="width:74px">구분</th><th>내용</th></tr></thead>
     <tbody>
-      <tr><td>媛쒕컻 ???/td><td>${state.project}</td></tr>
-      <tr><td>?붽뎄?ъ뼇</td><td>蹂꾩꺼 湲곕뒫紐낆꽭??${DOC_NO}-SPEC (湲곕뒫 ${state.features.length}媛?</td></tr>
-      <tr><td>媛쒕컻 湲곌컙</td><td>${kdate(start)} ~ ${kdate(c.end)}</td></tr>
+      <tr><td>개발 대상</td><td>${state.project}</td></tr>
+      <tr><td>요구사양</td><td>별첨 기능명세서 ${DOC_NO}-SPEC (기능 ${state.features.length}개)</td></tr>
+      <tr><td>개발 기간</td><td>${kdate(start)} ~ ${kdate(c.end)}</td></tr>
     </tbody>
   </table>
-  <p class="body">1. ?뚰봽?몄썾?댁쓽 媛쒕컻 諛??쒕떇(媛묒쓽 ?붽뎄?ъ뼇 李몄“) 媛쒕컻湲덉븸?
-  湲?<b>${won(supply)}</b>??遺媛??蹂꾨룄)?쇰줈 ?뺥븯怨? 媛묒? ?꾩뿉 ??섏뿬 ?ㅼ쓬怨?媛숈? 諛⑸쾿?쇰줈
-  洹??湲덉쓣 吏湲됲븯湲곕줈 ?쒕떎.</p>
+  <p class="body">1. 소프트웨어의 개발 및 튜닝(갑의 요구사양 참조) 개발금액은
+  금 <b>${won(supply)}</b>원(부가세 별도)으로 정하고, 갑은 을에 대하여 다음과 같은 방법으로
+  그 대금을 지급하기로 한다.</p>
 
-  <h3 class="art">??2 議?/h3>
+  <h3 class="art">제 2 조</h3>
   <table class="grid">
-    <thead><tr><th style="width:60px">援щ텇</th><th style="width:190px">吏湲??쒓린</th><th style="width:44px">鍮꾩쑉</th><th style="width:104px">湲덉븸 (??</th></tr></thead>
+    <thead><tr><th style="width:60px">구분</th><th style="width:190px">지급 시기</th><th style="width:44px">비율</th><th style="width:104px">금액 (원)</th></tr></thead>
     <tbody>
-      <tr><td>怨꾩빟湲?/td><td>蹂?怨꾩빟 ?깅┰怨??숈떆</td><td class="num">30%</td><td class="num">${won(down)}</td></tr>
-      <tr><td>?붽툑</td><td>理쒖쥌 ?⑺뭹??/td><td class="num">70%</td><td class="num">${won(bal)}</td></tr>
-      <tr class="grand"><td colspan="3">?⑷퀎 (遺媛??蹂꾨룄)</td><td class="num">${won(supply)}</td></tr>
+      <tr><td>계약금</td><td>본 계약 성립과 동시</td><td class="num">30%</td><td class="num">${won(down)}</td></tr>
+      <tr><td>잔금</td><td>최종 납품일</td><td class="num">70%</td><td class="num">${won(bal)}</td></tr>
+      <tr class="grand"><td colspan="3">합계 (부가세 별도)</td><td class="num">${won(supply)}</td></tr>
     </tbody>
   </table>
-  <p class="body">1. 怨꾩빟湲?${won(down)}??遺媛??蹂꾨룄)? 蹂?怨꾩빟?깅┰怨??숈떆???꾩뿉寃?吏湲됲븳??<br>
-  2. ?붽툑 ${won(bal)}??遺媛??蹂꾨룄)? 理쒖쥌 ?⑺뭹?쇱뿉 ?꾩뿉寃?吏湲됲븳??</p>
-  <p class="body">?꾩? <b>${kdate(c.end)}</b>源뚯? ?뚰봽?몄썾???꾩껜 援ъ꽦 諛??꾩껜 湲곕뒫??援ы쁽??  ?꾩꽦 ?쒗뭹???⑺뭹?쒕떎.</p>
+  <p class="body">1. 계약금 ${won(down)}원(부가세 별도)은 본 계약성립과 동시에 을에게 지급한다.<br>
+  2. 잔금 ${won(bal)}원(부가세 별도)은 최종 납품일에 을에게 지급한다.</p>
+  <p class="body">을은 <b>${kdate(c.end)}</b>까지 소프트웨어 전체 구성 및 전체 기능을 구현한
+  완성 제품을 납품한다.</p>
 
-  <h3 class="art">??3 議?/h3>
-  <p class="body">?꾩? ${kdate(start)}遺??蹂?嫄댁쓽 ?쒕퉬?ㅺ컻?쒖? 愿?⑤맂 ?쒕쾭?몄뒪???먮뒗 ?뱁샇?ㅽ똿 ?깆쓽
-  ?ъ쟾 以鍮꾨? ?쒕퉬??媛쒖떆???댁쟾???꾨즺?섎ŉ, ?몄뒪??鍮꾩슜? 媛묒쓽 遺?댁쑝濡??쒕떎.</p>
+  <h3 class="art">제 3 조</h3>
+  <p class="body">을은 ${kdate(start)}부터 본 건의 서비스개시와 관련된 서버호스팅 또는 웹호스팅 등의
+  사전 준비를 서비스 개시일 이전에 완료하며, 호스팅 비용은 갑의 부담으로 한다.</p>
 
-  <h3 class="art">??4 議?/h3>
-  <p class="body">媛묒쓽 媛쒕컻 愿???먮즺?쒓났 誘몃퉬濡??명븳 媛쒕컻 湲곌컙 吏?곗뿉 ????꾩? 梨낆엫??吏吏 ?딆쑝硫?
-  吏???쇱닔留뚰겮 ?⑺뭹?쇱옄瑜??곗옣?????덈떎.</p>
+  <h3 class="art">제 4 조</h3>
+  <p class="body">갑의 개발 관련 자료제공 미비로 인한 개발 기간 지연에 대해 을은 책임을 지지 않으며,
+  지연 일수만큼 납품일자를 연장할 수 있다.</p>
 
-  <h3 class="art">??5 議?/h3>
-  <p class="body">媛뫢룹쓣 ???뱀궗?먯쓽 ?쇰갑??蹂?嫄?怨꾩빟???꾨컲???뚮뒗 媛묒? 怨꾩빟湲덉쓣 ?ш린?섍퀬
-  ?꾩? 洹?諛곗븸???쒓났?섏뿬 蹂?怨꾩빟???댁빟?섍린濡??쒕떎.</p>
+  <h3 class="art">제 5 조</h3>
+  <p class="body">갑·을 양 당사자의 일방이 본 건 계약을 위반할 때는 갑은 계약금을 포기하고
+  을은 그 배액을 제공하여 본 계약을 해약하기로 한다.</p>
 
-  <h3 class="art">??6 議?/h3>
-  <p class="body">蹂?怨꾩빟???섑븳 ?뚰봽?몄썾??媛쒕컻??愿???쇱껜??鍮꾩슜? ?꾩쓽 遺?댁쑝濡??쒕떎.</p>
+  <h3 class="art">제 6 조</h3>
+  <p class="body">본 계약에 의한 소프트웨어 개발에 관한 일체의 비용은 을의 부담으로 한다.</p>
 
-  <h3 class="art">??7 議?/h3>
-  <p class="body">媛뫢룹쓣 ?묒옄???쇰갑??蹂?嫄?怨꾩빟???꾨컲 ??洹??곷?諛⑹? 理쒓퀬 ?놁씠 蹂?嫄?怨꾩빟??  ?댁젣?????덈떎. ?? ???댁젣濡??명븯???앷린??媛곸쥌 鍮꾩슜????댁꽌??洹??먰빐諛곗긽??泥?뎄??沅뚮━媛 ?덈떎.</p>
+  <h3 class="art">제 7 조</h3>
+  <p class="body">갑·을 양자의 일방이 본 건 계약을 위반 시 그 상대방은 최고 없이 본 건 계약을
+  해제할 수 있다. 단, 이 해제로 인하여 생기는 각종 비용에 대해서는 그 손해배상을 청구할 권리가 있다.</p>
 
-  <h3 class="art">??8 議?/h3>
-  <p class="body">?좎?蹂댁닔??蹂꾨룄 怨꾩빟???섑븯怨? ?꾩꽦 ?쒗뭹???ㅻ쪟?????蹂댁쬆 湲곌컙??  理쒖쥌 ?⑺뭹?쇰줈遺??6媛쒖썡濡??쒕떎.</p>
+  <h3 class="art">제 8 조</h3>
+  <p class="body">유지보수는 별도 계약에 의하고, 완성 제품의 오류에 대한 보증 기간을
+  최종 납품일로부터 6개월로 한다.</p>
 
-  <p class="body" style="margin-top:22px">??怨꾩빟??泥닿껐?⑥뿉 ?덉뼱 ?꾩씪??利앺븯湲??꾪븯??怨꾩빟?쒕? 2???묒꽦,
-  ?좎씤?섏뿬 媛뫢룹쓣 媛곴컖 1?듭뵫 蹂닿??쒕떎.</p>
+  <p class="body" style="margin-top:22px">위 계약을 체결함에 있어 후일에 증하기 위하여 계약서를 2통 작성,
+  날인하여 갑·을 각각 1통씩 보관한다.</p>
   <p class="body" style="text-align:center;font-weight:600;margin:18px 0">${kdate(new Date())}</p>
 
   <table class="grid party">
-    <thead><tr><th style="width:78px">援щ텇</th><th>媛?(諛쒖＜??</th><th>??(?섍툒??</th></tr></thead>
+    <thead><tr><th style="width:78px">구분</th><th>갑 (발주자)</th><th>을 (수급자)</th></tr></thead>
     <tbody>
-      <tr><td>?곹샇</td><td>${gapName}</td><td>${S}</td></tr>
-      <tr><td>二쇱냼</td><td>${cell(gapAddr,190)}</td><td>${ADDR}</td></tr>
-      <tr><td>?ъ뾽?먮쾲??/td><td>${cell(gapNo,120)}</td><td>${cell("",120)}</td></tr>
-      <tr><td>?깅챸</td><td>${cell(gapCeo,96)}</td><td>${state.ceo}</td></tr>
+      <tr><td>상호</td><td>${gapName}</td><td>${S}</td></tr>
+      <tr><td>주소</td><td>${cell(gapAddr,190)}</td><td>${ADDR}</td></tr>
+      <tr><td>사업자번호</td><td>${cell(gapNo,120)}</td><td>${cell("",120)}</td></tr>
+      <tr><td>성명</td><td>${cell(gapCeo,96)}</td><td>${state.ceo}</td></tr>
     </tbody>
   </table>
 
   <div class="signrow" style="margin-top:0">
     <div class="signbox">
-      <div class="role">媛?쨌 諛쒖＜??/div>
+      <div class="role">갑 · 발주자</div>
       <div class="nm">${gapName}</div>
-      <div class="dt">??쒖씠??{gapCeo ? " " + gapCeo : ""}</div>
+      <div class="dt">대표이사${gapCeo ? " " + gapCeo : ""}</div>
       <div class="line"></div>
-      ${state.signed?`<div class="sig">${shortName(state.client).slice(0,4)}</div><div class="stamp"><span>${shortName(state.client).slice(0,4)}</span><span>??쒖씠??/span></div>`:""}
+      ${state.signed?`<div class="sig">${shortName(state.client).slice(0,4)}</div><div class="stamp"><span>${shortName(state.client).slice(0,4)}</span><span>대표이사</span></div>`:""}
     </div>
     <div class="signbox">
-      <div class="role">??쨌 ?섍툒??/div>
+      <div class="role">을 · 수급자</div>
       <div class="nm">${S}</div>
-      <div class="dt">??쒖씠??/div>
+      <div class="dt">대표이사</div>
       <div class="dt" style="margin-top:1px">${state.ceo}</div>
       <div class="line"></div>
-      ${state.signed?`<div class="sig">${state.ceo}</div><div class="stamp"><span>${shortName(S).slice(0,4)}</span><span>??쒖씠??/span></div>`:""}
+      ${state.signed?`<div class="sig">${state.ceo}</div><div class="stamp"><span>${shortName(S).slice(0,4)}</span><span>대표이사</span></div>`:""}
     </div>
   </div>
 
   ${state.signed?`<div class="note" style="margin-top:16px">
-    ?꾩옄?쒕챸 ?꾨즺 ???쒕챸??1??쨌 ?쒕챸?쒓컖 ${tstamp(P.signedAt||new Date())} 쨌 臾몄꽌 ?좉툑???댄썑 ?섏젙 遺덇?)
+    전자서명 완료 — 서명자 1인 · 서명시각 ${tstamp(P.signedAt||new Date())} · 문서 잠금됨(이후 수정 불가)
   </div>`:""}
 
   <div class="note" style="margin-top:16px;border-left-color:var(--seal);background:#f7efe9">
-    <b>蹂꾩꺼</b> ??湲곕뒫紐낆꽭??쨌 ?꾨줈?앺듃 ?쇱젙??쨌 湲곗닠寃ъ쟻??쨌 ?곷떞湲곕줉??(臾몄꽌踰덊샇 ${DOC_NO} ?쇰젴)
+    <b>별첨</b> — 기능명세서 · 프로젝트 일정표 · 기술견적서 · 상담기록서 (문서번호 ${DOC_NO} 일련)
   </div>
 
   ${hashLine("contract", state.signed?"signed":"")}
-  <div class="foot"><span>?뚰봽?몄썾??媛쒕컻 怨꾩빟??쨌 ${S}</span><span>5 / 5</span></div>`;
+  <div class="foot"><span>소프트웨어 개발 계약서 · ${S}</span><span>5 / 5</span></div>`;
 }
 
 /* ============================================================
@@ -1236,14 +1249,14 @@ function renderTotals(){
   document.getElementById("tOver").textContent = wonW(c.over + c.margin);
   document.getElementById("tSupply").textContent = wonW(c.supply);
   document.getElementById("tVat").textContent = wonW(c.vat);
-  document.getElementById("tTotal").textContent = "??" + won(c.total);
-  document.getElementById("tDur").textContent = c.weeks + "二?;
+  document.getElementById("tTotal").textContent = "₩ " + won(c.total);
+  document.getElementById("tDur").textContent = c.weeks + "주";
   document.getElementById("topProj").textContent = state.project;
-  document.getElementById("topNo").textContent = DOC_NO + " 쨌 v" + state.docVersion + ".0";
+  document.getElementById("topNo").textContent = DOC_NO + " · v" + state.docVersion + ".0";
   const sb = document.getElementById("btnSign");
   if(sb){
-    sb.textContent = state.party.status==="SIGNED" ? "?쒕챸 ?꾨즺 ??
-      : state.party.status==="FILLED" ? "?쒕챸 怨꾩냽" : "?꾩옄?쒕챸 ?붿껌";
+    sb.textContent = state.party.status==="SIGNED" ? "서명 완료 ✓"
+      : state.party.status==="FILLED" ? "서명 계속" : "전자서명 요청";
   }
 }
 
@@ -1253,7 +1266,7 @@ function renderFeats(){
     <div class="feat">
       <input data-i="${i}" data-k="name" value="${(f.name||"").replace(/"/g,"&quot;")}">
       <input class="md" data-i="${i}" data-k="md" type="number" value="${f.md}" min="0" step="0.5">
-      <button class="del" data-del="${i}">횞</button>
+      <button class="del" data-del="${i}">×</button>
     </div>`).join("");
   el.querySelectorAll("input").forEach(inp=>{
     inp.oninput = e=>{
@@ -1265,7 +1278,7 @@ function renderFeats(){
   el.querySelectorAll("[data-del]").forEach(b=>{
     b.onclick = ()=>{ state.features.splice(+b.dataset.del,1); renderFeats(); renderAll(); };
   });
-  document.getElementById("featCount").textContent = state.features.length + "媛?;
+  document.getElementById("featCount").textContent = state.features.length + "개";
 }
 
 function renderAll(){
@@ -1289,26 +1302,26 @@ document.getElementById("btnParse").onclick = ()=>{
   const memo = document.getElementById("fMemo").value;
   state.memo = memo;
   state.features = parseMemo(memo);
-  document.getElementById("parsedInfo").textContent = state.features.length + "嫄?援ъ“??;
+  document.getElementById("parsedInfo").textContent = state.features.length + "건 구조화";
   renderFeats(); renderAll(); state.stage = 2; renderAll();
 };
 
 document.getElementById("btnAdd").onclick = ()=>{
-  state.features.push({id:"F-"+pad2(state.features.length+1).padStart(3,"0"), name:"??湲곕뒫", cat:"諛깆뿏??, md:4, desc:""});
+  state.features.push({id:"F-"+pad2(state.features.length+1).padStart(3,"0"), name:"새 기능", cat:"백엔드", md:4, desc:""});
   renderFeats(); renderAll();
 };
 
 /* ============================================================
-   SIGN FLOW ??媛?怨듬? ???낅젰 ????v2 ?ъ깮?????쒕챸 ???좉툑
+   SIGN FLOW — 갑 공란 → 입력 폼 → v2 재생성 → 서명 → 잠금
    ============================================================ */
-const FLOW_STEPS = ["?붿껌 ?뺤씤","蹂몄씤?뺤씤","媛??뺣낫","臾몄꽌 ?뺤씤","?쒕챸","?꾨즺"];
+const FLOW_STEPS = ["요청 확인","본인확인","갑 정보","문서 확인","서명","완료"];
 const DEMO_OTP = "123456";
 const ADDR_DB = [
-  {zip:"06141", road:"?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152", jibun:"?쒖슱 媛뺣궓援???궪??737"},
-  {zip:"13529", road:"寃쎄린???깅궓??遺꾨떦援??먭탳??줈 235", jibun:"寃쎄린 ?깅궓??遺꾨떦援??쇳룊??681"},
-  {zip:"48058", road:"遺?곌킅??떆 ?댁슫?援??쇳?以묒븰濡?97", jibun:"遺???댁슫?援??ъ넚??1220"},
-  {zip:"03925", road:"?쒖슱?밸퀎??留덊룷援??붾뱶而듬턿濡?396", jibun:"?쒖슱 留덊룷援??곸븫??1605"},
-  {zip:"34126", road:"??꾧킅??떆 ?좎꽦援???숇줈 291", jibun:"????좎꽦援?援ъ꽦??373-1"}
+  {zip:"06141", road:"서울특별시 강남구 테헤란로 152", jibun:"서울 강남구 역삼동 737"},
+  {zip:"13529", road:"경기도 성남시 분당구 판교역로 235", jibun:"경기 성남시 분당구 삼평동 681"},
+  {zip:"48058", road:"부산광역시 해운대구 센텀중앙로 97", jibun:"부산 해운대구 재송동 1220"},
+  {zip:"03925", road:"서울특별시 마포구 월드컵북로 396", jibun:"서울 마포구 상암동 1605"},
+  {zip:"34126", road:"대전광역시 유성구 대학로 291", jibun:"대전 유성구 구성동 373-1"}
 ];
 
 let fl = null;
@@ -1322,7 +1335,7 @@ resetFl();
 
 const pad2n = n => String(n).padStart(2,"0");
 function tstamp(d){
-  if(!d) return "??;
+  if(!d) return "—";
   return `${d.getFullYear()}.${pad2n(d.getMonth()+1)}.${pad2n(d.getDate())} ` +
          `${pad2n(d.getHours())}:${pad2n(d.getMinutes())}:${pad2n(d.getSeconds())}`;
 }
@@ -1330,7 +1343,7 @@ function audit(actor, action, detail){
   state.audit.push({
     t:new Date(), actor, action,
     detail: detail||"",
-    ip: actor==="媛? ? "211.234.118.42" : "??
+    ip: actor==="갑" ? "211.234.118.42" : "—"
   });
 }
 function brnValid(v){
@@ -1384,16 +1397,16 @@ function renderFlow(){
 function footFor(){
   const back = fl.step===6 ? ""
     : (fl.step>1
-      ? `<button class="fb ghost" data-act="back">?댁쟾</button>`
-      : `<button class="fb ghost" data-act="close">?リ린</button>`);
+      ? `<button class="fb ghost" data-act="back">이전</button>`
+      : `<button class="fb ghost" data-act="close">닫기</button>`);
   const right = {
-    1:`<button class="fb primary" data-act="next">蹂몄씤?뺤씤 ?쒖옉</button>`,
-    2:`<button class="fb primary" data-act="verify">蹂몄씤?뺤씤</button>`,
-    3:`<button class="fb primary" data-act="saveParty">??ν븯怨?理쒖쥌蹂??앹꽦</button>`,
-    4:`<button class="fb primary" data-act="toSign" ${fl.agree?"":"disabled"}>?쒕챸 ?붾㈃?쇰줈</button>`,
-    5:`<button class="fb ghost" data-act="clear">吏?곌린</button>
-       <button class="fb primary" data-act="sign" ${fl.sigDrawn?"":"disabled"}>?쒕챸 ?꾨즺</button>`,
-    6:`<button class="fb primary" data-act="close">怨꾩빟?쒕줈 ?뚯븘媛湲?/button>`
+    1:`<button class="fb primary" data-act="next">본인확인 시작</button>`,
+    2:`<button class="fb primary" data-act="verify">본인확인</button>`,
+    3:`<button class="fb primary" data-act="saveParty">저장하고 최종본 생성</button>`,
+    4:`<button class="fb primary" data-act="toSign" ${fl.agree?"":"disabled"}>서명 화면으로</button>`,
+    5:`<button class="fb ghost" data-act="clear">지우기</button>
+       <button class="fb primary" data-act="sign" ${fl.sigDrawn?"":"disabled"}>서명 완료</button>`,
+    6:`<button class="fb primary" data-act="close">계약서로 돌아가기</button>`
   }[fl.step];
   return back + (fl.step===5 ? `<span style="flex:1"></span>` : "") + right;
 }
@@ -1403,23 +1416,23 @@ function step1(){
   const c = calc();
   const exp = addDays(new Date(), 7);
   return `
-  <div class="fl-title">怨꾩빟 泥닿껐 ?붿껌</div>
-  <p class="fl-sub">${state.supplier}??媛) ?꾨옒 怨꾩빟???꾩옄?쒕챸???붿껌?덉뒿?덈떎.</p>
+  <div class="fl-title">계약 체결 요청</div>
+  <p class="fl-sub">${state.supplier}이(가) 아래 계약의 전자서명을 요청했습니다.</p>
   <dl class="fl-kv">
-    <div><dt>怨꾩빟紐?/dt><dd>${state.project}</dd></div>
-    <div><dt>臾몄꽌踰덊샇</dt><dd>${DOC_NO}-CT 쨌 v${state.docVersion}</dd></div>
-    <div><dt>怨꾩빟湲덉븸</dt><dd>??${won(c.supply)} <span style="color:#8d897d">(遺媛??蹂꾨룄)</span></dd></div>
-    <div><dt>?섍툒??/dt><dd>${state.supplier}</dd></div>
-    <div><dt>?붿껌??/dt><dd>${state.ceo} 쨌 ??쒖씠??/dd></div>
-    <div><dt>留곹겕 留뚮즺</dt><dd>${dstr(exp)} 23:59</dd></div>
+    <div><dt>계약명</dt><dd>${state.project}</dd></div>
+    <div><dt>문서번호</dt><dd>${DOC_NO}-CT · v${state.docVersion}</dd></div>
+    <div><dt>계약금액</dt><dd>₩ ${won(c.supply)} <span style="color:#8d897d">(부가세 별도)</span></dd></div>
+    <div><dt>수급자</dt><dd>${state.supplier}</dd></div>
+    <div><dt>요청자</dt><dd>${state.ceo} · 대표이사</dd></div>
+    <div><dt>링크 만료</dt><dd>${dstr(exp)} 23:59</dd></div>
   </dl>
   <div class="fl-info">
-    蹂몄씤?뺤씤 ??<b>媛?諛쒖＜?? ?뺣낫</b>瑜??낅젰?섎㈃ 怨꾩빟??理쒖쥌蹂?v2)???먮룞 ?앹꽦?⑸땲??
-    ?쒕챸???꾨즺?섎㈃ 臾몄꽌媛 ?좉린硫??댄썑 ?섏젙?????놁뒿?덈떎.
+    본인확인 후 <b>갑(발주자) 정보</b>를 입력하면 계약서 최종본(v2)이 자동 생성됩니다.
+    서명이 완료되면 문서가 잠기며 이후 수정할 수 없습니다.
   </div>
-  <div class="ff"><label>?붿껌 留곹겕</label>
+  <div class="ff"><label>요청 링크</label>
     <input class="inp" value="docflow.app/s/${demoHash("tok"+DOC_NO)}" readonly style="font-family:var(--mono);font-size:11px">
-    <div class="hint">1?뚯슜 留곹겕 쨌 7???좏슚 쨌 ?ъ슜 ???ъ궗??遺덇?</div>
+    <div class="hint">1회용 링크 · 7일 유효 · 사용 후 재사용 불가</div>
   </div>`;
 }
 
@@ -1427,25 +1440,25 @@ function step1(){
 function step2(){
   const errOtp = fl.err ? `<div class="hint err">${fl.err}</div>` : "";
   return `
-  <div class="fl-title">蹂몄씤?뺤씤</div>
-  <p class="fl-sub">?쒕챸 沅뚰븳???덈뒗 ?대떦??蹂몄씤?몄? ?뺤씤?⑸땲?? ?몄쬆 寃곌낵??媛먯궗濡쒓렇??湲곕줉?⑸땲??</p>
+  <div class="fl-title">본인확인</div>
+  <p class="fl-sub">서명 권한이 있는 담당자 본인인지 확인합니다. 인증 결과는 감사로그에 기록됩니다.</p>
   <div class="ff">
-    <label>?대???踰덊샇 <span class="req">*</span></label>
+    <label>휴대폰 번호 <span class="req">*</span></label>
     <div class="inline">
       <input class="inp" id="otpPhone" value="${fl.phone}" maxlength="13">
-      <button class="fb sm" id="otpSend">${fl.otpSent?"?щ컻??:"?몄쬆踰덊샇 諛쏄린"}</button>
+      <button class="fb sm" id="otpSend">${fl.otpSent?"재발송":"인증번호 받기"}</button>
     </div>
   </div>
   <div class="ff">
-    <label>?몄쬆踰덊샇 6?먮━ <span class="req">*</span></label>
+    <label>인증번호 6자리 <span class="req">*</span></label>
     <input class="inp otpin" id="otpCode" maxlength="6" value="${fl.code}" placeholder="______" ${fl.otpSent?"":"disabled"}>
     ${errOtp}
     ${fl.otpSent
-      ? `<div class="hint ok">?몄쬆踰덊샇瑜?諛쒖넚?덉뒿?덈떎. ?곕え ?몄쬆踰덊샇??<b>123456</b> ?낅땲??</div>`
-      : `<div class="hint">?몄쬆踰덊샇瑜?癒쇱? ?붿껌?섏꽭??</div>`}
+      ? `<div class="hint ok">인증번호를 발송했습니다. 데모 인증번호는 <b>123456</b> 입니다.</div>`
+      : `<div class="hint">인증번호를 먼저 요청하세요.</div>`}
   </div>
   <div class="fl-info" style="margin-bottom:0">
-    蹂몄씤?뺤씤 ?섎떒? ?대???OTP ?몄뿉 踰뺤씤 ?몄쬆?쑣텾ASS瑜??좏깮?????덈룄濡??뺤옣 媛?ν빀?덈떎.
+    본인확인 수단은 휴대폰 OTP 외에 법인 인증서·PASS를 선택할 수 있도록 확장 가능합니다.
   </div>`;
 }
 
@@ -1458,54 +1471,54 @@ function step3(){
   const ceoOk = f.ceo.trim().length>1;
   const cls = (ok)=> fl.tried ? (ok?"ok":"err") : "";
   return `
-  <div class="fl-title">媛??뺣낫 ?낅젰</div>
-  <p class="fl-sub">怨꾩빟?쒖뿉 湲곗옱??諛쒖＜???뺣낫?낅땲?? ?낅젰媛믪? 怨꾩빟??v2??洹몃?濡?諛섏쁺?⑸땲??</p>
+  <div class="fl-title">갑 정보 입력</div>
+  <p class="fl-sub">계약서에 기재될 발주자 정보입니다. 입력값은 계약서 v2에 그대로 반영됩니다.</p>
   <div class="ff">
-    <label>?곹샇(踰뺤씤紐? <span class="req">*</span></label>
+    <label>상호(법인명) <span class="req">*</span></label>
     <input class="inp ${cls(nameOk)}" id="pfName" value="${f.name}">
-    <div class="hint${fl.tried&&!nameOk?" err":""}">?곷떞 湲곕줉?먯꽌 遺덈윭??媛믪엯?덈떎. ?ㅻⅤ硫??섏젙?섏꽭??</div>
+    <div class="hint${fl.tried&&!nameOk?" err":""}">상담 기록에서 불러온 값입니다. 다르면 수정하세요.</div>
   </div>
   <div class="ff">
-    <label>?ъ뾽?먮벑濡앸쾲??<span class="req">*</span></label>
+    <label>사업자등록번호 <span class="req">*</span></label>
     <input class="inp ${cls(noOk)}" id="pfNo" value="${f.regNo}" placeholder="000-00-00000" maxlength="12">
     ${fl.tried&&!noOk
-      ? `<div class="hint err">踰덊샇媛 ?щ컮瑜댁? ?딆뒿?덈떎. 泥댄겕??寃利앹뿉 ?ㅽ뙣?덉뒿?덈떎.</div>`
-      : (noOk ? `<div class="hint ok">泥댄겕??寃利??듦낵 쨌 援?꽭泥?吏꾩쐞?뺤씤 ???/div>`
-              : `<div class="hint">?낅젰 利됱떆 泥댄겕?ъ쑝濡?寃利앺빀?덈떎.</div>`)}
+      ? `<div class="hint err">번호가 올바르지 않습니다. 체크섬 검증에 실패했습니다.</div>`
+      : (noOk ? `<div class="hint ok">체크섬 검증 통과 · 국세청 진위확인 대상</div>`
+              : `<div class="hint">입력 즉시 체크섬으로 검증합니다.</div>`)}
   </div>
   <div class="ff">
-    <label>二쇱냼 <span class="req">*</span></label>
+    <label>주소 <span class="req">*</span></label>
     <div class="inline">
-      <input class="inp ${cls(addrOk)}" id="pfAddr" value="${f.address}" placeholder="?꾨줈紐낆＜??寃?? readonly>
-      <button class="fb sm" id="addrBtn">二쇱냼 寃??/button>
+      <input class="inp ${cls(addrOk)}" id="pfAddr" value="${f.address}" placeholder="도로명주소 검색" readonly>
+      <button class="fb sm" id="addrBtn">주소 검색</button>
     </div>
     ${fl.addrOpen ? `<div class="addrlist">
-      <div style="padding:6px 10px;font-size:9px;color:#a09c90;background:#faf8f2">?곕え 二쇱냼 DB 쨌 ?ㅼ꽌鍮꾩뒪?먯꽌???꾨줈紐낆＜??API ?곕룞</div>
+      <div style="padding:6px 10px;font-size:9px;color:#a09c90;background:#faf8f2">데모 주소 DB · 실서비스에서는 도로명주소 API 연동</div>
       ${ADDR_DB.map((a,i)=>`<button data-addr="${i}">
         <span class="zip">${a.zip}</span>${a.road}<span class="jb">${a.jibun}</span></button>`).join("")}
     </div>` : ""}
-    ${addrOk ? `<div class="hint ok">二쇱냼 ?좏깮 ?꾨즺</div>` : `<div class="hint">紐⑸줉?먯꽌 ?좏깮?댁빞 ?낅젰?⑸땲???ㅽ? 諛⑹?).</div>`}
+    ${addrOk ? `<div class="hint ok">주소 선택 완료</div>` : `<div class="hint">목록에서 선택해야 입력됩니다(오타 방지).</div>`}
   </div>
   <div class="ff">
-    <label>?곸꽭二쇱냼</label>
-    <input class="inp" id="pfAddrD" value="${f.addrDetail}" placeholder="痢?/ ?몄닔">
+    <label>상세주소</label>
+    <input class="inp" id="pfAddrD" value="${f.addrDetail}" placeholder="층 / 호수">
   </div>
   <div class="ff">
-    <label>??쒖옄紐?<span class="req">*</span></label>
-    <input class="inp ${cls(ceoOk)}" id="pfCeo" value="${f.ceo}" placeholder="踰뺤씤?깃린遺????쒖옄">
-    <div class="hint">怨꾩빟???쒕챸?먯? ?쇱튂?댁빞 ?⑸땲??</div>
+    <label>대표자명 <span class="req">*</span></label>
+    <input class="inp ${cls(ceoOk)}" id="pfCeo" value="${f.ceo}" placeholder="법인등기부상 대표자">
+    <div class="hint">계약서 서명자와 일치해야 합니다.</div>
   </div>
   <div class="inline">
     <div class="ff" style="flex:1;margin-bottom:0">
-      <label>?대떦???깅챸</label>
-      <input class="inp" id="pfContact" value="${f.contact}" placeholder="?ㅻТ ?대떦??>
+      <label>담당자 성명</label>
+      <input class="inp" id="pfContact" value="${f.contact}" placeholder="실무 담당자">
     </div>
     <div class="ff" style="flex:1;margin-bottom:0">
-      <label>?대떦???곕씫泥?/label>
+      <label>담당자 연락처</label>
       <input class="inp" id="pfPhone" value="${f.phone}" placeholder="010-0000-0000">
     </div>
   </div>
-  <button class="fb ghost wide" id="fillDemo">?곕え 媛믪쑝濡?梨꾩슦湲?/button>
+  <button class="fb ghost wide" id="fillDemo">데모 값으로 채우기</button>
   ${fl.err?`<div class="hint err" style="margin-top:8px">${fl.err}</div>`:""}`;
 }
 
@@ -1513,39 +1526,39 @@ function step3(){
 function step4(){
   const P = state.party;
   return `
-  <div class="fl-title">臾몄꽌 ?뺤씤</div>
-  <p class="fl-sub">?꾨옒 理쒖쥌蹂?v2)???앷퉴吏 ?뺤씤?댁빞 ?쒕챸?????덉뒿?덈떎. ?낅젰?섏떊 ?뺣낫媛 諛섏쁺?섏뿀?듬땲??</p>
-  <div class="scrollhint" id="scrollHint">??臾몄꽌瑜??앷퉴吏 ?대젮二쇱꽭??/div>
+  <div class="fl-title">문서 확인</div>
+  <p class="fl-sub">아래 최종본(v2)을 끝까지 확인해야 서명할 수 있습니다. 입력하신 정보가 반영되었습니다.</p>
+  <div class="scrollhint" id="scrollHint">↓ 문서를 끝까지 내려주세요</div>
   <div class="v2wrap" id="v2wrap">
     <article class="sheet">${docContract()}</article>
   </div>
   <div class="chk dis" id="chk1wrap">
     <input type="checkbox" id="agree1" ${fl.a1?"checked":""} ${fl.scrolled?"":"disabled"}>
-    <label for="agree1">怨꾩빟???꾨Ц???뺤씤?섏??쇰ŉ, 湲곗옱??媛??뺣낫媛 ?뺥솗?⑥쓣 ?뺤씤?⑸땲??</label>
+    <label for="agree1">계약서 전문을 확인하였으며, 기재된 갑 정보가 정확함을 확인합니다.</label>
   </div>
   <div class="chk">
     <input type="checkbox" id="agree2" ${fl.a2?"checked":""}>
-    <label for="agree2">?꾩옄?쒕챸???숈쓽?⑸땲?? 蹂??꾩옄?쒕챸? ?먰븘 ?쒕챸怨??숈씪???⑤젰??媛吏묐땲??</label>
+    <label for="agree2">전자서명에 동의합니다. 본 전자서명은 자필 서명과 동일한 효력을 가집니다.</label>
   </div>
   <div class="fl-info" style="margin:10px 0 0">
-    媛??뺣낫 4媛???ぉ 쨌 ${P.address}${P.addressDetail?" "+P.addressDetail:""}
+    갑 정보 4개 항목 · ${P.address}${P.addressDetail?" "+P.addressDetail:""}
   </div>`;
 }
 
 /* ---------- step 5 ---------- */
 function step5(){
   return `
-  <div class="fl-title">?쒕챸</div>
-  <p class="fl-sub">${state.party.ceoName} ??쒖씠?щ떂???쒕챸???낅젰??二쇱꽭??</p>
+  <div class="fl-title">서명</div>
+  <p class="fl-sub">${state.party.ceoName} 대표이사님의 서명을 입력해 주세요.</p>
   <div class="sigpad" id="sigpad">
     <canvas id="sigPad"></canvas>
-    <div class="sigph" id="sigph"><b>??紐?/b><span>?먭????먮뒗 留덉슦?ㅻ줈 洹몃젮二쇱꽭??/span></div>
+    <div class="sigph" id="sigph"><b>서 명</b><span>손가락 또는 마우스로 그려주세요</span></div>
     <div class="sigline"></div>
   </div>
   <dl class="fl-kv tight" style="margin-top:12px;margin-bottom:0">
-    <div><dt>?쒕챸??/dt><dd>${state.party.ceoName} 쨌 ${state.party.name}</dd></div>
-    <div><dt>臾몄꽌</dt><dd>${DOC_NO}-CT 쨌 v${state.docVersion}</dd></div>
-    <div><dt>湲곕줉 ??ぉ</dt><dd>?쒕챸 ?대?吏 쨌 IP 쨌 釉뚮씪?곗? 쨌 ?몄쬆 寃곌낵 쨌 ?쒓컖</dd></div>
+    <div><dt>서명자</dt><dd>${state.party.ceoName} · ${state.party.name}</dd></div>
+    <div><dt>문서</dt><dd>${DOC_NO}-CT · v${state.docVersion}</dd></div>
+    <div><dt>기록 항목</dt><dd>서명 이미지 · IP · 브라우저 · 인증 결과 · 시각</dd></div>
   </dl>`;
 }
 
@@ -1556,28 +1569,28 @@ function step6(){
   const h = demoHash("contract"+DOC_NO+c.total+state.features.length+"v"+state.docVersion+"signed");
   return `
   <div class="fl-done">
-    <div class="seal">??/div>
-    <div class="fl-title center">怨꾩빟??泥닿껐?섏뿀?듬땲??/div>
-    <p class="fl-sub center">${P.name} 쨌 ${state.project}</p>
+    <div class="seal">✓</div>
+    <div class="fl-title center">계약이 체결되었습니다</div>
+    <p class="fl-sub center">${P.name} · ${state.project}</p>
   </div>
   <dl class="fl-kv tight">
-    <div><dt>臾몄꽌踰덊샇</dt><dd>${DOC_NO}-CT</dd></div>
-    <div><dt>踰꾩쟾</dt><dd>v${state.docVersion} (理쒖쥌)</dd></div>
-    <div><dt>?곹깭</dt><dd><span class="tag ok">?좉툑 쨌 ?섏젙 遺덇?</span></dd></div>
-    <div><dt>?쒕챸??/dt><dd>${P.ceoName} (${P.name})</dd></div>
-    <div><dt>?쒕챸?쒓컖</dt><dd>${tstamp(P.signedAt)}</dd></div>
+    <div><dt>문서번호</dt><dd>${DOC_NO}-CT</dd></div>
+    <div><dt>버전</dt><dd>v${state.docVersion} (최종)</dd></div>
+    <div><dt>상태</dt><dd><span class="tag ok">잠금 · 수정 불가</span></dd></div>
+    <div><dt>서명자</dt><dd>${P.ceoName} (${P.name})</dd></div>
+    <div><dt>서명시각</dt><dd>${tstamp(P.signedAt)}</dd></div>
     <div><dt>SHA-256</dt><dd class="mono">${h}</dd></div>
   </dl>
-  <div class="fl-info">?꾧껐蹂?PDF? 媛먯궗濡쒓렇 留곹겕媛 ?묒륫??諛쒖넚?섏뿀?듬땲?? (?곕え: ?붾㈃ ?쒖떆留?</div>
-  <div class="fl-h">媛먯궗 濡쒓렇 쨌 AUDIT TRAIL</div>
+  <div class="fl-info">완결본 PDF와 감사로그 링크가 양측에 발송되었습니다. (데모: 화면 표시만)</div>
+  <div class="fl-h">감사 로그 · AUDIT TRAIL</div>
   <table class="fl-audit">
-    <thead><tr><th style="width:118px">?쒓컖</th><th style="width:44px">二쇱껜</th><th>?됱쐞</th><th style="width:96px">IP</th></tr></thead>
+    <thead><tr><th style="width:118px">시각</th><th style="width:44px">주체</th><th>행위</th><th style="width:96px">IP</th></tr></thead>
     <tbody>${state.audit.map(a=>`<tr>
       <td class="mono">${tstamp(a.t)}</td><td>${a.actor}</td>
-      <td>${a.action}${a.detail?`<span style="color:#8d897d"> 쨌 ${a.detail}</span>`:""}</td>
+      <td>${a.action}${a.detail?`<span style="color:#8d897d"> · ${a.detail}</span>`:""}</td>
       <td class="mono">${a.ip}</td></tr>`).join("")}</tbody>
   </table>
-  <button class="fb ghost wide" data-act="reset">?곕え 珥덇린????v1 諛쒗뻾 ?곹깭濡??섎룎由ш린</button>`;
+  <button class="fb ghost wide" data-act="reset">데모 초기화 — v1 발행 상태로 되돌리기</button>`;
 }
 
 /* ---------- actions ---------- */
@@ -1585,14 +1598,14 @@ function doAct(a){
   if(a==="close"){ closeFlow(); return; }
   if(a==="back"){ fl.err=""; fl.step=Math.max(1,fl.step-1); renderFlow(); return; }
   if(a==="next"){
-    audit("媛?,"?붿껌 留곹겕 ?대엺","怨꾩빟 泥닿껐 ?붿껌 ?뺤씤");
+    audit("갑","요청 링크 열람","계약 체결 요청 확인");
     fl.step=2; renderFlow(); return;
   }
   if(a==="verify"){ verifyOtp(); return; }
   if(a==="saveParty"){ saveParty(); return; }
   if(a==="toSign"){
     if(!fl.agree) return;
-    audit("媛?,"臾몄꽌 ?뺤씤","?꾨Ц ?대엺 ?꾨즺 쨌 ?꾩옄?쒕챸 ?숈쓽");
+    audit("갑","문서 확인","전문 열람 완료 · 전자서명 동의");
     fl.step=5; renderFlow(); return;
   }
   if(a==="clear"){ clearSig(); return; }
@@ -1604,16 +1617,16 @@ function verifyOtp(){
   const phone = (document.getElementById("otpPhone")||{}).value || fl.phone;
   const code = ((document.getElementById("otpCode")||{}).value || "").trim();
   fl.phone = phone;
-  if(!fl.otpSent){ fl.err="?몄쬆踰덊샇瑜?癒쇱? ?붿껌?섏꽭??"; renderFlow(); return; }
+  if(!fl.otpSent){ fl.err="인증번호를 먼저 요청하세요."; renderFlow(); return; }
   if(code!==DEMO_OTP){
-    fl.err="?몄쬆踰덊샇媛 ?쇱튂?섏? ?딆뒿?덈떎. (?곕え: 123456)";
-    audit("媛?,"蹂몄씤?뺤씤 ?ㅽ뙣","OTP 遺덉씪移?);
+    fl.err="인증번호가 일치하지 않습니다. (데모: 123456)";
+    audit("갑","본인확인 실패","OTP 불일치");
     renderFlow(); return;
   }
   fl.err=""; fl.code=code;
   state.party.contactPhone = phone;
   state.party.verified.otp = true;
-  audit("媛?,"蹂몄씤?뺤씤","?대???OTP ?몄쬆 ?깃났", phone);
+  audit("갑","본인확인","휴대폰 OTP 인증 성공", phone);
   fl.step=3; renderFlow();
 }
 
@@ -1621,7 +1634,7 @@ function saveParty(){
   fl.tried = true;
   const $q = id => document.getElementById(id);
   const f = fl.form;
-  // DOM 媛믪쓣 ?곗꽑 諛섏쁺 (遺숈뿬?ｊ린쨌?먮룞?꾩꽦쨌IME ???
+  // DOM 값을 우선 반영 (붙여넣기·자동완성·IME 대응)
   if($q("pfName"))    f.name = $q("pfName").value;
   if($q("pfNo"))      f.regNo = $q("pfNo").value;
   if($q("pfAddrD"))   f.addrDetail = $q("pfAddrD").value;
@@ -1629,7 +1642,7 @@ function saveParty(){
   if($q("pfContact")) f.contact = $q("pfContact").value;
   if($q("pfPhone"))   f.phone = $q("pfPhone").value;
   const ok = f.name.trim().length>1 && brnValid(f.regNo) && !!f.address && f.ceo.trim().length>1;
-  if(!ok){ fl.err="?꾩닔 ??ぉ???뺤씤??二쇱꽭??"; renderFlow(); return; }
+  if(!ok){ fl.err="필수 항목을 확인해 주세요."; renderFlow(); return; }
 
   const P = state.party;
   P.name = f.name.trim();
@@ -1644,15 +1657,15 @@ function saveParty(){
   P.verified.regNo = true;
   P.verified.address = true;
   P.fields = [
-    {k:"name",    label:"?곹샇",           value:P.name,    source:"PREFILLED",     verified:false},
-    {k:"regNo",   label:"?ъ뾽?먮벑濡앸쾲??, value:P.regNo,   source:"CLIENT_EDITED", verified:true},
-    {k:"address", label:"二쇱냼",           value:P.address + (P.addressDetail?" "+P.addressDetail:""), source:"CLIENT_EDITED", verified:true},
-    {k:"ceoName", label:"??쒖옄紐?,       value:P.ceoName, source:"CLIENT_EDITED", verified:false}
+    {k:"name",    label:"상호",           value:P.name,    source:"PREFILLED",     verified:false},
+    {k:"regNo",   label:"사업자등록번호", value:P.regNo,   source:"CLIENT_EDITED", verified:true},
+    {k:"address", label:"주소",           value:P.address + (P.addressDetail?" "+P.addressDetail:""), source:"CLIENT_EDITED", verified:true},
+    {k:"ceoName", label:"대표자명",       value:P.ceoName, source:"CLIENT_EDITED", verified:false}
   ];
   state.docVersion = 2;
   fl.err=""; fl.tried=false;
-  audit("媛?,"媛??뺣낫 ?낅젰","?곹샇쨌?ъ뾽?먮쾲?맞룹＜?뙿룸??쒖옄 4媛???ぉ", "援?꽭泥?吏꾩쐞?뺤씤 ?듦낵");
-  audit("?쒖뒪??,"v2 ?ъ깮??,"怨듬? ???낅젰媛?移섑솚 쨌 ?댁떆 ?ъ궛異?);
+  audit("갑","갑 정보 입력","상호·사업자번호·주소·대표자 4개 항목", "국세청 진위확인 통과");
+  audit("시스템","v2 재생성","공란 → 입력값 치환 · 해시 재산출");
   renderDoc(); renderChecks(); renderTotals();
   fl.step=4; renderFlow();
 }
@@ -1664,8 +1677,8 @@ function doSign(){
   P.signedAt = new Date();
   P.signerName = P.ceoName;
   state.signed = true;
-  audit("媛?,"?꾩옄?쒕챸","?쒕챸 ?꾨즺 쨌 ?쒕챸??" + P.ceoName);
-  audit("?쒖뒪??,"臾몄꽌 ?좉툑","v2 ?좉툑 쨌 SHA-256 ?곗텧 쨌 ?먮낯 蹂닿?");
+  audit("갑","전자서명","서명 완료 · 서명자 " + P.ceoName);
+  audit("시스템","문서 잠금","v2 잠금 · SHA-256 산출 · 원본 보관");
   renderDoc(); renderChecks(); renderTotals();
   fl.step=6; renderFlow();
 }
@@ -1730,7 +1743,7 @@ function bindFlow(){
     if($("otpSend")) $("otpSend").onclick = ()=>{
       fl.phone = $("otpPhone").value;
       fl.otpSent = true; fl.err="";
-      audit("媛?,"?몄쬆踰덊샇 ?붿껌","?대???" + fl.phone);
+      audit("갑","인증번호 요청","휴대폰 " + fl.phone);
       renderFlow();
     };
     if($("otpCode")){
@@ -1760,16 +1773,16 @@ function bindFlow(){
         f.address = a.road;
         fl.addrOpen = false;
         fl.err = "";
-        audit("媛?,"二쇱냼 ?좏깮", a.road);
+        audit("갑","주소 선택", a.road);
         renderFlow();
       };
     });
     if($("fillDemo")) $("fillDemo").onclick = ()=>{
       f.regNo = "123-45-67891";
-      f.address = "?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152";
-      f.addrDetail = "18痢?;
-      f.ceo = "?댁???;
-      f.contact = "源?꾪쁽";
+      f.address = "서울특별시 강남구 테헤란로 152";
+      f.addrDetail = "18층";
+      f.ceo = "이준호";
+      f.contact = "김도현";
       f.phone = "010-2481-7730";
       renderFlow();
     };
@@ -1784,9 +1797,9 @@ function bindFlow(){
         fl.scrolled = true;
         chk1.disabled = false;
         wrap1.classList.remove("dis");
-        hint.textContent = "??臾몄꽌 ?꾨Ц???뺤씤?덉뒿?덈떎.";
+        hint.textContent = "✓ 문서 전문을 확인했습니다.";
         hint.classList.add("ok");
-        audit("媛?,"?꾨Ц ?대엺","怨꾩빟??v2 ?앷퉴吏 ?뺤씤");
+        audit("갑","전문 열람","계약서 v2 끝까지 확인");
       }
     };
     wrap.addEventListener("scroll", gate);
@@ -1812,16 +1825,16 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeFlow(); });
 document.getElementById("btnPrint").onclick = ()=> window.print();
 
 const GAPS = [
-  {s:3, t:"吏?앹옱?곌텒 洹??, d:"寃곌낵臾셋룹냼?ㅼ퐫??沅뚮━媛 ?꾧뎄?먭쾶 媛?붿? 議고빆 ?놁쓬"},
-  {s:3, t:"鍮꾨??좎?(NDA)", d:"?곸뾽쨌湲곗닠 鍮꾨? ?좎? ?섎Т ?놁쓬"},
-  {s:2, t:"寃???덉감쨌湲곌컙", d:"?⑺뭹??吏湲됰쭔 ?덇퀬 寃??湲곗?쨌湲곌컙 ?놁쓬"},
-  {s:3, t:"蹂寃쎄?由?異붽? ?붽뎄)", d:"?붽뎄?ы빆 異붽? ???湲댟룹씪??泥섎━ 洹쒖젙 ?놁쓬"},
-  {s:2, t:"吏泥댁긽湲?, d:"?꾩쓽 ?⑷린 吏?????쒖옱 ?섎떒 ?놁쓬"},
-  {s:2, t:"?멸툑怨꾩궛??諛쒗뻾", d:"遺媛??蹂꾨룄 ?쒓린留??덇퀬 諛쒗뻾 ?쒖젏 ?놁쓬"},
-  {s:2, t:"媛쒖씤?뺣낫쨌蹂댁븞", d:"媛쒖씤?뺣낫 泥섎━媛 ?덈뒗 寃쎌슦 ?꾪긽 怨좎? ?꾩슂"},
-  {s:1, t:"?섏옄蹂댁닔 踰붿쐞", d:"6媛쒖썡 蹂댁쬆? ?덉쑝??臾댁긽 ?섏젙 踰붿쐞 誘몄젙??}
+  {s:3, t:"지식재산권 귀속", d:"결과물·소스코드 권리가 누구에게 가는지 조항 없음"},
+  {s:3, t:"비밀유지(NDA)", d:"영업·기술 비밀 유지 의무 없음"},
+  {s:2, t:"검수 절차·기간", d:"납품일 지급만 있고 검수 기준·기간 없음"},
+  {s:3, t:"변경관리(추가 요구)", d:"요구사항 추가 시 대금·일정 처리 규정 없음"},
+  {s:2, t:"지체상금", d:"을의 납기 지연 시 제재 수단 없음"},
+  {s:2, t:"세금계산서 발행", d:"부가세 별도 표기만 있고 발행 시점 없음"},
+  {s:2, t:"개인정보·보안", d:"개인정보 처리가 있는 경우 위탁 고지 필요"},
+  {s:1, t:"하자보수 범위", d:"6개월 보증은 있으나 무상 수정 범위 미정의"}
 ];
-document.getElementById("gapCount").textContent = GAPS.length + "嫄?;
+document.getElementById("gapCount").textContent = GAPS.length + "건";
 document.getElementById("gapList").innerHTML = GAPS.map(g=>
   `<div class="gap s${g.s}"><span class="d"></span><div><b>${g.t}</b><i>${g.d}</i></div></div>`
 ).join("");
@@ -1832,7 +1845,7 @@ if(hashStage) state.stage = Number(hashStage[1]);
 if(/[?&]signed=1/.test(location.search)) state.signed = true;
 state.memo = document.getElementById("fMemo").value;
 state.features = parseMemo(state.memo);
-document.getElementById("parsedInfo").textContent = state.features.length + "嫄?援ъ“??;
+document.getElementById("parsedInfo").textContent = state.features.length + "건 구조화";
 renderFeats(); renderAll();
 
 /* ---------- demo deep-link (?flow=1..6) ---------- */
@@ -1840,16 +1853,16 @@ renderFeats(); renderAll();
   const n = Number(new URLSearchParams(location.search).get("flow")||0);
   if(!n || n<1 || n>6) return;
   if(n>=3){
-    fl.form = {name:"二쇱떇?뚯궗 ?쒓껐臾쇱궛", regNo:"123-45-67891",
-               address:"?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152", addrDetail:"18痢?,
-               ceo:"?댁???, contact:"源?꾪쁽", phone:"010-2481-7730"};
+    fl.form = {name:"주식회사 한결물산", regNo:"123-45-67891",
+               address:"서울특별시 강남구 테헤란로 152", addrDetail:"18층",
+               ceo:"이준호", contact:"김도현", phone:"010-2481-7730"};
     fl.otpSent = true; fl.code = "123456";
   }
   if(n>=4){
-    audit("媛?,"蹂몄씤?뺤씤","?대???OTP ?몄쬆 ?깃났","010-2481-7730");
-    audit("媛?,"二쇱냼 ?좏깮","?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152");
+    audit("갑","본인확인","휴대폰 OTP 인증 성공","010-2481-7730");
+    audit("갑","주소 선택","서울특별시 강남구 테헤란로 152");
     saveParty();
-    if(n>=5) audit("媛?,"?꾨Ц ?대엺","怨꾩빟??v2 ?앷퉴吏 ?뺤씤");
+    if(n>=5) audit("갑","전문 열람","계약서 v2 끝까지 확인");
   }
   if(n>=5){ fl.agree = true; fl.a1 = true; fl.a2 = true; fl.scrolled = true; }
   if(n===6){
