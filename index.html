@@ -1,0 +1,1888 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex,nofollow">
+<title>DOCFLOW ???곷떞?먯꽌 怨꾩빟源뚯?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12151a;
+  --ink2:#191d24;
+  --ink3:#20252e;
+  --line:#2c323d;
+  --line2:#3a424f;
+  --paper:#fcfbf8;
+  --paperEdge:#e7e3d9;
+  --tx:#e6e4df;
+  --tx-dim:#8e96a3;
+  --tx-faint:#5d6673;
+  --seal:#b23b30;
+  --seal-soft:rgba(178,59,48,.12);
+  --ok:#4f8f6f;
+  --doc-ink:#1a1a18;
+  --doc-mid:#5c5a54;
+  --doc-line:#cfc9bb;
+  --serif:"Noto Serif KR",serif;
+  --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--ink);
+  color:var(--tx);
+  font-family:var(--sans);
+  font-size:13px;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:13px}
+
+/* ---------- top bar ---------- */
+.top{
+  height:52px;display:flex;align-items:center;gap:18px;
+  padding:0 20px;border-bottom:1px solid var(--line);
+  background:var(--ink2);
+}
+.mark{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.14em;font-size:11px}
+.mark .dot{width:9px;height:9px;background:var(--seal);transform:rotate(45deg)}
+.top .proj{
+  font-family:var(--serif);font-size:15px;font-weight:600;color:var(--tx);
+  padding-left:18px;border-left:1px solid var(--line);flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.top .docno{font-family:var(--mono);font-size:11px;color:var(--tx-dim);letter-spacing:.04em}
+.btn{
+  border:1px solid var(--line2);padding:7px 13px;border-radius:2px;
+  font-size:11.5px;letter-spacing:.04em;color:var(--tx-dim);
+  transition:.15s;
+}
+.btn:hover{color:var(--tx);border-color:var(--tx-faint);background:var(--ink3)}
+.btn.primary{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn.primary:hover{background:#c7463a;border-color:#c7463a}
+
+/* ---------- layout ---------- */
+.wrap{display:grid;grid-template-columns:392px 1fr;height:calc(100vh - 52px)}
+
+/* ---------- left panel ---------- */
+.left{
+  border-right:1px solid var(--line);overflow-y:auto;background:var(--ink2);
+  padding:0 0 60px;
+}
+.left::-webkit-scrollbar{width:8px}
+.left::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+.sec{border-bottom:1px solid var(--line);padding:16px 20px}
+.sec-h{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10px;letter-spacing:.16em;color:var(--tx-faint);
+  text-transform:uppercase;margin-bottom:12px;font-weight:500;
+}
+.sec-h b{color:var(--tx-dim);font-weight:600;letter-spacing:.02em;text-transform:none;font-size:11px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:10.5px;color:var(--tx-faint);margin-bottom:5px;letter-spacing:.03em}
+.field input,.field textarea{
+  width:100%;background:var(--ink3);border:1px solid var(--line);
+  color:var(--tx);padding:8px 10px;border-radius:2px;outline:none;
+  transition:.15s;
+}
+.field input:focus,.field textarea:focus{border-color:var(--seal);background:#23282f}
+.field textarea{resize:vertical;min-height:186px;line-height:1.65;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+/* feature editor */
+.feat{
+  display:grid;grid-template-columns:1fr 54px 22px;gap:6px;align-items:center;
+  margin-bottom:5px;
+}
+.feat input{
+  background:var(--ink3);border:1px solid var(--line);color:var(--tx);
+  padding:6px 8px;border-radius:2px;outline:none;font-size:11.5px;min-width:0;
+}
+.feat input:focus{border-color:var(--seal)}
+.feat input.md{text-align:right;font-family:var(--mono);color:var(--tx-dim)}
+.feat .del{color:var(--tx-faint);font-size:14px;line-height:1;padding:2px}
+.feat .del:hover{color:var(--seal)}
+.gap{display:grid;grid-template-columns:9px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.gap:last-child{border-bottom:none}
+.gap .d{width:6px;height:6px;border-radius:50%;margin-top:5px;background:var(--tx-faint)}
+.gap.s3 .d{background:var(--seal)}
+.gap.s2 .d{background:#c08a3e}
+.gap b{display:block;font-size:11px;font-weight:500;color:var(--tx);margin-bottom:2px}
+.gap i{display:block;font-style:normal;font-size:10px;color:var(--tx-faint);line-height:1.5}
+.btn-wide{
+  width:100%;border:1px dashed var(--line2);color:var(--tx-dim);
+  padding:7px;font-size:11px;border-radius:2px;margin-top:4px;
+}
+.btn-wide:hover{border-color:var(--seal);color:var(--seal)}
+
+/* totals */
+.tot{display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;color:var(--tx-dim)}
+.tot b{color:var(--tx);font-family:var(--mono);font-weight:500}
+.tot.grand{
+  margin-top:8px;padding-top:9px;border-top:1px solid var(--line2);
+  font-size:12.5px;color:var(--tx);
+}
+.tot.grand b{color:var(--seal);font-size:15px;font-weight:600}
+
+/* ---------- right ---------- */
+.right{display:flex;flex-direction:column;overflow:hidden;background:
+  radial-gradient(ellipse at 50% 0%,#1a1f27 0%,#12151a 60%)}
+
+/* stage chain */
+.chain{
+  display:flex;gap:0;padding:14px 28px 0;flex:0 0 auto;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.step{
+  flex:1;position:relative;padding:0 0 13px;text-align:left;
+  opacity:.42;transition:.2s;
+}
+.step:hover{opacity:.7}
+.step.on{opacity:1}
+.step .n{
+  font-family:var(--mono);font-size:10px;color:var(--tx-faint);
+  display:block;margin-bottom:5px;letter-spacing:.08em;
+}
+.step.on .n{color:var(--seal)}
+.step .t{font-size:12px;font-weight:500;color:var(--tx);white-space:nowrap}
+.step .bar{
+  position:absolute;left:0;bottom:0;height:2px;width:100%;
+  background:var(--line);
+}
+.step.on .bar{background:var(--seal)}
+.step.done .bar{background:var(--tx-faint)}
+.step .h{
+  display:block;font-family:var(--mono);font-size:9px;color:var(--tx-faint);
+  margin-top:4px;letter-spacing:.02em;
+}
+
+/* consistency strip */
+.checks{
+  display:flex;gap:20px;padding:9px 28px;font-size:10.5px;color:var(--tx-faint);
+  border-bottom:1px solid rgba(255,255,255,.06);flex:0 0 auto;flex-wrap:wrap;
+}
+.checks .c{display:flex;align-items:center;gap:6px}
+.checks .c i{
+  font-style:normal;color:var(--ok);font-weight:700;font-size:11px;
+}
+.checks .c.warn i{color:var(--seal)}
+.checks .k{color:var(--tx-dim)}
+
+/* sheet area */
+.stage-area{
+  flex:1;overflow-y:auto;padding:26px 28px 80px;
+  display:flex;justify-content:center;
+}
+.stage-area::-webkit-scrollbar{width:9px}
+.stage-area::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+
+.sheet{
+  width:100%;max-width:760px;background:var(--paper);color:var(--doc-ink);
+  padding:52px 56px 60px;min-height:1040px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.04) inset;
+  position:relative;
+  font-size:11.5px;line-height:1.72;
+}
+.sheet::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,0,0,.012) 1px,transparent 1px);
+  background-size:100% 26px;
+}
+
+/* document typography */
+.dhead{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:2px solid var(--doc-ink);padding-bottom:12px;margin-bottom:26px;
+}
+.dhead .l{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.28em;color:var(--doc-ink)}
+.dhead .r{text-align:right;font-size:9.5px;color:var(--doc-mid);line-height:1.6;font-family:var(--mono)}
+.dtitle{
+  text-align:center;font-family:var(--serif);font-size:26px;font-weight:700;
+  letter-spacing:.5em;margin:0 0 6px;color:var(--doc-ink);padding-left:.5em;
+}
+.dsub{text-align:center;font-size:10px;color:var(--doc-mid);letter-spacing:.3em;margin-bottom:30px}
+
+.meta{width:100%;border-collapse:collapse;margin-bottom:26px;font-size:10.5px}
+.meta th{
+  text-align:left;width:74px;background:#efece4;font-weight:600;color:var(--doc-mid);
+  padding:6px 9px;border:1px solid var(--doc-line);letter-spacing:.05em;font-size:10px;
+}
+.meta td{padding:6px 9px;border:1px solid var(--doc-line)}
+
+h3.art{
+  font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.12em;
+  margin:26px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--doc-ink);
+  color:var(--doc-ink);
+}
+h3.art:first-of-type{margin-top:0}
+h4.sub{font-size:11.5px;font-weight:700;margin:14px 0 6px;color:var(--doc-ink)}
+p.body{font-size:11px;color:#2c2b26;margin-bottom:8px;line-height:1.8}
+ol.clause{margin-left:0;list-style:none;counter-reset:c}
+ol.clause li{
+  font-size:11px;color:#2c2b26;line-height:1.85;margin-bottom:6px;
+  padding-left:15px;position:relative;
+}
+ol.clause li::before{
+  counter-increment:c;content:counter(c) ".";position:absolute;left:0;
+  color:var(--doc-mid);font-family:var(--mono);font-size:10px;
+}
+
+table.grid{width:100%;border-collapse:collapse;font-size:10px;margin:8px 0 14px}
+table.grid th{
+  background:#eae6dc;border:1px solid var(--doc-line);padding:6px 7px;
+  font-weight:600;color:#33312c;font-size:9.5px;letter-spacing:.04em;
+}
+table.grid td{border:1px solid var(--doc-line);padding:6px 7px;vertical-align:top;line-height:1.6}
+table.grid td.num{text-align:right;font-family:var(--mono);font-size:9.5px}
+table.grid tr.total td{background:#f0ece2;font-weight:600}
+table.grid tr.grand td{background:var(--doc-ink);color:#fff;font-weight:700}
+table.grid tr.grand td.num{color:#fff;font-size:11px}
+table.grid.party{margin-top:16px}
+table.grid.party td{height:24px}
+table.grid.party td:first-child{background:#f3f0e8;color:var(--doc-mid);width:78px;font-size:9.5px}
+.id{font-family:var(--mono);font-size:9px;color:var(--doc-mid);white-space:nowrap}
+.pill{
+  display:inline-block;font-size:8.5px;padding:1px 6px;border:1px solid var(--doc-line);
+  border-radius:9px;color:var(--doc-mid);letter-spacing:.04em;
+}
+.pill.hi{border-color:var(--seal);color:var(--seal)}
+
+/* gantt */
+.gantt{margin:10px 0 18px;border:1px solid var(--doc-line)}
+.grow{display:grid;grid-template-columns:158px 1fr;border-bottom:1px solid var(--doc-line)}
+.grow:last-child{border-bottom:none}
+.gname{
+  padding:0 8px;font-size:9px;border-right:1px solid var(--doc-line);
+  background:#f3f0e8;line-height:24px;height:24px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.gtrack{position:relative;height:24px;overflow:hidden;background-image:
+  repeating-linear-gradient(90deg,#ddd8cc 0 1px,transparent 1px calc(100% / var(--cols,6)))}
+.gbar{
+  position:absolute;top:7px;height:11px;background:var(--doc-ink);
+  opacity:.82;
+}
+.gbar.phase{background:rgba(26,26,24,.10);border:1px solid rgba(26,26,24,.35);height:9px;top:8px}
+.gbar.ph2{background:rgba(26,26,24,.16)}
+.gbar.ph3{background:rgba(26,26,24,.06);border-style:dashed}
+.gname.ph{font-weight:700;background:#e5e0d4;font-size:8.5px;letter-spacing:.1em;color:#4a4842}
+.gid{font-family:var(--mono);font-size:8px;color:#8d897d}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:8.5px;color:var(--doc-mid);margin:-8px 0 18px}
+.legend .lg{display:flex;align-items:center;gap:5px}
+.legend .sw{width:9px;height:9px;display:inline-block}
+.legend .sw.c1{background:#3f4a58}.legend .sw.c2{background:#6b5a41}
+.legend .sw.c3{background:#5d6b5a}.legend .sw.c4{background:#7a4a44}
+.gbar.c1{background:#3f4a58}
+.gbar.c2{background:#6b5a41}
+.gbar.c3{background:#5d6b5a}
+.gbar.c4{background:#7a4a44}
+.ghead{display:grid;grid-template-columns:158px 1fr;border-bottom:1px solid var(--doc-line);background:#eae6dc}
+.ghead div{padding:5px 8px;font-size:8.5px;color:var(--doc-mid);letter-spacing:.04em}
+.gscale{position:relative;height:100%}
+.gscale span{position:absolute;font-family:var(--mono);font-size:8px;transform:translateX(-50%);top:5px;color:var(--doc-mid)}
+
+/* signature */
+.signrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.signbox{
+  border:1px solid var(--doc-line);padding:12px;position:relative;
+  min-height:132px;background:#faf8f2;
+}
+.signbox .role{font-size:9px;color:var(--doc-mid);letter-spacing:.08em;margin-bottom:6px}
+.signbox .nm{font-size:12px;font-weight:600;margin-bottom:2px}
+.signbox .dt{font-size:9px;color:var(--doc-mid);font-family:var(--mono);line-height:1.5}
+.signbox .line{
+  position:absolute;left:12px;right:12px;bottom:34px;border-bottom:1px solid var(--doc-line);
+}
+.signbox .sig{
+  position:absolute;right:16px;bottom:10px;font-family:var(--serif);
+  font-size:17px;color:#243b8a;transform:rotate(-6deg);opacity:.85;
+  letter-spacing:.04em;max-width:120px;text-align:right;
+}
+.stamp{
+  position:absolute;right:14px;top:14px;width:56px;height:56px;
+  border:2px solid var(--seal);border-radius:50%;color:var(--seal);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:1px;
+  font-family:var(--serif);font-size:7px;line-height:1.25;letter-spacing:0;
+  transform:rotate(-9deg);opacity:.82;
+  box-shadow:0 0 0 1px rgba(178,59,48,.18) inset;
+}
+.stamp span:first-child{font-size:8px;font-weight:600}
+.stamp.small{width:52px;height:52px;font-size:8px}
+
+.hashline{
+  margin-top:22px;padding-top:10px;border-top:1px dashed var(--doc-line);
+  font-family:var(--mono);font-size:8.5px;color:#8d897d;line-height:1.7;
+  letter-spacing:.01em;
+}
+.foot{display:flex;justify-content:space-between;margin-top:16px;font-size:9px;color:var(--doc-mid)}
+.note{
+  background:#f2efe6;border-left:2px solid var(--doc-ink);padding:9px 12px;
+  font-size:10px;color:#3c3a33;line-height:1.7;margin:10px 0;
+}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;font-size:10.5px;margin-bottom:12px}
+.kv dt{color:var(--doc-mid);font-size:10px}
+.kv dd{color:#2c2b26}
+.edu{color:var(--doc-mid);font-size:9.5px}
+
+
+/* ================= sign flow ================= */
+.flow{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:20px;
+  background:rgba(8,10,14,.86);backdrop-filter:blur(8px)}
+.flow.on{display:grid}
+.flow-card{width:100%;max-width:680px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;
+  background:var(--paper);color:var(--doc-ink);border-radius:3px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.65)}
+.flow-h{display:flex;align-items:center;gap:14px;padding:15px 22px;background:#f5f2ea;
+  border-bottom:1px solid var(--paperEdge);flex:0 0 auto}
+.fl-mark{font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:.14em;color:#33312c;white-space:nowrap}
+.fl-steps{display:flex;gap:5px;flex:1;justify-content:flex-end;align-items:center}
+.fl-steps i{display:block;width:20px;height:3px;background:var(--paperEdge);border-radius:2px;transition:.2s}
+.fl-steps i.on{background:var(--seal);width:28px}
+.fl-steps i.done{background:#7d7a70}
+.fl-close{font-size:20px;line-height:1;color:#9d998d;padding:0 2px}
+.fl-close:hover{color:var(--doc-ink)}
+.flow-body{flex:1;overflow-y:auto;padding:22px 24px 24px}
+.flow-f{flex:0 0 auto;display:flex;justify-content:space-between;gap:8px;padding:13px 22px;
+  background:#faf8f2;border-top:1px solid var(--paperEdge)}
+.fb{padding:10px 18px;border-radius:2px;font-size:12px;letter-spacing:.03em;
+  border:1px solid transparent;transition:.15s}
+.fb.primary{background:var(--doc-ink);color:#fff}
+.fb.primary:hover{background:#2c2b26}
+.fb.primary:disabled{background:#c9c5b9;color:#fff;cursor:not-allowed}
+.fb.ghost{border-color:var(--paperEdge);color:#5c5a54;background:transparent}
+.fb.ghost:hover{border-color:#a8a496;color:var(--doc-ink)}
+.fb.sm{padding:9px 12px;font-size:11px;white-space:nowrap;border-color:var(--doc-ink);color:var(--doc-ink)}
+.fb.wide{width:100%;margin-top:14px}
+.fl-title{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.02em;margin-bottom:5px}
+.fl-title.center{text-align:center}
+.fl-sub{font-size:11.5px;color:#6d6a60;line-height:1.7;margin-bottom:16px}
+.fl-sub.center{text-align:center;margin-bottom:14px}
+.fl-kv{border-top:1px solid var(--paperEdge);margin-bottom:14px}
+.fl-kv>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 0;
+  border-bottom:1px solid #efece4;font-size:11.5px}
+.fl-kv dt{color:#8d897d;font-size:10.5px}
+.fl-kv dd{color:#26251f;line-height:1.55}
+.fl-kv.tight>div{padding:6px 0}
+.fl-info{background:#f2efe6;border-left:2px solid var(--doc-ink);padding:10px 13px;
+  font-size:10.5px;line-height:1.75;color:#3c3a33;margin-bottom:14px}
+.ff{margin-bottom:13px}
+.ff label{display:block;font-size:10.5px;color:#6d6a60;margin-bottom:5px;letter-spacing:.02em}
+.ff label .req{color:var(--seal)}
+.ff .inp{width:100%;border:1px solid #d8d3c5;background:#fff;padding:10px 12px;border-radius:2px;
+  font-size:13px;color:var(--doc-ink);outline:none;transition:.15s}
+.ff .inp:focus{border-color:var(--doc-ink);box-shadow:0 0 0 2px rgba(26,26,24,.06)}
+.ff .inp.ok{border-color:#4f8f6f;background:#f7fbf8}
+.ff .inp.err{border-color:var(--seal);background:#fdf7f6}
+.ff .inp:disabled{background:#f4f1e8;color:#8d897d}
+.ff .hint{font-size:10px;margin-top:5px;color:#8d897d;line-height:1.5}
+.ff .hint.ok{color:#3f7a5c}
+.ff .hint.err{color:var(--seal)}
+.inline{display:flex;gap:7px}
+.inline .inp{flex:1}
+.otpin{letter-spacing:.5em;font-family:var(--mono);font-size:16px;text-align:center}
+.addrlist{border:1px solid var(--paperEdge);border-top:none;background:#fff;max-height:170px;overflow:auto}
+.addrlist button{display:block;width:100%;text-align:left;padding:8px 11px;border-bottom:1px solid #f0ede4;font-size:11.5px}
+.addrlist button:hover{background:#f6f3ea}
+.addrlist .zip{font-family:var(--mono);font-size:9.5px;color:#8d897d;margin-right:7px}
+.addrlist .jb{display:block;font-size:9.5px;color:#a09c90;margin-top:2px}
+.v2wrap{height:330px;overflow:auto;border:1px solid #d8d3c5;background:#f2efe8;margin:10px 0 8px;position:relative}
+.v2wrap .sheet{box-shadow:none;max-width:none;width:100%;min-height:0;padding:26px 24px 30px;font-size:10px}
+.v2wrap .dtitle{font-size:17px;letter-spacing:.18em;margin-bottom:3px;white-space:nowrap}
+.v2wrap .dsub{font-size:7px;margin-bottom:16px}
+.v2wrap .dhead{margin-bottom:14px;padding-bottom:8px}
+.v2wrap .dhead .l{font-size:13px}
+.v2wrap h3.art{font-size:10.5px;margin:16px 0 7px}
+.v2wrap p.body,.v2wrap ol.clause li{font-size:9px;line-height:1.7;margin-bottom:5px}
+.v2wrap table.grid{font-size:8px;margin:6px 0 9px}
+.v2wrap table.grid th,.v2wrap table.grid td{padding:4px 5px}
+.v2wrap .meta{font-size:8.5px;margin-bottom:12px}
+.v2wrap .signbox{min-height:80px;padding:8px}
+.v2wrap .signrow{margin-top:14px;gap:10px}
+.v2wrap .hashline{font-size:6.5px;margin-top:12px}
+.v2wrap .vnote{font-size:7.5px;padding:5px 8px;margin-top:8px}
+.scrollhint{display:flex;align-items:center;gap:6px;font-size:10px;color:#8d897d;margin-bottom:10px}
+.scrollhint.ok{color:#3f7a5c}
+.chk{display:grid;grid-template-columns:15px 1fr;gap:8px;align-items:start;padding:8px 0;font-size:11px;line-height:1.6;color:#33312c}
+.chk input{margin-top:2px;accent-color:var(--seal);width:14px;height:14px}
+.chk.dis{opacity:.45}
+.sigpad{position:relative;border:1px solid #d8d3c5;background:#fff;height:180px;border-radius:2px;touch-action:none;margin-bottom:10px}
+.sigpad canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sigph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;pointer-events:none;color:#c2bdb0;font-size:11px;letter-spacing:.05em}
+.sigph b{font-family:var(--serif);font-size:13px;color:#cfcabc}
+.sigline{position:absolute;left:26px;right:26px;bottom:38px;border-bottom:1px dashed #e0dbcd;pointer-events:none}
+.fl-done{text-align:center;margin-bottom:12px}
+.fl-done .seal{width:44px;height:44px;border-radius:50%;border:2px solid var(--seal);color:var(--seal);
+  display:grid;place-items:center;margin:0 auto 10px;font-size:18px}
+.tag{font-size:9px;padding:2px 7px;border-radius:10px;border:1px solid #cfc9bb;color:#6d6a60}
+.tag.ok{border-color:#4f8f6f;color:#3f7a5c;background:#f4faf6}
+.fl-h{font-size:10px;letter-spacing:.14em;color:#8d897d;margin:16px 0 6px;font-weight:500}
+.fl-audit{width:100%;border-collapse:collapse;font-size:9.5px}
+.fl-audit th{text-align:left;background:#f2efe6;color:#6d6a60;padding:5px 7px;border:1px solid #e2ddcf;font-weight:500}
+.fl-audit td{padding:5px 7px;border:1px solid #eeeae0;color:#33312c}
+.mono{font-family:var(--mono);font-size:9px;word-break:break-all}
+.blank{display:inline-block;border-bottom:1px dashed #b9b3a4;height:10px;vertical-align:middle}
+.vnote{background:#f2efe6;border-left:2px solid #a8a496;padding:7px 11px;font-size:9.5px;color:#5c5a54;margin-top:12px;line-height:1.6}
+.vnote.ok{background:#f1f7f3;border-left-color:#4f8f6f;color:#3f5d4c}
+@media(max-width:640px){
+  .flow{padding:0}
+  .flow-card{max-height:100vh;height:100%;border-radius:0}
+  .flow-h{padding:12px 14px}
+  .flow-body{padding:16px 15px 18px}
+  .flow-f{padding:11px 14px}
+  .v2wrap{height:280px}
+  .v2wrap .dtitle{font-size:13px;letter-spacing:.1em}
+  .v2wrap .dsub{font-size:6px;letter-spacing:.2em}
+  .fl-kv>div{grid-template-columns:78px 1fr}
+}
+@media(max-width:960px){
+  .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;overflow:auto}
+  body{overflow:auto}
+  .left{border-right:none;border-bottom:1px solid var(--line);max-height:none}
+  .sheet{padding:32px 24px 44px;min-height:auto}
+  .chain{padding:12px 16px 0}
+  .step .t{font-size:10px}
+  .checks{padding:8px 16px;gap:12px}
+  .stage-area{padding:16px 12px 50px}
+}
+
+@media(max-width:640px){
+  .top{height:auto;padding:10px 12px;gap:10px;flex-wrap:wrap}
+  .top .proj{order:3;flex:1 0 100%;padding-left:0;border-left:none;
+    font-size:12.5px;white-space:normal;line-height:1.4}
+  .mark{font-size:10px;letter-spacing:.1em}
+  .top .docno{font-size:9.5px}
+  .btn{padding:6px 9px;font-size:10px}
+  .chain{overflow-x:auto;padding:0 12px;-webkit-overflow-scrolling:touch}
+  .step{flex:0 0 auto;min-width:104px;padding:10px 12px 11px 0}
+  .step .t{font-size:10.5px;white-space:nowrap}
+  .checks{font-size:9.5px;gap:8px 14px}
+  .sheet{padding:22px 16px 32px}
+  .dtitle{font-size:18px;letter-spacing:.26em}
+  .dhead{margin-bottom:18px;padding-bottom:9px}
+  .dhead .l{font-size:15px;letter-spacing:.16em}
+  .dhead .r{font-size:8px}
+  .meta th{width:56px;font-size:8.5px;padding:4px 5px}
+  .meta td{font-size:9px;padding:4px 5px}
+  table.grid{font-size:9px}
+  table.grid th,table.grid td{padding:4px 5px}
+  h3.art{font-size:11.5px;margin:20px 0 8px}
+  p.body,ol.clause li{font-size:10px}
+  .signrow{grid-template-columns:1fr}
+  .grow,.ghead{grid-template-columns:110px 1fr}
+  .gname{font-size:8px;padding:0 5px}
+}
+@media print{
+  body{overflow:visible;background:#fff}
+  .top,.left,.chain,.checks{display:none!important}
+  .wrap{display:block;height:auto}
+  .right{display:block;background:#fff}
+  .stage-area{display:block;padding:0;overflow:visible}
+  .sheet{box-shadow:none;max-width:none;width:100%;min-height:auto;padding:16mm 16mm}
+  .sheet::before{display:none}
+  @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="mark"><span class="dot"></span>DOCFLOW</div>
+  <div class="proj" id="topProj">??/div>
+  <div class="docno" id="topNo">??/div>
+  <button class="btn" id="btnPrint">?몄뇙 / PDF</button>
+  <button class="btn" id="btnSign">?꾩옄?쒕챸 ?붿껌</button>
+</div>
+
+<div class="wrap">
+  <!-- ================= LEFT : INPUT ================= -->
+  <aside class="left">
+    <div class="sec">
+      <div class="sec-h"><span>01 쨌 ?곷떞 湲곕줉</span><b id="parsedInfo">0嫄?援ъ“??/b></div>
+      <div class="field">
+        <label>怨좉컼??/label>
+        <input id="fClient" value="二쇱떇?뚯궗 ?쒓껐臾쇱궛">
+      </div>
+      <div class="field">
+        <label>?꾨줈?앺듃紐?/label>
+        <input id="fProject" value="B2B 二쇰Ц쨌?뺤궛 ?쒖뒪??援ъ텞">
+      </div>
+      <div class="two">
+        <div class="field"><label>?섍툒???? ?곹샇</label><input id="fSupplier" value="二쇱떇?뚯궗 ?꾪걧?뚮줈??></div>
+        <div class="field"><label>??쒖옄</label><input id="fCeo" value="諛뺤꽦留?></div>
+      </div>
+      <div class="field">
+        <label>?곷떞 硫붾え ??以꾨컮轅??먮뒗 쨌 濡??붽뎄?ы빆 援щ텇</label>
+        <textarea id="fMemo" spellcheck="false">- 嫄곕옒泥섎퀎 寃ъ쟻?쒕? ?묒?濡?留뚮뱾??蹂대땲 湲덉븸 ?ㅻ쪟? 踰꾩쟾 ?쇱꽑????쓬
+- ?곸뾽??怨좉컼 ?곷떞 ??寃ъ쟻?쒕? 3???덉뿉 紐?蹂대궡??寃쎌슦媛 ?덈컲
+- 寃ъ쟻?쒓? ?뺤젙?섎㈃ 怨꾩빟?쒓퉴吏 ?먮룞?쇰줈 ?댁뼱議뚯쑝硫???- 怨꾩빟? ??쒖씠??寃곗옱 ???쒕챸, ?먭꺽 ?쒕챸 ?꾩슂
+- 湲곗〈 ERP(?붿〈)? 嫄곕옒泥샕룻뭹紐??곗씠???곕룞 ?꾩슂
+- 愿由ъ옄 ?섏씠吏?먯꽌 ?대떦?먮퀎 沅뚰븳 愿由?- 紐⑤컮?쇱뿉???쒕챸 媛?ν빐????- ??300嫄??뺣룄 怨꾩빟 泥섎━ ?덉긽</textarea>
+      </div>
+      <button class="btn-wide" id="btnParse">硫붾え?먯꽌 湲곕뒫 紐⑸줉 ?먮룞 異붿텧</button>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>02 쨌 湲곕뒫 紐⑸줉</span><b id="featCount">0媛?/b></div>
+      <div id="featList"></div>
+      <button class="btn-wide" id="btnAdd">+ 湲곕뒫 異붽?</button>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>03 쨌 ?곗젙 湲곗?</span></div>
+      <div class="two">
+        <div class="field"><label>???④? (??</label><input id="fRate" type="number" value="620000" step="10000"></div>
+        <div class="field"><label>?ъ엯 ?몄썝</label><input id="fTeam" type="number" value="3" min="1" max="12"></div>
+      </div>
+      <div class="three">
+        <div class="field"><label>?쒓꼍鍮?%</label><input id="fOver" type="number" value="12" step="1"></div>
+        <div class="field"><label>湲곗닠猷?%</label><input id="fMargin" type="number" value="15" step="1"></div>
+        <div class="field"><label>?좎씤 %</label><input id="fDisc" type="number" value="0" step="1"></div>
+      </div>
+      <div class="field"><label>李⑹닔??/label><input id="fStart" type="date" value="2026-12-08"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>04 쨌 ?먮룞 ?곗텧</span></div>
+      <div class="tot"><span>珥?怨듭닔</span><b id="tMD">??/b></div>
+      <div class="tot"><span>?멸굔鍮?/span><b id="tLabor">??/b></div>
+      <div class="tot"><span>?쒓꼍鍮?+ 湲곗닠猷?/span><b id="tOver">??/b></div>
+      <div class="tot"><span>怨듦툒媛??/span><b id="tSupply">??/b></div>
+      <div class="tot"><span>遺媛??/span><b id="tVat">??/b></div>
+      <div class="tot grand"><span>怨꾩빟 珥앹븸</span><b id="tTotal">??/b></div>
+      <div class="tot"><span>?덉긽 湲곌컙</span><b id="tDur">??/b></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><span>05 쨌 怨꾩빟???먮룞 ?먭?</span><b id="gapCount">0嫄?/b></div>
+      <div id="gapList"></div>
+    </div>
+  </aside>
+
+  <!-- ================= RIGHT : DOC ================= -->
+  <section class="right">
+    <nav class="chain" id="chain"></nav>
+    <div class="checks" id="checks"></div>
+    <div class="stage-area">
+      <article class="sheet" id="sheet"></article>
+    </div>
+  </section>
+</div>
+
+
+<div class="flow" id="flow" aria-hidden="true">
+  <div class="flow-card">
+    <header class="flow-h">
+      <div class="fl-mark">?꾩옄?쒕챸</div>
+      <div class="fl-steps" id="flSteps"></div>
+      <button class="fl-close" id="flClose" aria-label="?リ린">횞</button>
+    </header>
+    <div class="flow-body" id="flowBody"></div>
+    <footer class="flow-f" id="flowFoot"></footer>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   STATE ???⑥씪 吏꾩떎 ?뚯뒪. 紐⑤뱺 臾몄꽌???ш린?쒕쭔 ?뚯깮?쒕떎.
+   ============================================================ */
+const CATS = ["湲고쉷쨌?ㅺ퀎","?꾨줎?몄뿏??,"諛깆뿏??,"?곕룞쨌?명봽??,"QA쨌諛고룷"];
+const CATCLASS = {"湲고쉷쨌?ㅺ퀎":"c1","?꾨줎?몄뿏??:"c2","諛깆뿏??:"c3","?곕룞쨌?명봽??:"c4","QA쨌諛고룷":"c1"};
+
+const state = {
+  client: "二쇱떇?뚯궗 ?쒓껐臾쇱궛",
+  supplier: "二쇱떇?뚯궗 ?꾪걧?뚮줈??,
+  ceo: "諛뺤꽦留?,
+  project: "B2B 二쇰Ц쨌?뺤궛 ?쒖뒪??援ъ텞",
+  memo: "",
+  start: "2026-12-08",
+  rate: 620000,
+  team: 3,
+  over: 12,
+  margin: 15,
+  disc: 0,
+  features: [],
+  signed: false,
+  docVersion: 1,
+  audit: [],
+  party: {
+    status: "PENDING",            // PENDING ??FILLED ??SIGNED
+    name: "", regNo: "", address: "", addressDetail: "", ceoName: "",
+    contactName: "", contactPhone: "",
+    fields: [],                   // {k, label, value, source}
+    verified: { otp:false, regNo:false, address:false },
+    filledAt: null, signerName: "", signedAt: null
+  },
+  stage: 1
+};
+
+const DOC_NO = "DF-2026-0142";
+let memoRaw = "";
+
+/* ---------- util ---------- */
+const won = n => n.toLocaleString("ko-KR");
+const wonW = n => {
+  if (n >= 100000000) return (n/100000000).toFixed(2).replace(/\.?0+$/,"") + "?듭썝";
+  if (n >= 10000) return Math.round(n/10000).toLocaleString("ko-KR") + "留뚯썝";
+  return won(n)+"??;
+};
+const pad2 = n => String(n).padStart(2,"0");
+function dstr(d){ return `${d.getFullYear()}.${pad2(d.getMonth()+1)}.${pad2(d.getDate())}`; }
+function kdate(d){ return `${d.getFullYear()}??${d.getMonth()+1}??${d.getDate()}??; }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function slug(s){ return (s||"").trim().slice(0,6).replace(/\s+/g,""); }
+function shortName(s){ return (s||"").replace(/二쇱떇?뚯궗|\(二?)/g,"").trim(); }
+
+/* ?곕え???쒖떆 ?댁떆 ???ㅼ젣 臾닿껐??利앸챸 ?꾨떂 */
+function demoHash(str){
+  let h1=0x811c9dc5, h2=0x1000193;
+  for(let i=0;i<str.length;i++){
+    h1 ^= str.charCodeAt(i); h1 = Math.imul(h1,0x01000193)>>>0;
+    h2 = (Math.imul(h2 ^ str.charCodeAt(i),0x85ebca6b))>>>0;
+  }
+  return (h1.toString(16)+h2.toString(16)).slice(0,12).padStart(12,"0");
+}
+
+/* ---------- calculations ---------- */
+function calc(){
+  const md = state.features.reduce((s,f)=>s+(Number(f.md)||0),0);
+  const labor = md * state.rate;
+  const over = labor * (state.over/100);
+  const margin = labor * (state.margin/100);
+  const disc = (labor+over+margin) * (state.disc/100);
+  const supply = Math.round(labor + over + margin - disc);
+  const vat = Math.round(supply*0.1);
+  const total = supply + vat;
+  const team = Math.max(1,state.team);
+  const devDays = md / team;                 // ?몄썝 諛섏쁺 ??媛쒕컻??  const schedDays = devDays * 1.22 + 3;      // ?ㅺ퀎쨌QA쨌諛고룷 踰꾪띁 ?ы븿
+  const weeks = Math.max(2, Math.ceil(schedDays/5));
+  const end = addDays(new Date(state.start), weeks*7 - 2);
+  return {md, labor, over, margin, disc, supply, vat, total, team, devDays, schedDays, weeks, end};
+}
+
+/* ---------- scheduling ---------- */
+function schedule(){
+  const c = calc();
+  const team = c.team;
+  const totalDays = c.devDays;
+  const plan = totalDays*0.14, qa = totalDays*0.12, deploy = 3;
+  let cursor = 0;
+  const rows = [];
+  const byCat = {};
+  state.features.forEach(f=>{ (byCat[f.cat] ||= []).push(f); });
+
+  CATS.forEach(cat=>{
+    (byCat[cat]||[]).forEach(f=>{
+      const d = (Number(f.md)||0)/team;
+      rows.push({
+        name: f.name, cat, id: f.id,
+        start: cursor, dur: Math.max(0.6,d),
+        md: Number(f.md)||0
+      });
+      cursor += d;
+    });
+  });
+  const total = c.weeks * 5;                      // ??二??⑥쐞 洹몃━?쒖뿉 留욎땄
+  return {rows, plan, qa, deploy, total, totalDays, weeks:c.weeks};
+}
+
+/* ---------- parsing memo ??features ---------- */
+const RULES = [
+  {re:/(寃ъ쟻|?쒖븞??臾몄꽌)/,       title:"寃ъ쟻???먮룞 ?앹꽦 諛?踰꾩쟾愿由?, cat:"湲고쉷쨌?ㅺ퀎",    md:13,  desc:"?띿뒪???쒗뵆由?湲곕컲 寃ъ쟻???앹꽦, 媛쒖젙 ?대젰, PDF 諛쒗뻾"},
+  {re:/(怨꾩빟)/,                   title:"怨꾩빟???쒗뵆由?諛??먮룞 ?앹꽦",   cat:"湲고쉷쨌?ㅺ퀎",    md:15,  desc:"怨꾩빟 ?쒗뵆由? 議고빆 釉붾줉 議고빀, 寃ъ쟻?믨퀎???곗씠???밴퀎"},
+  {re:/(?쒕챸|?꾩옄?쒕챸)/,          title:"?꾩옄?쒕챸 ?섏쭛 諛?臾몄꽌 ?좉툑",   cat:"?꾨줎?몄뿏??,  md:20, desc:"罹붾쾭???쒕챸 ?⑤뱶, 紐⑤컮???곗튂, ?쒕챸 ??臾몄꽌 ?좉툑쨌?댁떆"},
+  {re:/(沅뚰븳|??븷|?대떦??/,       title:"??븷 湲곕컲 沅뚰븳 愿由?,          cat:"諛깆뿏??,      md:13,  desc:"議곗쭅쨌??븷 湲곕컲 ?묎렐?쒖뼱(RBAC), 沅뚰븳 蹂寃?媛먯궗濡쒓렇"},
+  {re:/(?곕룞|ERP|?붿〈|API)/,      title:"ERP ?곗씠???곕룞",              cat:"?곕룞쨌?명봽??, md:22, desc:"?몃? ?쒖뒪??API ?곕룞, ?숆린??諛곗튂, ?ㅽ뙣 ?ъ쿂由?},
+  {re:/(紐⑤컮??諛섏쓳??/,          title:"紐⑤컮??????붾㈃",             cat:"?꾨줎?몄뿏??,  md:15,  desc:"紐⑤컮???곗꽑 ?덉씠?꾩썐, ?대엺쨌?쒕챸 ?붾㈃ ???},
+  {re:/(愿由ъ옄|?대뱶誘???쒕낫??/, title:"?댁쁺 愿由ъ옄 肄섏넄",             cat:"諛깆뿏??,      md:16,  desc:"?댁쁺 肄섏넄, 紐⑸줉쨌寃?됀룻븘?? 臾몄꽌 ?곹깭 愿由?},
+  {re:/(?뺤궛|?멸툑怨꾩궛??寃곗젣)/,   title:"?뺤궛 諛??멸툑怨꾩궛???곕룞",      cat:"諛깆뿏??,      md:19, desc:"?뺤궛 濡쒖쭅, ?꾩옄?멸툑怨꾩궛???곕룞, 泥?뎄 ?곹깭 愿由?},
+  {re:/(?뚮┝|硫붿씪|臾몄옄|移댄넚)/,    title:"諛쒖넚 ?뚮┝ ?곕룞",               cat:"?곕룞쨌?명봽??, md:9,  desc:"?뚮┝?≤룸찓??梨꾨꼸 ?곕룞, 諛쒖넚 ?대젰, ?щ컻??},
+  {re:/(?듦퀎|由ы룷??蹂닿퀬??/,     title:"?듦퀎 諛?由ы룷??,               cat:"諛깆뿏??,      md:10,  desc:"吏묎퀎 荑쇰━, 湲곌컙 ?꾪꽣, ?묒? ?대낫?닿린"},
+  {re:/(濡쒓렇???몄쬆|SSO)/,        title:"?ъ슜???몄쬆 諛??몄뀡",          cat:"諛깆뿏??,      md:10,  desc:"?몄쬆 ?몄뀡, 鍮꾨?踰덊샇 ?뺤콉, 2?④퀎 ?몄쬆"},
+  {re:/(?뚯씪|泥⑤?|?낅줈??/,       title:"泥⑤??뚯씪 ??μ냼",              cat:"諛깆뿏??,      md:8,  desc:"媛앹껜 ??μ냼 ?곕룞, ?⑸웾 ?쒗븳, ?ㅼ슫濡쒕뱶 沅뚰븳"}
+];
+
+function parseMemo(text){
+  const lines = text.split("\n").map(s=>s.replace(/^[-쨌??\s]+/,"").trim()).filter(s=>s.length>3);
+  const found = [];
+  const used = new Set();
+  lines.forEach(line=>{
+    for(const r of RULES){
+      if(r.re.test(line)){
+        if(used.has(r.title)) break;
+        used.add(r.title);
+        found.push({name:r.title, cat:r.cat, md:r.md, desc:r.desc});
+        break;
+      }
+    }
+  });
+  const base = [
+    {name:"?붽뎄?ы빆 ?뺤쓽 諛??붾㈃ ?ㅺ퀎", cat:"湲고쉷쨌?ㅺ퀎", md:14, desc:"?붽뎄?ы빆 ?뺣━, ?붾㈃ ?뺤쓽?? ??댁뼱?꾨젅??},
+    {name:"QA 諛??ㅽ뵂 以鍮?, cat:"QA쨌諛고룷", md:13, desc:"?듯빀 ?뚯뒪?? 寃고븿 ?섏젙, ?댁쁺 ?닿?"}
+  ];
+  const merged = [...found, ...base];
+  merged.forEach((f,i)=> f.id = "F-"+(i+1<10?"00":"0")+(i+1));
+  return merged;
+}
+
+/* ---------- render: chain ---------- */
+const STAGES = [
+  {t:"?곷떞 湲곕줉", k:"brief"},
+  {t:"湲곗닠 寃ъ쟻??, k:"estimate"},
+  {t:"湲곕뒫紐낆꽭??, k:"spec"},
+  {t:"?꾨줈?앺듃 ?쇱젙", k:"schedule"},
+  {t:"怨꾩빟??, k:"contract"}
+];
+
+function renderChain(){
+  const c = calc();
+  const el = document.getElementById("chain");
+  el.innerHTML = STAGES.map((s,i)=>{
+    const idx = i+1;
+    const h = demoHash(s.k + DOC_NO + c.total + state.features.length);
+    const cls = "step" + (state.stage===idx?" on":"") + (idx<state.stage?" done":"");
+    return `<button class="${cls}" data-s="${idx}">
+      <span class="n">STEP ${pad2(idx)}</span>
+      <span class="t">${s.t}</span>
+      <span class="h">${h.slice(0,8)}</span>
+      <span class="bar"></span>
+    </button>`;
+  }).join("");
+  el.querySelectorAll(".step").forEach(b=>{
+    b.onclick = ()=>{ state.stage = Number(b.dataset.s); renderAll(); };
+  });
+}
+
+/* ---------- render: consistency ---------- */
+function renderChecks(){
+  const c = calc();
+  const el = document.getElementById("checks");
+  const sum = state.features.reduce((s,f)=>s+(Number(f.md)||0),0);
+  const items = [
+    {ok: c.md>0, k:"怨듭닔 ?⑷퀎", v: c.md+" M/D"},
+    {ok: c.md===sum, k:"寃ъ쟻 ??紐낆꽭 ?쇱튂", v: c.md===sum?"?쇱튂":"遺덉씪移?},
+    {ok: c.supply>0, k:"寃ъ쟻 ??怨꾩빟 湲덉븸", v: wonW(c.total)},
+    {ok: state.features.length>0, k:"湲곕뒫 ??ぉ", v: state.features.length+"媛?},
+    {ok: state.party.status!=="PENDING", k:"媛??뺣낫",
+     v: state.party.status==="PENDING"?"誘멸린??:(state.party.status==="SIGNED"?"?쒕챸?꾨즺":"?낅젰?꾨즺")},
+    {ok: true, k:"臾몄꽌踰덊샇", v: DOC_NO}
+  ];
+  el.innerHTML = items.map(i=>
+    `<div class="c ${i.ok?"":"warn"}"><i>${i.ok?"??:"!"}</i><span class="k">${i.k}</span><span>${i.v}</span></div>`
+  ).join("");
+}
+
+/* ---------- document: header ---------- */
+function dhead(title, sub){
+  return `<div class="dhead">
+    <div class="l">DOCFLOW</div>
+    <div class="r">${DOC_NO}<br>${dstr(new Date())}</div>
+  </div>
+  <div class="dtitle">${title}</div>
+  <div class="dsub">${sub}</div>`;
+}
+function metaBlock(rows){
+  return `<table class="meta">${rows.map(r=>
+    `<tr><th>${r[0]}</th><td>${r[1]}</td>${r[2]?`<th>${r[2]}</th><td>${r[3]}</td>`:""}</tr>`
+  ).join("")}</table>`;
+}
+function hashLine(seed, extra){
+  const c = calc();
+  const h = demoHash(seed + DOC_NO + c.total + state.features.length + (extra||"") + "v" + state.docVersion);
+  return `<div class="hashline">
+    DOCUMENT ID &nbsp;${DOC_NO}-${seed.toUpperCase()} &nbsp;쨌&nbsp; v${state.docVersion}<br>
+    CONTENT HASH &nbsp;${h}&nbsp; 쨌 &nbsp;ISSUED ${tstamp(state.party.signedAt || new Date())}<br>
+    <span style="opacity:.7">蹂?臾몄꽌???곷떞 湲곕줉??湲곕컲?쇰줈 ?먮룞 ?앹꽦?섏뿀?쇰ŉ, ?댄썑 ?④퀎 臾몄꽌? ?숈씪???곗씠???먮낯??怨듭쑀?⑸땲??</span>
+  </div>`;
+}
+
+/* ============================================================
+   DOC 1 ???곷떞 湲곕줉
+   ============================================================ */
+function docBrief(){
+  const lines = (state.memo||"").split("\n").map(s=>s.replace(/^[-쨌??\s]+/,"").trim()).filter(Boolean);
+  const c = calc();
+  return `
+  ${dhead("????湲?濡???,"CONSULTATION BRIEF")}
+  ${metaBlock([
+    ["怨좉컼??, state.client, "?곷떞??, dstr(new Date())],
+    ["?꾨줈?앺듃", state.project, "?대떦", "源?꾪쁽 쨌 湲곗닠?곸뾽"],
+    ["?덉긽 洹쒕え", wonW(c.total), "?щ쭩 李⑹닔", dstr(new Date(state.start))]
+  ])}
+
+  <h3 class="art">1. ?곷떞 媛쒖슂</h3>
+  <p class="body">${state.client}?(?? ?꾩옱 寃ъ쟻쨌怨꾩빟 ?낅Т瑜?臾몄꽌 ?묒꽦 ?꾧뎄? 媛쒕퀎 ?뚯씪濡?泥섎━?섍퀬 ?덉쑝硫?
+  ?묒꽦?먮퀎 ?묒떇 李⑥씠? 踰꾩쟾 ?쇱꽑?쇰줈 ?명븳 ?ъ옉?낆씠 諛섎났?섍퀬 ?덈떎. 蹂??곷떞? 寃ъ쟻 ?곗텧遺??怨꾩빟 泥닿껐源뚯???  ?먮쫫???섎굹???쒖뒪?쒖쑝濡??듯빀?섎뒗 寃껋쓣 紐⑹쟻?쇰줈 ?쒕떎.</p>
+
+  <h3 class="art">2. 怨좉컼 ?붽뎄?ы빆 (?곷떞 ?먮Ц)</h3>
+  <table class="grid">
+    <thead><tr><th style="width:38px">No</th><th>?붽뎄?ы빆</th><th style="width:82px">援щ텇</th></tr></thead>
+    <tbody>
+    ${lines.map((l,i)=>{
+      const r = RULES.find(x=>x.re.test(l));
+      return `<tr><td class="num">${pad2(i+1)}</td><td>${l}</td><td class="num">${r?r.cat:"?쇰컲"}</td></tr>`;
+    }).join("") || `<tr><td colspan="3" style="text-align:center;color:#8d897d">醫뚯륫 ?곷떞 硫붾え瑜??낅젰?섏꽭??/td></tr>`}
+    </tbody>
+  </table>
+
+  <h3 class="art">3. 援ъ“??寃곌낵</h3>
+  <p class="body">?곷떞 ?먮Ц?먯꽌 ?낅Т ?꾨찓???ㅼ썙?쒕? 異붿텧?섏뿬 ${state.features.length}媛쒖쓽 湲곕뒫 ??ぉ?쇰줈 援ъ“?뷀븯???
+  ????ぉ? ?댄썑 湲곗닠 寃ъ쟻?쒖쓽 怨듭닔 ?곗젙, 湲곕뒫紐낆꽭?쒖쓽 ?붽굔 ?뺤쓽, ?쇱젙 怨꾪쉷??湲곗????쒕떎.</p>
+  <table class="grid">
+    <thead><tr><th style="width:60px">湲곕뒫 ID</th><th>??ぉ</th><th style="width:76px">援щ텇</th><th style="width:56px">怨듭닔</th></tr></thead>
+    <tbody>
+    ${state.features.map(f=>`<tr>
+      <td class="id">${f.id}</td><td>${f.name}</td><td class="num">${f.cat}</td>
+      <td class="num">${f.md}</td></tr>`).join("")}
+    </tbody>
+  </table>
+
+  <h3 class="art">4. ?뺤씤???꾩슂???ы빆</h3>
+  <ol class="clause">
+    <li>湲곗〈 ERP(?붿〈) 痢?API ?쒓났 ?щ?? 怨꾩젙 沅뚰븳 ??誘몄젣怨????붾㈃ ?щ·留??먮뒗 CSV 諛섏엯 諛⑹떇?쇰줈 ?泥??꾩슂</li>
+    <li>怨꾩빟 ?쒕챸??踰뺤쟻 ?⑤젰 ?섏? ???⑥닚 ?쒕챸 罹≪쿂濡?異⑸텇?쒖?, 蹂몄씤?뺤씤(?대????몄쬆)??寃고빀?좎?</li>
+    <li>蹂닿? ?섎Т 湲곌컙 諛?媛쒖씤?뺣낫 泥섎━ ?꾪긽 怨좎? ?꾩슂 ?щ?</li>
+    <li>??300嫄?泥섎━ 湲곗? ?쇳겕 ?쒖젏???숈떆 ?ъ슜????/li>
+  </ol>
+
+  <h3 class="art">5. ?ㅼ쓬 ?④퀎</h3>
+  <p class="body">蹂??곷떞 湲곕줉??湲곗??쇰줈 湲곗닠 寃ъ쟻?쒕? ?묒꽦?섎ŉ, 寃ъ쟻 ?뺤젙 ???숈씪 ?곗씠?곕줈 湲곕뒫紐낆꽭?쑣룹씪?빧룰퀎?쎌꽌媛 ?쒖감 ?앹꽦?쒕떎.</p>
+
+  ${hashLine("brief")}
+  <div class="foot"><span>DOCFLOW 쨌 ?곷떞湲곕줉</span><span>1 / 5</span></div>`;
+}
+
+/* ============================================================
+   DOC 2 ??湲곗닠 寃ъ쟻??   ============================================================ */
+function docEstimate(){
+  const c = calc();
+  const valid = addDays(new Date(), 30);
+  return `
+  ${dhead("湲???寃?????,"TECHNICAL PROPOSAL & ESTIMATE")}
+  ${metaBlock([
+    ["?섏떊", state.client+" 洹以?, "臾몄꽌踰덊샇", DOC_NO+"-EST"],
+    ["諛쒖떊", state.supplier, "?묒꽦??, dstr(new Date())],
+    ["?꾨줈?앺듃", state.project, "?좏슚湲곌컙", dstr(valid)+"源뚯?"]
+  ])}
+
+  <h3 class="art">1. ?꾨줈?앺듃 媛쒖슂</h3>
+  <p class="body">洹?ъ쓽 寃ъ쟻 ?곗텧쨌怨꾩빟 泥닿껐 ?낅Т瑜??⑥씪 ?먮쫫?쇰줈 ?듯빀?섎뒗 ??湲곕컲 ?쒖뒪?쒖쓣 ?쒖븞?쒕떎.
+  ?곷떞 湲곕줉?먯꽌 ?꾩텧??${state.features.length}媛?湲곕뒫??${CATS.length}媛??곸뿭?쇰줈 遺꾨쪟?섍퀬,
+  珥?<b>${c.md} M/D</b>??怨듭닔瑜??곗젙?섏???</p>
+
+  <h3 class="art">2. 湲곗닠 踰붿쐞 諛?怨듭닔</h3>
+  <table class="grid">
+    <thead><tr>
+      <th style="width:52px">ID</th><th>湲곕뒫</th><th style="width:74px">?곸뿭</th><th style="width:44px">怨듭닔</th>
+    </tr></thead>
+    <tbody>
+    ${state.features.map(f=>`<tr>
+      <td class="id">${f.id}</td><td>${f.name}<br><span class="edu">${f.desc||""}</span></td>
+      <td class="num">${f.cat}</td><td class="num">${f.md}</td></tr>`).join("")}
+    <tr class="total"><td colspan="3">?⑷퀎</td><td class="num">${c.md}</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="art">3. 怨듭닔 ?곗젙 洹쇨굅</h3>
+  <p class="body">怨듭닔??湲곕뒫 ?⑥쐞 異붿젙(?섑뼢??怨??붾㈃쨌API ?⑥쐞 異붿젙(?곹뼢????援먯감 寃利앺븯???곗젙?섏???
+  ?ㅺ퀎쨌援ы쁽쨌?뚯뒪?몃? ?ы븿??媛믪씠硫? 諛쒖＜泥??묒“ 吏?곗쑝濡??명븳 ?湲곕뒗 ?ы븿?섏? ?딅뒗??
+  ?ъ엯 ?몄썝 ${state.team}紐?湲곗? ???묒뾽??${Math.ceil(c.days)}?쇱씠 ?뚯슂?쒕떎.</p>
+
+  <h3 class="art">4. 寃ъ쟻 湲덉븸</h3>
+  <table class="grid">
+    <thead><tr><th>援щ텇</th><th style="width:96px">?곗떇</th><th style="width:120px">湲덉븸 (??</th></tr></thead>
+    <tbody>
+      <tr><td>?멸굔鍮?/td><td class="num">${c.md} M/D 횞 ${won(state.rate)}</td><td class="num">${won(c.labor)}</td></tr>
+      <tr><td>?쒓꼍鍮?/td><td class="num">?멸굔鍮?횞 ${state.over}%</td><td class="num">${won(Math.round(c.over))}</td></tr>
+      <tr><td>湲곗닠猷?/td><td class="num">?멸굔鍮?횞 ${state.margin}%</td><td class="num">${won(Math.round(c.margin))}</td></tr>
+      ${c.disc>0?`<tr><td>?좎씤</td><td class="num">??${state.disc}%</td><td class="num">??${won(Math.round(c.disc))}</td></tr>`:""}
+      <tr class="total"><td colspan="2">怨듦툒媛??/td><td class="num">${won(c.supply)}</td></tr>
+      <tr><td colspan="2">遺媛媛移섏꽭 (10%)</td><td class="num">${won(c.vat)}</td></tr>
+      <tr class="grand"><td colspan="2">珥?寃ъ쟻 湲덉븸</td><td class="num">??${won(c.total)}</td></tr>
+    </tbody>
+  </table>
+  <p class="body" style="text-align:right;font-size:12px;font-weight:700">湲덉븸: ?쇨툑 ${won(c.total)}?먯젙 (??${won(c.total)})</p>
+
+  <h3 class="art">5. ?꾩젣 議곌굔</h3>
+  <ol class="clause">
+    <li>蹂?寃ъ쟻? ?곷떞 湲곕줉??紐낆떆??踰붿쐞瑜?湲곗??쇰줈 ?섎ŉ, 踰붿쐞 異붽? ??蹂꾨룄 寃ъ쟻?쒕떎.</li>
+    <li>?몃? ?쒖뒪???곕룞? ?곷? ?쒖뒪?쒖쓽 API 臾몄꽌 ?쒓났???꾩젣濡??쒕떎.</li>
+    <li>蹂몄씤?뺤씤쨌??꾩뒪?ы봽 ???몃? ?몄쬆 ?쒕퉬???댁슜猷뚮뒗 ?ㅻ퉬 ?뺤궛?쒕떎.</li>
+    <li>?쒕쾭쨌?꾨찓?????명봽??鍮꾩슜? ?붾퀎 蹂꾨룄 泥?뎄?쒕떎.</li>
+    <li>寃ъ쟻 ?좏슚湲곌컙? 諛쒗뻾?쇰줈遺??30?쇱씠??</li>
+  </ol>
+  <h4 class="sub">?쒖쇅 踰붿쐞</h4>
+  <p class="body">湲곗〈 ERP ?먯껜??湲곕뒫 媛쒖꽑, ?섎뱶?⑥뼱 援щℓ, ?댁쁺 ?몃젰 援먯쑁(蹂꾨룄 ?묒쓽), ?깆뒪?좎뼱 諛고룷.</p>
+
+  <div class="signrow">
+    <div class="signbox">
+      <div class="role">?쒖븞??/div>
+      <div class="nm">${state.supplier}</div>
+      <div class="dt">??쒖씠??${" "}</div>
+      <div class="line"></div>
+      <div class="sig">(??</div>
+    </div>
+    <div class="signbox">
+      <div class="role">?섏떊</div>
+      <div class="nm">${state.client}</div>
+      <div class="dt">${dstr(new Date())}</div>
+      <div class="line"></div>
+    </div>
+  </div>
+
+  ${hashLine("estimate")}
+  <div class="foot"><span>DOCFLOW 쨌 湲곗닠寃ъ쟻??/span><span>2 / 5</span></div>`;
+}
+
+/* ============================================================
+   DOC 3 ??湲곕뒫紐낆꽭??   ============================================================ */
+function docSpec(){
+  const c = calc();
+  const pr = ["??,"以?,"??];
+  return `
+  ${dhead("湲???紐?????,"FUNCTIONAL SPECIFICATION")}
+  ${metaBlock([
+    ["?꾨줈?앺듃", state.project, "臾몄꽌踰덊샇", DOC_NO+"-SPEC"],
+    ["怨좉컼??, state.client, "?묒꽦??, dstr(new Date())],
+    ["湲곗? 寃ъ쟻", DOC_NO+"-EST", "珥?怨듭닔", c.md+" M/D"]
+  ])}
+
+  <h3 class="art">1. 臾몄꽌 紐⑹쟻</h3>
+  <p class="body">蹂?紐낆꽭?쒕뒗 湲곗닠 寃ъ쟻??${DOC_NO}-EST)??湲곕뒫 ??ぉ??援ы쁽 媛?ν븳 ?⑥쐞濡?遺꾪빐??寃껋씠??
+  媛???ぉ??ID쨌怨듭닔쨌?곸뿭? 寃ъ쟻?쒖? ?숈씪??媛믪쓣 ?좎??섎ŉ, 蹂寃?諛쒖깮 ???묒そ 臾몄꽌瑜??④퍡 媛쒖젙?쒕떎.</p>
+
+  <h3 class="art">2. 湲곕뒫 紐⑸줉</h3>
+  <table class="grid">
+    <thead><tr>
+      <th style="width:52px">ID</th><th>湲곕뒫紐?/th><th style="width:66px">?곸뿭</th>
+      <th style="width:40px">?곗꽑</th><th style="width:40px">怨듭닔</th>
+    </tr></thead>
+    <tbody>
+    ${state.features.map((f,i)=>`<tr>
+      <td class="id">${f.id}</td><td><b>${f.name}</b></td>
+      <td class="num">${f.cat}</td>
+      <td class="num"><span class="pill ${i<3?"hi":""}">${pr[i%3]}</span></td>
+      <td class="num">${f.md}</td></tr>`).join("")}
+    <tr class="total"><td colspan="4">?⑷퀎</td><td class="num">${c.md}</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="art">3. ?곸꽭 ?붽굔</h3>
+  ${state.features.map((f,i)=>`
+    <h4 class="sub">${f.id} &nbsp;${f.name} <span class="edu">??${f.cat} / ${f.md} M/D</span></h4>
+    <table class="grid">
+      <tr><th style="width:66px">湲곕뒫 媛쒖슂</th><td colspan="3">${f.desc||"??}</td></tr>
+      <tr><th>?낅젰</th><td>?ъ슜???낅젰媛? ?몃? ?곕룞 ?곗씠??/td>
+          <th style="width:66px">異쒕젰</th><td>?붾㈃ ?쒖떆, ?앹꽦 臾몄꽌, ?뚮┝</td></tr>
+      <tr><th>?덉쇅 泥섎━</th><td colspan="3">?꾩닔媛??꾨씫, 沅뚰븳 ?놁쓬, ?몃? ?곕룞 ?ㅽ뙣 ???ъ떆??諛??ъ슜???덈궡</td></tr>
+      <tr><th>寃??湲곗?</th><td colspan="3">?뺤긽 ?먮쫫 1??+ ?덉쇅 ?먮쫫 2???댁긽 ?듦낵, 媛먯궗濡쒓렇 湲곕줉 ?뺤씤</td></tr>
+    </table>
+  `).join("")}
+
+  <h3 class="art">4. 怨듯넻 ?붽굔</h3>
+  <ol class="clause">
+    <li>紐⑤뱺 ?붾㈃? 1280px ?댁긽 ?곗뒪?ы넲怨?360px ?댁긽 紐⑤컮?쇱뿉???ъ슜 媛?ν빐???쒕떎.</li>
+    <li>紐⑤뱺 ?앹꽦쨌?섏젙쨌??젣 ?됱쐞???섑뻾?먃룹떆媛겶텶P? ?④퍡 媛먯궗濡쒓렇??湲곕줉?쒕떎.</li>
+    <li>沅뚰븳? 議곗쭅 ????븷 ??媛쒕퀎 ?ъ슜???쒖쑝濡?遺?ы븯硫? 理쒖냼 沅뚰븳 ?먯튃???곸슜?쒕떎.</li>
+    <li>諛쒗뻾 ?꾨즺??臾몄꽌???섏젙?????놁쑝硫? 媛쒖젙 ????踰꾩쟾?쇰줈留??앹꽦?쒕떎.</li>
+    <li>媛쒖씤?뺣낫 ??ぉ? ??????뷀샇?뷀븯怨? 議고쉶 ?대젰??蹂꾨룄 蹂닿??쒕떎.</li>
+  </ol>
+
+  ${hashLine("spec")}
+  <div class="foot"><span>DOCFLOW 쨌 湲곕뒫紐낆꽭??/span><span>3 / 5</span></div>`;
+}
+
+/* ============================================================
+   DOC 4 ???꾨줈?앺듃 ?쇱젙
+   ============================================================ */
+function docSchedule(){
+  const c = calc();
+  const start = new Date(state.start);
+  const totalW = c.weeks;
+  const totalD = totalW * 5;
+  const pct = d => (d / totalD * 100);
+  const cal = d => Math.round(d * 7 / 5);          // ?묒뾽?????щ젰??
+  // ?ㅺ퀎 ?깃꺽 湲곕뒫???욎쑝濡?紐⑥븘 ?쒖감 諛곗튂
+  const team = c.team;
+  const ordered = [
+    ...state.features.filter(f=>f.cat===CATS[0]),
+    ...state.features.filter(f=>f.cat!==CATS[0])
+  ];
+  let cursor = 0;
+  const rows = ordered.map(f=>{
+    const d = (Number(f.md)||0)/team;
+    const r = {id:f.id, name:f.name, cat:f.cat, start:cursor, dur:d, md:Number(f.md)||0};
+    cursor += d;
+    return r;
+  });
+  const devEnd = cursor;
+  const k = totalD / Math.max(devEnd, 0.001);       // 踰꾪띁 ?ы븿??李⑦듃 ??뿉 ?뺢퇋??  rows.forEach(r=>{ r.start *= k; r.dur *= k; });
+  const planEnd = rows.filter(r=>r.cat===CATS[0]).reduce((m,r)=>r.start+r.dur,0);
+  const qaStart = totalD * 0.88;
+
+  const phases = [
+    {n:"?ㅺ퀎", s:0, e:planEnd, cls:"ph1"},
+    {n:"媛쒕컻", s:planEnd, e:Math.max(qaStart, planEnd+0.1), cls:"ph2"},
+    {n:"QA쨌?닿?", s:qaStart, e:totalD, cls:"ph3"}
+  ];
+
+  const milestone = [
+    {n:"李⑹닔 쨌 ?μ삤??, d:start, note:"?곷떞湲곕줉쨌紐낆꽭???뺤젙"},
+    {n:"?ㅺ퀎 ?뺤젙", d:addDays(start, cal(planEnd)+2), note:"?붾㈃?뺤쓽?? DB ?ㅺ퀎??},
+    {n:"1李??ㅽ뵂 (?듭떖 湲곕뒫)", d:addDays(start, cal(totalD*0.55)), note:"寃ъ쟻쨌怨꾩빟 ?앹꽦"},
+    {n:"?듯빀 ?뚯뒪??, d:addDays(start, cal(qaStart)), note:"?몃? ?곕룞 ?ы븿"},
+    {n:"理쒖쥌 寃?샕룹삤??, d:c.end, note:"?댁쁺 ?닿?"}
+  ];
+
+  const legend = CATS.map((cat,i)=>
+    `<span class="lg"><i class="sw ${CATCLASS[cat]}"></i>${cat}</span>`).join("");
+
+  return `
+  ${dhead("??濡???????????,"PROJECT SCHEDULE")}
+  ${metaBlock([
+    ["?꾨줈?앺듃", state.project, "臾몄꽌踰덊샇", DOC_NO+"-SCH"],
+    ["李⑹닔??, dstr(start), "?꾨즺 ?덉젙", dstr(c.end)],
+    ["珥?湲곌컙", totalW+"二?, "?ъ엯 ?몄썝", team+"紐?]
+  ])}
+
+  <h3 class="art">1. ?꾩껜 ?쇱젙</h3>
+  <div class="gantt" style="--cols:${totalW}">
+    <div class="ghead"><div>湲곕뒫</div>
+      <div class="gscale">${Array.from({length:totalW},(_,i)=>
+        `<span style="left:${(i+0.5)/totalW*100}%">W${i+1}</span>`).join("")}</div>
+    </div>
+    ${phases.map(p=>`<div class="grow">
+      <div class="gname ph">${p.n}</div>
+      <div class="gtrack"><div class="gbar phase ${p.cls}" style="left:${pct(p.s)}%;width:${pct(p.e-p.s)}%"></div></div>
+    </div>`).join("")}
+    ${rows.map(r=>`<div class="grow">
+      <div class="gname"><span class="gid">${r.id}</span> ${r.name}</div>
+      <div class="gtrack"><div class="gbar ${CATCLASS[r.cat]||'c1'}" style="left:${pct(r.start)}%;width:${Math.max(pct(r.dur),1.6)}%"></div></div>
+    </div>`).join("")}
+  </div>
+  <div class="legend">${legend}</div>
+
+  <h3 class="art">2. 留덉씪?ㅽ넠</h3>
+  <table class="grid">
+    <thead><tr><th style="width:34px">No</th><th>援щ텇</th><th style="width:88px">?덉젙??/th><th style="width:150px">?곗텧臾?/th></tr></thead>
+    <tbody>
+    ${milestone.map((m,i)=>`<tr>
+      <td class="num">${pad2(i+1)}</td><td>${m.n}</td>
+      <td class="num">${dstr(m.d)}</td><td>${m.note}</td></tr>`).join("")}
+    </tbody>
+  </table>
+
+  <h3 class="art">3. ?④퀎蹂?怨듭닔 諛곕텇</h3>
+  <table class="grid">
+    <thead><tr><th>?④퀎</th><th style="width:80px">怨듭닔</th><th style="width:70px">?몄썝</th><th style="width:74px">湲곌컙</th></tr></thead>
+    <tbody>
+      <tr><td>?ㅺ퀎</td><td class="num">${(planEnd*team).toFixed(1)}</td><td class="num">${team}</td><td class="num">${Math.ceil(planEnd/5)}二?/td></tr>
+      <tr><td>媛쒕컻</td><td class="num">${((qaStart-planEnd)*team).toFixed(1)}</td><td class="num">${team}</td><td class="num">${Math.ceil((qaStart-planEnd)/5)}二?/td></tr>
+      <tr><td>QA쨌?닿?</td><td class="num">${((totalD-qaStart)*team).toFixed(1)}</td><td class="num">${Math.max(1,team-1)}</td><td class="num">${Math.ceil((totalD-qaStart)/5)}二?/td></tr>
+      <tr class="total"><td>?⑷퀎</td><td class="num">${c.md}</td><td class="num">??/td><td class="num">${totalW}二?/td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    ???쇱젙? 珥?${c.md} M/D瑜?${team}紐낆씠 蹂묐젹 ?섑뻾?섎뒗 寃껋쓣 ?꾩젣濡??곗텧?섏뿀??
+    怨좉컼 痢?寃?샕룻뵾?쒕갚 湲곌컙? 媛??④퀎??2?곸뾽?쇱뵫 ?ы븿?섏뼱 ?덉쑝硫? ?대? 珥덇낵??寃쎌슦 ?쇱젙???쒖뿰?쒕떎.
+  </div>
+
+  ${hashLine("schedule")}
+  <div class="foot"><span>DOCFLOW 쨌 ?꾨줈?앺듃 ?쇱젙??/span><span>4 / 5</span></div>`;
+}
+
+/* ============================================================
+   DOC 5 ??怨꾩빟??   ============================================================ */
+function docContract(){
+  const c = calc();
+  const start = new Date(state.start);
+  const supply = c.supply;                      // ?묒떇: 遺媛??蹂꾨룄
+  const down = Math.round(supply*0.3/10)*10;
+  const bal = supply - down;
+  const S = state.supplier;
+  const ADDR = "?쒖슱?밸퀎??湲덉쿇援??먯궛濡?0湲??꾨?吏?앹궛?낆꽱??A??1210/1702??;
+  const P = state.party;
+  const filled = P.status !== "PENDING";
+  const gapName = filled ? P.name : state.client;
+  const gapAddr = filled ? (P.address + (P.addressDetail ? " " + P.addressDetail : "")) : "";
+  const gapNo   = filled ? P.regNo : "";
+  const gapCeo  = filled ? P.ceoName : "";
+  const cell = (v,w) => v ? v : `<span class="blank" style="width:${w}px"></span>`;
+
+  return `
+  ${dhead("??????????媛?諛?怨?????,"SOFTWARE DEVELOPMENT AGREEMENT")}
+  ${filled
+    ? `<div class="vnote ok"><b>泥닿껐蹂?v${state.docVersion}</b> 쨌 媛??뺣낫 ?낅젰 ?꾨즺 ${dstr(P.filledAt||new Date())} 쨌 ?낅젰媛믪? 媛묒씠 吏곸젒 ?뺤씤??媛믪엯?덈떎</div>`
+    : `<div class="vnote"><b>諛쒗뻾蹂?v1</b> 쨌 媛??뺣낫 誘멸린?????쒕챸 ?붿껌 ??媛묒씠 吏곸젒 ?낅젰????v2濡??ъ깮?깅맗?덈떎</div>`}
+
+  <p class="body" style="margin-top:22px">
+  ${state.client}???섍컩?숈씠???섍퀬 ${S}瑜??섏쓣?숈씠???섏뿬 媛뫢룹쓣 ?뱀궗?먭컙???ㅼ쓬怨?媛숈?
+  ?뚰봽?몄썾??媛쒕컻 怨꾩빟??泥닿껐?쒕떎.</p>
+
+  <h3 class="art">??1 議?/h3>
+  <p class="body">?꾩? 媛묒뿉 ??섏뿬 ?ㅼ쓬 ?뚰봽?몄썾?대? ?꾨옒 議고빆???쎌젙?쇰줈 媛쒕컻?⑺뭹?쒕떎.</p>
+  <table class="grid">
+    <thead><tr><th style="width:74px">援щ텇</th><th>?댁슜</th></tr></thead>
+    <tbody>
+      <tr><td>媛쒕컻 ???/td><td>${state.project}</td></tr>
+      <tr><td>?붽뎄?ъ뼇</td><td>蹂꾩꺼 湲곕뒫紐낆꽭??${DOC_NO}-SPEC (湲곕뒫 ${state.features.length}媛?</td></tr>
+      <tr><td>媛쒕컻 湲곌컙</td><td>${kdate(start)} ~ ${kdate(c.end)}</td></tr>
+    </tbody>
+  </table>
+  <p class="body">1. ?뚰봽?몄썾?댁쓽 媛쒕컻 諛??쒕떇(媛묒쓽 ?붽뎄?ъ뼇 李몄“) 媛쒕컻湲덉븸?
+  湲?<b>${won(supply)}</b>??遺媛??蹂꾨룄)?쇰줈 ?뺥븯怨? 媛묒? ?꾩뿉 ??섏뿬 ?ㅼ쓬怨?媛숈? 諛⑸쾿?쇰줈
+  洹??湲덉쓣 吏湲됲븯湲곕줈 ?쒕떎.</p>
+
+  <h3 class="art">??2 議?/h3>
+  <table class="grid">
+    <thead><tr><th style="width:60px">援щ텇</th><th style="width:190px">吏湲??쒓린</th><th style="width:44px">鍮꾩쑉</th><th style="width:104px">湲덉븸 (??</th></tr></thead>
+    <tbody>
+      <tr><td>怨꾩빟湲?/td><td>蹂?怨꾩빟 ?깅┰怨??숈떆</td><td class="num">30%</td><td class="num">${won(down)}</td></tr>
+      <tr><td>?붽툑</td><td>理쒖쥌 ?⑺뭹??/td><td class="num">70%</td><td class="num">${won(bal)}</td></tr>
+      <tr class="grand"><td colspan="3">?⑷퀎 (遺媛??蹂꾨룄)</td><td class="num">${won(supply)}</td></tr>
+    </tbody>
+  </table>
+  <p class="body">1. 怨꾩빟湲?${won(down)}??遺媛??蹂꾨룄)? 蹂?怨꾩빟?깅┰怨??숈떆???꾩뿉寃?吏湲됲븳??<br>
+  2. ?붽툑 ${won(bal)}??遺媛??蹂꾨룄)? 理쒖쥌 ?⑺뭹?쇱뿉 ?꾩뿉寃?吏湲됲븳??</p>
+  <p class="body">?꾩? <b>${kdate(c.end)}</b>源뚯? ?뚰봽?몄썾???꾩껜 援ъ꽦 諛??꾩껜 湲곕뒫??援ы쁽??  ?꾩꽦 ?쒗뭹???⑺뭹?쒕떎.</p>
+
+  <h3 class="art">??3 議?/h3>
+  <p class="body">?꾩? ${kdate(start)}遺??蹂?嫄댁쓽 ?쒕퉬?ㅺ컻?쒖? 愿?⑤맂 ?쒕쾭?몄뒪???먮뒗 ?뱁샇?ㅽ똿 ?깆쓽
+  ?ъ쟾 以鍮꾨? ?쒕퉬??媛쒖떆???댁쟾???꾨즺?섎ŉ, ?몄뒪??鍮꾩슜? 媛묒쓽 遺?댁쑝濡??쒕떎.</p>
+
+  <h3 class="art">??4 議?/h3>
+  <p class="body">媛묒쓽 媛쒕컻 愿???먮즺?쒓났 誘몃퉬濡??명븳 媛쒕컻 湲곌컙 吏?곗뿉 ????꾩? 梨낆엫??吏吏 ?딆쑝硫?
+  吏???쇱닔留뚰겮 ?⑺뭹?쇱옄瑜??곗옣?????덈떎.</p>
+
+  <h3 class="art">??5 議?/h3>
+  <p class="body">媛뫢룹쓣 ???뱀궗?먯쓽 ?쇰갑??蹂?嫄?怨꾩빟???꾨컲???뚮뒗 媛묒? 怨꾩빟湲덉쓣 ?ш린?섍퀬
+  ?꾩? 洹?諛곗븸???쒓났?섏뿬 蹂?怨꾩빟???댁빟?섍린濡??쒕떎.</p>
+
+  <h3 class="art">??6 議?/h3>
+  <p class="body">蹂?怨꾩빟???섑븳 ?뚰봽?몄썾??媛쒕컻??愿???쇱껜??鍮꾩슜? ?꾩쓽 遺?댁쑝濡??쒕떎.</p>
+
+  <h3 class="art">??7 議?/h3>
+  <p class="body">媛뫢룹쓣 ?묒옄???쇰갑??蹂?嫄?怨꾩빟???꾨컲 ??洹??곷?諛⑹? 理쒓퀬 ?놁씠 蹂?嫄?怨꾩빟??  ?댁젣?????덈떎. ?? ???댁젣濡??명븯???앷린??媛곸쥌 鍮꾩슜????댁꽌??洹??먰빐諛곗긽??泥?뎄??沅뚮━媛 ?덈떎.</p>
+
+  <h3 class="art">??8 議?/h3>
+  <p class="body">?좎?蹂댁닔??蹂꾨룄 怨꾩빟???섑븯怨? ?꾩꽦 ?쒗뭹???ㅻ쪟?????蹂댁쬆 湲곌컙??  理쒖쥌 ?⑺뭹?쇰줈遺??6媛쒖썡濡??쒕떎.</p>
+
+  <p class="body" style="margin-top:22px">??怨꾩빟??泥닿껐?⑥뿉 ?덉뼱 ?꾩씪??利앺븯湲??꾪븯??怨꾩빟?쒕? 2???묒꽦,
+  ?좎씤?섏뿬 媛뫢룹쓣 媛곴컖 1?듭뵫 蹂닿??쒕떎.</p>
+  <p class="body" style="text-align:center;font-weight:600;margin:18px 0">${kdate(new Date())}</p>
+
+  <table class="grid party">
+    <thead><tr><th style="width:78px">援щ텇</th><th>媛?(諛쒖＜??</th><th>??(?섍툒??</th></tr></thead>
+    <tbody>
+      <tr><td>?곹샇</td><td>${gapName}</td><td>${S}</td></tr>
+      <tr><td>二쇱냼</td><td>${cell(gapAddr,190)}</td><td>${ADDR}</td></tr>
+      <tr><td>?ъ뾽?먮쾲??/td><td>${cell(gapNo,120)}</td><td>${cell("",120)}</td></tr>
+      <tr><td>?깅챸</td><td>${cell(gapCeo,96)}</td><td>${state.ceo}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="signrow" style="margin-top:0">
+    <div class="signbox">
+      <div class="role">媛?쨌 諛쒖＜??/div>
+      <div class="nm">${gapName}</div>
+      <div class="dt">??쒖씠??{gapCeo ? " " + gapCeo : ""}</div>
+      <div class="line"></div>
+      ${state.signed?`<div class="sig">${shortName(state.client).slice(0,4)}</div><div class="stamp"><span>${shortName(state.client).slice(0,4)}</span><span>??쒖씠??/span></div>`:""}
+    </div>
+    <div class="signbox">
+      <div class="role">??쨌 ?섍툒??/div>
+      <div class="nm">${S}</div>
+      <div class="dt">??쒖씠??/div>
+      <div class="dt" style="margin-top:1px">${state.ceo}</div>
+      <div class="line"></div>
+      ${state.signed?`<div class="sig">${state.ceo}</div><div class="stamp"><span>${shortName(S).slice(0,4)}</span><span>??쒖씠??/span></div>`:""}
+    </div>
+  </div>
+
+  ${state.signed?`<div class="note" style="margin-top:16px">
+    ?꾩옄?쒕챸 ?꾨즺 ???쒕챸??1??쨌 ?쒕챸?쒓컖 ${tstamp(P.signedAt||new Date())} 쨌 臾몄꽌 ?좉툑???댄썑 ?섏젙 遺덇?)
+  </div>`:""}
+
+  <div class="note" style="margin-top:16px;border-left-color:var(--seal);background:#f7efe9">
+    <b>蹂꾩꺼</b> ??湲곕뒫紐낆꽭??쨌 ?꾨줈?앺듃 ?쇱젙??쨌 湲곗닠寃ъ쟻??쨌 ?곷떞湲곕줉??(臾몄꽌踰덊샇 ${DOC_NO} ?쇰젴)
+  </div>
+
+  ${hashLine("contract", state.signed?"signed":"")}
+  <div class="foot"><span>?뚰봽?몄썾??媛쒕컻 怨꾩빟??쨌 ${S}</span><span>5 / 5</span></div>`;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderDoc(){
+  const el = document.getElementById("sheet");
+  const map = {1:docBrief, 2:docEstimate, 3:docSpec, 4:docSchedule, 5:docContract};
+  el.innerHTML = map[state.stage]();
+  document.querySelector(".stage-area").scrollTop = 0;
+}
+
+function renderTotals(){
+  const c = calc();
+  document.getElementById("tMD").textContent = c.md + " M/D";
+  document.getElementById("tLabor").textContent = wonW(c.labor);
+  document.getElementById("tOver").textContent = wonW(c.over + c.margin);
+  document.getElementById("tSupply").textContent = wonW(c.supply);
+  document.getElementById("tVat").textContent = wonW(c.vat);
+  document.getElementById("tTotal").textContent = "??" + won(c.total);
+  document.getElementById("tDur").textContent = c.weeks + "二?;
+  document.getElementById("topProj").textContent = state.project;
+  document.getElementById("topNo").textContent = DOC_NO + " 쨌 v" + state.docVersion + ".0";
+  const sb = document.getElementById("btnSign");
+  if(sb){
+    sb.textContent = state.party.status==="SIGNED" ? "?쒕챸 ?꾨즺 ??
+      : state.party.status==="FILLED" ? "?쒕챸 怨꾩냽" : "?꾩옄?쒕챸 ?붿껌";
+  }
+}
+
+function renderFeats(){
+  const el = document.getElementById("featList");
+  el.innerHTML = state.features.map((f,i)=>`
+    <div class="feat">
+      <input data-i="${i}" data-k="name" value="${(f.name||"").replace(/"/g,"&quot;")}">
+      <input class="md" data-i="${i}" data-k="md" type="number" value="${f.md}" min="0" step="0.5">
+      <button class="del" data-del="${i}">횞</button>
+    </div>`).join("");
+  el.querySelectorAll("input").forEach(inp=>{
+    inp.oninput = e=>{
+      const i = +e.target.dataset.i, k = e.target.dataset.k;
+      state.features[i][k] = k==="md" ? Math.max(0,Number(e.target.value)) : e.target.value;
+      renderTotals(); renderChain(); renderChecks(); renderDoc();
+    };
+  });
+  el.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick = ()=>{ state.features.splice(+b.dataset.del,1); renderFeats(); renderAll(); };
+  });
+  document.getElementById("featCount").textContent = state.features.length + "媛?;
+}
+
+function renderAll(){
+  renderTotals(); renderChain(); renderChecks(); renderDoc();
+}
+
+/* ---------- events ---------- */
+document.getElementById("fClient").oninput = e=>{ state.client=e.target.value; renderAll(); };
+document.getElementById("fProject").oninput = e=>{ state.project=e.target.value; renderAll(); };
+document.getElementById("fSupplier").oninput = e=>{ state.supplier=e.target.value; renderAll(); };
+document.getElementById("fCeo").oninput = e=>{ state.ceo=e.target.value; renderAll(); };
+document.getElementById("fMemo").oninput = e=>{ state.memo=e.target.value; };
+document.getElementById("fRate").oninput = e=>{ state.rate=Number(e.target.value)||0; renderAll(); };
+document.getElementById("fTeam").oninput = e=>{ state.team=Number(e.target.value)||1; renderAll(); };
+document.getElementById("fOver").oninput = e=>{ state.over=Number(e.target.value)||0; renderAll(); };
+document.getElementById("fMargin").oninput = e=>{ state.margin=Number(e.target.value)||0; renderAll(); };
+document.getElementById("fDisc").oninput = e=>{ state.disc=Number(e.target.value)||0; renderAll(); };
+document.getElementById("fStart").oninput = e=>{ state.start=e.target.value; renderAll(); };
+
+document.getElementById("btnParse").onclick = ()=>{
+  const memo = document.getElementById("fMemo").value;
+  state.memo = memo;
+  state.features = parseMemo(memo);
+  document.getElementById("parsedInfo").textContent = state.features.length + "嫄?援ъ“??;
+  renderFeats(); renderAll(); state.stage = 2; renderAll();
+};
+
+document.getElementById("btnAdd").onclick = ()=>{
+  state.features.push({id:"F-"+pad2(state.features.length+1).padStart(3,"0"), name:"??湲곕뒫", cat:"諛깆뿏??, md:4, desc:""});
+  renderFeats(); renderAll();
+};
+
+/* ============================================================
+   SIGN FLOW ??媛?怨듬? ???낅젰 ????v2 ?ъ깮?????쒕챸 ???좉툑
+   ============================================================ */
+const FLOW_STEPS = ["?붿껌 ?뺤씤","蹂몄씤?뺤씤","媛??뺣낫","臾몄꽌 ?뺤씤","?쒕챸","?꾨즺"];
+const DEMO_OTP = "123456";
+const ADDR_DB = [
+  {zip:"06141", road:"?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152", jibun:"?쒖슱 媛뺣궓援???궪??737"},
+  {zip:"13529", road:"寃쎄린???깅궓??遺꾨떦援??먭탳??줈 235", jibun:"寃쎄린 ?깅궓??遺꾨떦援??쇳룊??681"},
+  {zip:"48058", road:"遺?곌킅??떆 ?댁슫?援??쇳?以묒븰濡?97", jibun:"遺???댁슫?援??ъ넚??1220"},
+  {zip:"03925", road:"?쒖슱?밸퀎??留덊룷援??붾뱶而듬턿濡?396", jibun:"?쒖슱 留덊룷援??곸븫??1605"},
+  {zip:"34126", road:"??꾧킅??떆 ?좎꽦援???숇줈 291", jibun:"????좎꽦援?援ъ꽦??373-1"}
+];
+
+let fl = null;
+function resetFl(){
+  fl = {step:1, otpSent:false, tried:false, err:"",
+        phone:"010-2481-7730", code:"",
+        form:{name:state.client, regNo:"", address:"", addrDetail:"", ceo:"", contact:"", phone:""},
+        addrOpen:false, scrolled:false, a1:false, a2:false, agree:false, sigDrawn:false};
+}
+resetFl();
+
+const pad2n = n => String(n).padStart(2,"0");
+function tstamp(d){
+  if(!d) return "??;
+  return `${d.getFullYear()}.${pad2n(d.getMonth()+1)}.${pad2n(d.getDate())} ` +
+         `${pad2n(d.getHours())}:${pad2n(d.getMinutes())}:${pad2n(d.getSeconds())}`;
+}
+function audit(actor, action, detail){
+  state.audit.push({
+    t:new Date(), actor, action,
+    detail: detail||"",
+    ip: actor==="媛? ? "211.234.118.42" : "??
+  });
+}
+function brnValid(v){
+  const d = (v||"").replace(/\D/g,"");
+  if(d.length!==10) return false;
+  const w = [1,3,7,1,3,7,1,3,5];
+  let sum = 0;
+  for(let i=0;i<9;i++) sum += Number(d[i])*w[i];
+  sum += Math.floor(Number(d[8])*5/10);
+  return (10 - sum%10)%10 === Number(d[9]);
+}
+function fmtBrn(v){
+  const d = (v||"").replace(/\D/g,"").slice(0,10);
+  if(d.length<4) return d;
+  if(d.length<6) return d.slice(0,3)+"-"+d.slice(3);
+  return d.slice(0,3)+"-"+d.slice(3,5)+"-"+d.slice(5);
+}
+
+/* ---------- open / close ---------- */
+function openFlow(){
+  if(state.party.status==="SIGNED") fl.step = 6;
+  else if(fl.step===6) fl.step = 1;
+  const el = document.getElementById("flow");
+  el.classList.add("on");
+  el.setAttribute("aria-hidden","false");
+  renderFlow();
+}
+function closeFlow(){
+  const el = document.getElementById("flow");
+  el.classList.remove("on");
+  el.setAttribute("aria-hidden","true");
+}
+function renderFlow(){
+  document.getElementById("flSteps").innerHTML = FLOW_STEPS.map((t,i)=>{
+    const n = i+1;
+    const cls = n<fl.step ? "done" : n===fl.step ? "on" : "";
+    return `<i class="${cls}" title="${t}"></i>`;
+  }).join("");
+
+  const body = document.getElementById("flowBody");
+  const fn = [step1,step2,step3,step4,step5,step6][fl.step-1];
+  body.innerHTML = fn();
+  document.getElementById("flowFoot").innerHTML = footFor();
+
+  document.querySelectorAll('#flowFoot [data-act]').forEach(b=>{
+    b.onclick = ()=> doAct(b.dataset.act);
+  });
+  bindFlow();
+}
+
+function footFor(){
+  const back = fl.step===6 ? ""
+    : (fl.step>1
+      ? `<button class="fb ghost" data-act="back">?댁쟾</button>`
+      : `<button class="fb ghost" data-act="close">?リ린</button>`);
+  const right = {
+    1:`<button class="fb primary" data-act="next">蹂몄씤?뺤씤 ?쒖옉</button>`,
+    2:`<button class="fb primary" data-act="verify">蹂몄씤?뺤씤</button>`,
+    3:`<button class="fb primary" data-act="saveParty">??ν븯怨?理쒖쥌蹂??앹꽦</button>`,
+    4:`<button class="fb primary" data-act="toSign" ${fl.agree?"":"disabled"}>?쒕챸 ?붾㈃?쇰줈</button>`,
+    5:`<button class="fb ghost" data-act="clear">吏?곌린</button>
+       <button class="fb primary" data-act="sign" ${fl.sigDrawn?"":"disabled"}>?쒕챸 ?꾨즺</button>`,
+    6:`<button class="fb primary" data-act="close">怨꾩빟?쒕줈 ?뚯븘媛湲?/button>`
+  }[fl.step];
+  return back + (fl.step===5 ? `<span style="flex:1"></span>` : "") + right;
+}
+
+/* ---------- step 1 ---------- */
+function step1(){
+  const c = calc();
+  const exp = addDays(new Date(), 7);
+  return `
+  <div class="fl-title">怨꾩빟 泥닿껐 ?붿껌</div>
+  <p class="fl-sub">${state.supplier}??媛) ?꾨옒 怨꾩빟???꾩옄?쒕챸???붿껌?덉뒿?덈떎.</p>
+  <dl class="fl-kv">
+    <div><dt>怨꾩빟紐?/dt><dd>${state.project}</dd></div>
+    <div><dt>臾몄꽌踰덊샇</dt><dd>${DOC_NO}-CT 쨌 v${state.docVersion}</dd></div>
+    <div><dt>怨꾩빟湲덉븸</dt><dd>??${won(c.supply)} <span style="color:#8d897d">(遺媛??蹂꾨룄)</span></dd></div>
+    <div><dt>?섍툒??/dt><dd>${state.supplier}</dd></div>
+    <div><dt>?붿껌??/dt><dd>${state.ceo} 쨌 ??쒖씠??/dd></div>
+    <div><dt>留곹겕 留뚮즺</dt><dd>${dstr(exp)} 23:59</dd></div>
+  </dl>
+  <div class="fl-info">
+    蹂몄씤?뺤씤 ??<b>媛?諛쒖＜?? ?뺣낫</b>瑜??낅젰?섎㈃ 怨꾩빟??理쒖쥌蹂?v2)???먮룞 ?앹꽦?⑸땲??
+    ?쒕챸???꾨즺?섎㈃ 臾몄꽌媛 ?좉린硫??댄썑 ?섏젙?????놁뒿?덈떎.
+  </div>
+  <div class="ff"><label>?붿껌 留곹겕</label>
+    <input class="inp" value="docflow.app/s/${demoHash("tok"+DOC_NO)}" readonly style="font-family:var(--mono);font-size:11px">
+    <div class="hint">1?뚯슜 留곹겕 쨌 7???좏슚 쨌 ?ъ슜 ???ъ궗??遺덇?</div>
+  </div>`;
+}
+
+/* ---------- step 2 ---------- */
+function step2(){
+  const errOtp = fl.err ? `<div class="hint err">${fl.err}</div>` : "";
+  return `
+  <div class="fl-title">蹂몄씤?뺤씤</div>
+  <p class="fl-sub">?쒕챸 沅뚰븳???덈뒗 ?대떦??蹂몄씤?몄? ?뺤씤?⑸땲?? ?몄쬆 寃곌낵??媛먯궗濡쒓렇??湲곕줉?⑸땲??</p>
+  <div class="ff">
+    <label>?대???踰덊샇 <span class="req">*</span></label>
+    <div class="inline">
+      <input class="inp" id="otpPhone" value="${fl.phone}" maxlength="13">
+      <button class="fb sm" id="otpSend">${fl.otpSent?"?щ컻??:"?몄쬆踰덊샇 諛쏄린"}</button>
+    </div>
+  </div>
+  <div class="ff">
+    <label>?몄쬆踰덊샇 6?먮━ <span class="req">*</span></label>
+    <input class="inp otpin" id="otpCode" maxlength="6" value="${fl.code}" placeholder="______" ${fl.otpSent?"":"disabled"}>
+    ${errOtp}
+    ${fl.otpSent
+      ? `<div class="hint ok">?몄쬆踰덊샇瑜?諛쒖넚?덉뒿?덈떎. ?곕え ?몄쬆踰덊샇??<b>123456</b> ?낅땲??</div>`
+      : `<div class="hint">?몄쬆踰덊샇瑜?癒쇱? ?붿껌?섏꽭??</div>`}
+  </div>
+  <div class="fl-info" style="margin-bottom:0">
+    蹂몄씤?뺤씤 ?섎떒? ?대???OTP ?몄뿉 踰뺤씤 ?몄쬆?쑣텾ASS瑜??좏깮?????덈룄濡??뺤옣 媛?ν빀?덈떎.
+  </div>`;
+}
+
+/* ---------- step 3 ---------- */
+function step3(){
+  const f = fl.form;
+  const nameOk = f.name.trim().length>1;
+  const noOk = brnValid(f.regNo);
+  const addrOk = !!f.address;
+  const ceoOk = f.ceo.trim().length>1;
+  const cls = (ok)=> fl.tried ? (ok?"ok":"err") : "";
+  return `
+  <div class="fl-title">媛??뺣낫 ?낅젰</div>
+  <p class="fl-sub">怨꾩빟?쒖뿉 湲곗옱??諛쒖＜???뺣낫?낅땲?? ?낅젰媛믪? 怨꾩빟??v2??洹몃?濡?諛섏쁺?⑸땲??</p>
+  <div class="ff">
+    <label>?곹샇(踰뺤씤紐? <span class="req">*</span></label>
+    <input class="inp ${cls(nameOk)}" id="pfName" value="${f.name}">
+    <div class="hint${fl.tried&&!nameOk?" err":""}">?곷떞 湲곕줉?먯꽌 遺덈윭??媛믪엯?덈떎. ?ㅻⅤ硫??섏젙?섏꽭??</div>
+  </div>
+  <div class="ff">
+    <label>?ъ뾽?먮벑濡앸쾲??<span class="req">*</span></label>
+    <input class="inp ${cls(noOk)}" id="pfNo" value="${f.regNo}" placeholder="000-00-00000" maxlength="12">
+    ${fl.tried&&!noOk
+      ? `<div class="hint err">踰덊샇媛 ?щ컮瑜댁? ?딆뒿?덈떎. 泥댄겕??寃利앹뿉 ?ㅽ뙣?덉뒿?덈떎.</div>`
+      : (noOk ? `<div class="hint ok">泥댄겕??寃利??듦낵 쨌 援?꽭泥?吏꾩쐞?뺤씤 ???/div>`
+              : `<div class="hint">?낅젰 利됱떆 泥댄겕?ъ쑝濡?寃利앺빀?덈떎.</div>`)}
+  </div>
+  <div class="ff">
+    <label>二쇱냼 <span class="req">*</span></label>
+    <div class="inline">
+      <input class="inp ${cls(addrOk)}" id="pfAddr" value="${f.address}" placeholder="?꾨줈紐낆＜??寃?? readonly>
+      <button class="fb sm" id="addrBtn">二쇱냼 寃??/button>
+    </div>
+    ${fl.addrOpen ? `<div class="addrlist">
+      <div style="padding:6px 10px;font-size:9px;color:#a09c90;background:#faf8f2">?곕え 二쇱냼 DB 쨌 ?ㅼ꽌鍮꾩뒪?먯꽌???꾨줈紐낆＜??API ?곕룞</div>
+      ${ADDR_DB.map((a,i)=>`<button data-addr="${i}">
+        <span class="zip">${a.zip}</span>${a.road}<span class="jb">${a.jibun}</span></button>`).join("")}
+    </div>` : ""}
+    ${addrOk ? `<div class="hint ok">二쇱냼 ?좏깮 ?꾨즺</div>` : `<div class="hint">紐⑸줉?먯꽌 ?좏깮?댁빞 ?낅젰?⑸땲???ㅽ? 諛⑹?).</div>`}
+  </div>
+  <div class="ff">
+    <label>?곸꽭二쇱냼</label>
+    <input class="inp" id="pfAddrD" value="${f.addrDetail}" placeholder="痢?/ ?몄닔">
+  </div>
+  <div class="ff">
+    <label>??쒖옄紐?<span class="req">*</span></label>
+    <input class="inp ${cls(ceoOk)}" id="pfCeo" value="${f.ceo}" placeholder="踰뺤씤?깃린遺????쒖옄">
+    <div class="hint">怨꾩빟???쒕챸?먯? ?쇱튂?댁빞 ?⑸땲??</div>
+  </div>
+  <div class="inline">
+    <div class="ff" style="flex:1;margin-bottom:0">
+      <label>?대떦???깅챸</label>
+      <input class="inp" id="pfContact" value="${f.contact}" placeholder="?ㅻТ ?대떦??>
+    </div>
+    <div class="ff" style="flex:1;margin-bottom:0">
+      <label>?대떦???곕씫泥?/label>
+      <input class="inp" id="pfPhone" value="${f.phone}" placeholder="010-0000-0000">
+    </div>
+  </div>
+  <button class="fb ghost wide" id="fillDemo">?곕え 媛믪쑝濡?梨꾩슦湲?/button>
+  ${fl.err?`<div class="hint err" style="margin-top:8px">${fl.err}</div>`:""}`;
+}
+
+/* ---------- step 4 ---------- */
+function step4(){
+  const P = state.party;
+  return `
+  <div class="fl-title">臾몄꽌 ?뺤씤</div>
+  <p class="fl-sub">?꾨옒 理쒖쥌蹂?v2)???앷퉴吏 ?뺤씤?댁빞 ?쒕챸?????덉뒿?덈떎. ?낅젰?섏떊 ?뺣낫媛 諛섏쁺?섏뿀?듬땲??</p>
+  <div class="scrollhint" id="scrollHint">??臾몄꽌瑜??앷퉴吏 ?대젮二쇱꽭??/div>
+  <div class="v2wrap" id="v2wrap">
+    <article class="sheet">${docContract()}</article>
+  </div>
+  <div class="chk dis" id="chk1wrap">
+    <input type="checkbox" id="agree1" ${fl.a1?"checked":""} ${fl.scrolled?"":"disabled"}>
+    <label for="agree1">怨꾩빟???꾨Ц???뺤씤?섏??쇰ŉ, 湲곗옱??媛??뺣낫媛 ?뺥솗?⑥쓣 ?뺤씤?⑸땲??</label>
+  </div>
+  <div class="chk">
+    <input type="checkbox" id="agree2" ${fl.a2?"checked":""}>
+    <label for="agree2">?꾩옄?쒕챸???숈쓽?⑸땲?? 蹂??꾩옄?쒕챸? ?먰븘 ?쒕챸怨??숈씪???⑤젰??媛吏묐땲??</label>
+  </div>
+  <div class="fl-info" style="margin:10px 0 0">
+    媛??뺣낫 4媛???ぉ 쨌 ${P.address}${P.addressDetail?" "+P.addressDetail:""}
+  </div>`;
+}
+
+/* ---------- step 5 ---------- */
+function step5(){
+  return `
+  <div class="fl-title">?쒕챸</div>
+  <p class="fl-sub">${state.party.ceoName} ??쒖씠?щ떂???쒕챸???낅젰??二쇱꽭??</p>
+  <div class="sigpad" id="sigpad">
+    <canvas id="sigPad"></canvas>
+    <div class="sigph" id="sigph"><b>??紐?/b><span>?먭????먮뒗 留덉슦?ㅻ줈 洹몃젮二쇱꽭??/span></div>
+    <div class="sigline"></div>
+  </div>
+  <dl class="fl-kv tight" style="margin-top:12px;margin-bottom:0">
+    <div><dt>?쒕챸??/dt><dd>${state.party.ceoName} 쨌 ${state.party.name}</dd></div>
+    <div><dt>臾몄꽌</dt><dd>${DOC_NO}-CT 쨌 v${state.docVersion}</dd></div>
+    <div><dt>湲곕줉 ??ぉ</dt><dd>?쒕챸 ?대?吏 쨌 IP 쨌 釉뚮씪?곗? 쨌 ?몄쬆 寃곌낵 쨌 ?쒓컖</dd></div>
+  </dl>`;
+}
+
+/* ---------- step 6 ---------- */
+function step6(){
+  const P = state.party;
+  const c = calc();
+  const h = demoHash("contract"+DOC_NO+c.total+state.features.length+"v"+state.docVersion+"signed");
+  return `
+  <div class="fl-done">
+    <div class="seal">??/div>
+    <div class="fl-title center">怨꾩빟??泥닿껐?섏뿀?듬땲??/div>
+    <p class="fl-sub center">${P.name} 쨌 ${state.project}</p>
+  </div>
+  <dl class="fl-kv tight">
+    <div><dt>臾몄꽌踰덊샇</dt><dd>${DOC_NO}-CT</dd></div>
+    <div><dt>踰꾩쟾</dt><dd>v${state.docVersion} (理쒖쥌)</dd></div>
+    <div><dt>?곹깭</dt><dd><span class="tag ok">?좉툑 쨌 ?섏젙 遺덇?</span></dd></div>
+    <div><dt>?쒕챸??/dt><dd>${P.ceoName} (${P.name})</dd></div>
+    <div><dt>?쒕챸?쒓컖</dt><dd>${tstamp(P.signedAt)}</dd></div>
+    <div><dt>SHA-256</dt><dd class="mono">${h}</dd></div>
+  </dl>
+  <div class="fl-info">?꾧껐蹂?PDF? 媛먯궗濡쒓렇 留곹겕媛 ?묒륫??諛쒖넚?섏뿀?듬땲?? (?곕え: ?붾㈃ ?쒖떆留?</div>
+  <div class="fl-h">媛먯궗 濡쒓렇 쨌 AUDIT TRAIL</div>
+  <table class="fl-audit">
+    <thead><tr><th style="width:118px">?쒓컖</th><th style="width:44px">二쇱껜</th><th>?됱쐞</th><th style="width:96px">IP</th></tr></thead>
+    <tbody>${state.audit.map(a=>`<tr>
+      <td class="mono">${tstamp(a.t)}</td><td>${a.actor}</td>
+      <td>${a.action}${a.detail?`<span style="color:#8d897d"> 쨌 ${a.detail}</span>`:""}</td>
+      <td class="mono">${a.ip}</td></tr>`).join("")}</tbody>
+  </table>
+  <button class="fb ghost wide" data-act="reset">?곕え 珥덇린????v1 諛쒗뻾 ?곹깭濡??섎룎由ш린</button>`;
+}
+
+/* ---------- actions ---------- */
+function doAct(a){
+  if(a==="close"){ closeFlow(); return; }
+  if(a==="back"){ fl.err=""; fl.step=Math.max(1,fl.step-1); renderFlow(); return; }
+  if(a==="next"){
+    audit("媛?,"?붿껌 留곹겕 ?대엺","怨꾩빟 泥닿껐 ?붿껌 ?뺤씤");
+    fl.step=2; renderFlow(); return;
+  }
+  if(a==="verify"){ verifyOtp(); return; }
+  if(a==="saveParty"){ saveParty(); return; }
+  if(a==="toSign"){
+    if(!fl.agree) return;
+    audit("媛?,"臾몄꽌 ?뺤씤","?꾨Ц ?대엺 ?꾨즺 쨌 ?꾩옄?쒕챸 ?숈쓽");
+    fl.step=5; renderFlow(); return;
+  }
+  if(a==="clear"){ clearSig(); return; }
+  if(a==="sign"){ doSign(); return; }
+  if(a==="reset"){ resetDemo(); return; }
+}
+
+function verifyOtp(){
+  const phone = (document.getElementById("otpPhone")||{}).value || fl.phone;
+  const code = ((document.getElementById("otpCode")||{}).value || "").trim();
+  fl.phone = phone;
+  if(!fl.otpSent){ fl.err="?몄쬆踰덊샇瑜?癒쇱? ?붿껌?섏꽭??"; renderFlow(); return; }
+  if(code!==DEMO_OTP){
+    fl.err="?몄쬆踰덊샇媛 ?쇱튂?섏? ?딆뒿?덈떎. (?곕え: 123456)";
+    audit("媛?,"蹂몄씤?뺤씤 ?ㅽ뙣","OTP 遺덉씪移?);
+    renderFlow(); return;
+  }
+  fl.err=""; fl.code=code;
+  state.party.contactPhone = phone;
+  state.party.verified.otp = true;
+  audit("媛?,"蹂몄씤?뺤씤","?대???OTP ?몄쬆 ?깃났", phone);
+  fl.step=3; renderFlow();
+}
+
+function saveParty(){
+  fl.tried = true;
+  const $q = id => document.getElementById(id);
+  const f = fl.form;
+  // DOM 媛믪쓣 ?곗꽑 諛섏쁺 (遺숈뿬?ｊ린쨌?먮룞?꾩꽦쨌IME ???
+  if($q("pfName"))    f.name = $q("pfName").value;
+  if($q("pfNo"))      f.regNo = $q("pfNo").value;
+  if($q("pfAddrD"))   f.addrDetail = $q("pfAddrD").value;
+  if($q("pfCeo"))     f.ceo = $q("pfCeo").value;
+  if($q("pfContact")) f.contact = $q("pfContact").value;
+  if($q("pfPhone"))   f.phone = $q("pfPhone").value;
+  const ok = f.name.trim().length>1 && brnValid(f.regNo) && !!f.address && f.ceo.trim().length>1;
+  if(!ok){ fl.err="?꾩닔 ??ぉ???뺤씤??二쇱꽭??"; renderFlow(); return; }
+
+  const P = state.party;
+  P.name = f.name.trim();
+  P.regNo = fmtBrn(f.regNo);
+  P.address = f.address;
+  P.addressDetail = (f.addrDetail||"").trim();
+  P.ceoName = f.ceo.trim();
+  P.contactName = (f.contact||"").trim();
+  P.contactPhone = (f.phone||"").trim() || P.contactPhone;
+  P.status = "FILLED";
+  P.filledAt = new Date();
+  P.verified.regNo = true;
+  P.verified.address = true;
+  P.fields = [
+    {k:"name",    label:"?곹샇",           value:P.name,    source:"PREFILLED",     verified:false},
+    {k:"regNo",   label:"?ъ뾽?먮벑濡앸쾲??, value:P.regNo,   source:"CLIENT_EDITED", verified:true},
+    {k:"address", label:"二쇱냼",           value:P.address + (P.addressDetail?" "+P.addressDetail:""), source:"CLIENT_EDITED", verified:true},
+    {k:"ceoName", label:"??쒖옄紐?,       value:P.ceoName, source:"CLIENT_EDITED", verified:false}
+  ];
+  state.docVersion = 2;
+  fl.err=""; fl.tried=false;
+  audit("媛?,"媛??뺣낫 ?낅젰","?곹샇쨌?ъ뾽?먮쾲?맞룹＜?뙿룸??쒖옄 4媛???ぉ", "援?꽭泥?吏꾩쐞?뺤씤 ?듦낵");
+  audit("?쒖뒪??,"v2 ?ъ깮??,"怨듬? ???낅젰媛?移섑솚 쨌 ?댁떆 ?ъ궛異?);
+  renderDoc(); renderChecks(); renderTotals();
+  fl.step=4; renderFlow();
+}
+
+function doSign(){
+  if(!fl.sigDrawn) return;
+  const P = state.party;
+  P.status = "SIGNED";
+  P.signedAt = new Date();
+  P.signerName = P.ceoName;
+  state.signed = true;
+  audit("媛?,"?꾩옄?쒕챸","?쒕챸 ?꾨즺 쨌 ?쒕챸??" + P.ceoName);
+  audit("?쒖뒪??,"臾몄꽌 ?좉툑","v2 ?좉툑 쨌 SHA-256 ?곗텧 쨌 ?먮낯 蹂닿?");
+  renderDoc(); renderChecks(); renderTotals();
+  fl.step=6; renderFlow();
+}
+
+function resetDemo(){
+  state.party = {
+    status:"PENDING", name:"", regNo:"", address:"", addressDetail:"", ceoName:"",
+    contactName:"", contactPhone:"", fields:[],
+    verified:{otp:false, regNo:false, address:false}, filledAt:null, signerName:"", signedAt:null
+  };
+  state.docVersion = 1;
+  state.signed = false;
+  state.audit = [];
+  resetFl();
+  renderDoc(); renderChecks(); renderTotals();
+  closeFlow();
+}
+
+/* ---------- canvas ---------- */
+let sigCtx = null;
+function initSig(){
+  const cv = document.getElementById("sigPad");
+  if(!cv) return;
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const r = cv.getBoundingClientRect();
+  cv.width = Math.max(1, Math.round(r.width*dpr));
+  cv.height = Math.max(1, Math.round(r.height*dpr));
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineWidth = 2.4; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#1b2a6b";
+  sigCtx = ctx;
+  let on=false, last=null;
+  const pos = e => { const b=cv.getBoundingClientRect(); return {x:e.clientX-b.left, y:e.clientY-b.top}; };
+  cv.onpointerdown = e => { e.preventDefault(); on=true; last=pos(e); try{cv.setPointerCapture(e.pointerId);}catch(_){} };
+  cv.onpointermove = e => {
+    if(!on) return; e.preventDefault();
+    const q = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+    last=q;
+    if(!fl.sigDrawn){
+      fl.sigDrawn = true;
+      const ph = document.getElementById("sigph"); if(ph) ph.style.display="none";
+      const btn = document.querySelector('#flowFoot [data-act="sign"]'); if(btn) btn.disabled=false;
+    }
+  };
+  cv.onpointerup = ()=>{ on=false; };
+  cv.onpointercancel = ()=>{ on=false; };
+}
+function clearSig(){
+  const cv = document.getElementById("sigPad");
+  if(cv && sigCtx) sigCtx.clearRect(0,0,cv.width,cv.height);
+  fl.sigDrawn = false;
+  const ph = document.getElementById("sigph"); if(ph) ph.style.display="flex";
+  const btn = document.querySelector('#flowFoot [data-act="sign"]'); if(btn) btn.disabled=true;
+}
+
+/* ---------- binding ---------- */
+function bindFlow(){
+  const $ = id => document.getElementById(id);
+
+  if(fl.step===2){
+    if($("otpSend")) $("otpSend").onclick = ()=>{
+      fl.phone = $("otpPhone").value;
+      fl.otpSent = true; fl.err="";
+      audit("媛?,"?몄쬆踰덊샇 ?붿껌","?대???" + fl.phone);
+      renderFlow();
+    };
+    if($("otpCode")){
+      $("otpCode").oninput = e => {
+        e.target.value = e.target.value.replace(/\D/g,"").slice(0,6);
+        fl.code = e.target.value;
+      };
+      $("otpCode").onkeydown = e => { if(e.key==="Enter") verifyOtp(); };
+    }
+  }
+
+  if(fl.step===3){
+    const f = fl.form;
+    const bind = (id, key, opt) => {
+      const el = $(id); if(!el) return;
+      el.oninput = e => {
+        f[key] = opt==="brn" ? fmtBrn(e.target.value) : e.target.value;
+        if(opt==="brn") e.target.value = f[key];
+      };
+    };
+    bind("pfName","name"); bind("pfAddrD","addrDetail"); bind("pfCeo","ceo");
+    bind("pfContact","contact"); bind("pfPhone","phone"); bind("pfNo","regNo","brn");
+    if($("addrBtn")) $("addrBtn").onclick = ()=>{ fl.addrOpen = !fl.addrOpen; renderFlow(); };
+    document.querySelectorAll("[data-addr]").forEach(b=>{
+      b.onclick = ()=>{
+        const a = ADDR_DB[Number(b.dataset.addr)];
+        f.address = a.road;
+        fl.addrOpen = false;
+        fl.err = "";
+        audit("媛?,"二쇱냼 ?좏깮", a.road);
+        renderFlow();
+      };
+    });
+    if($("fillDemo")) $("fillDemo").onclick = ()=>{
+      f.regNo = "123-45-67891";
+      f.address = "?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152";
+      f.addrDetail = "18痢?;
+      f.ceo = "?댁???;
+      f.contact = "源?꾪쁽";
+      f.phone = "010-2481-7730";
+      renderFlow();
+    };
+  }
+
+  if(fl.step===4){
+    const wrap = $("v2wrap"), hint = $("scrollHint");
+    const chk1 = $("agree1"), wrap1 = $("chk1wrap");
+    const gate = ()=>{
+      if(fl.scrolled) return;
+      if(wrap.scrollTop + wrap.clientHeight >= wrap.scrollHeight - 16){
+        fl.scrolled = true;
+        chk1.disabled = false;
+        wrap1.classList.remove("dis");
+        hint.textContent = "??臾몄꽌 ?꾨Ц???뺤씤?덉뒿?덈떎.";
+        hint.classList.add("ok");
+        audit("媛?,"?꾨Ц ?대엺","怨꾩빟??v2 ?앷퉴吏 ?뺤씤");
+      }
+    };
+    wrap.addEventListener("scroll", gate);
+    setTimeout(gate, 120);
+    chk1.onchange = ()=>{ fl.a1 = chk1.checked; syncAgree(); };
+    $("agree2").onchange = e => { fl.a2 = e.target.checked; syncAgree(); };
+  }
+
+  if(fl.step===5){
+    requestAnimationFrame(initSig);
+  }
+}
+function syncAgree(){
+  fl.agree = fl.a1 && fl.a2;
+  const b = document.querySelector('#flowFoot [data-act="toSign"]');
+  if(b) b.disabled = !fl.agree;
+}
+
+document.getElementById("btnSign").onclick = openFlow;
+document.getElementById("flClose").onclick = closeFlow;
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeFlow(); });
+
+document.getElementById("btnPrint").onclick = ()=> window.print();
+
+const GAPS = [
+  {s:3, t:"吏?앹옱?곌텒 洹??, d:"寃곌낵臾셋룹냼?ㅼ퐫??沅뚮━媛 ?꾧뎄?먭쾶 媛?붿? 議고빆 ?놁쓬"},
+  {s:3, t:"鍮꾨??좎?(NDA)", d:"?곸뾽쨌湲곗닠 鍮꾨? ?좎? ?섎Т ?놁쓬"},
+  {s:2, t:"寃???덉감쨌湲곌컙", d:"?⑺뭹??吏湲됰쭔 ?덇퀬 寃??湲곗?쨌湲곌컙 ?놁쓬"},
+  {s:3, t:"蹂寃쎄?由?異붽? ?붽뎄)", d:"?붽뎄?ы빆 異붽? ???湲댟룹씪??泥섎━ 洹쒖젙 ?놁쓬"},
+  {s:2, t:"吏泥댁긽湲?, d:"?꾩쓽 ?⑷린 吏?????쒖옱 ?섎떒 ?놁쓬"},
+  {s:2, t:"?멸툑怨꾩궛??諛쒗뻾", d:"遺媛??蹂꾨룄 ?쒓린留??덇퀬 諛쒗뻾 ?쒖젏 ?놁쓬"},
+  {s:2, t:"媛쒖씤?뺣낫쨌蹂댁븞", d:"媛쒖씤?뺣낫 泥섎━媛 ?덈뒗 寃쎌슦 ?꾪긽 怨좎? ?꾩슂"},
+  {s:1, t:"?섏옄蹂댁닔 踰붿쐞", d:"6媛쒖썡 蹂댁쬆? ?덉쑝??臾댁긽 ?섏젙 踰붿쐞 誘몄젙??}
+];
+document.getElementById("gapCount").textContent = GAPS.length + "嫄?;
+document.getElementById("gapList").innerHTML = GAPS.map(g=>
+  `<div class="gap s${g.s}"><span class="d"></span><div><b>${g.t}</b><i>${g.d}</i></div></div>`
+).join("");
+
+/* ---------- init ---------- */
+const hashStage = (location.hash||"").match(/#(\d)/);
+if(hashStage) state.stage = Number(hashStage[1]);
+if(/[?&]signed=1/.test(location.search)) state.signed = true;
+state.memo = document.getElementById("fMemo").value;
+state.features = parseMemo(state.memo);
+document.getElementById("parsedInfo").textContent = state.features.length + "嫄?援ъ“??;
+renderFeats(); renderAll();
+
+/* ---------- demo deep-link (?flow=1..6) ---------- */
+(function(){
+  const n = Number(new URLSearchParams(location.search).get("flow")||0);
+  if(!n || n<1 || n>6) return;
+  if(n>=3){
+    fl.form = {name:"二쇱떇?뚯궗 ?쒓껐臾쇱궛", regNo:"123-45-67891",
+               address:"?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152", addrDetail:"18痢?,
+               ceo:"?댁???, contact:"源?꾪쁽", phone:"010-2481-7730"};
+    fl.otpSent = true; fl.code = "123456";
+  }
+  if(n>=4){
+    audit("媛?,"蹂몄씤?뺤씤","?대???OTP ?몄쬆 ?깃났","010-2481-7730");
+    audit("媛?,"二쇱냼 ?좏깮","?쒖슱?밸퀎??媛뺣궓援??뚰뿤?濡?152");
+    saveParty();
+    if(n>=5) audit("媛?,"?꾨Ц ?대엺","怨꾩빟??v2 ?앷퉴吏 ?뺤씤");
+  }
+  if(n>=5){ fl.agree = true; fl.a1 = true; fl.a2 = true; fl.scrolled = true; }
+  if(n===6){
+    fl.sigDrawn = true;
+    doSign();
+  }
+  fl.step = n;
+  const el = document.getElementById("flow");
+  el.classList.add("on"); el.setAttribute("aria-hidden","false");
+  renderFlow();
+  if(n===4) document.getElementById("v2wrap").scrollTop = 0;
+  if(n===5){
+    setTimeout(()=>{
+      initSig();
+      const cv = document.getElementById("sigPad");
+      if(!cv) return;
+      const ctx = cv.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio||1,2);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const w = cv.getBoundingClientRect().width;
+      ctx.lineWidth=2.6; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#1b2a6b";
+      ctx.beginPath();
+      ctx.moveTo(w*0.26,112);
+      ctx.bezierCurveTo(w*0.32,54, w*0.38,150, w*0.44,86);
+      ctx.bezierCurveTo(w*0.48,46, w*0.46,126, w*0.54,104);
+      ctx.bezierCurveTo(w*0.60,88, w*0.57,134, w*0.66,96);
+      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(w*0.24,128); ctx.lineTo(w*0.68,122); ctx.stroke();
+      const ph = document.getElementById("sigph"); if(ph) ph.style.display="none";
+      const btn = document.querySelector('#flowFoot [data-act="sign"]'); if(btn) btn.disabled=false;
+    }, 80);
+  }
+})();
+</script>
+</body>
+</html>
